@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://irminsul-forge.github.io/sitemap.xml
