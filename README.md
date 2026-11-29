@@ -1,150 +1,101 @@
-# Irminsul Forge
+# Irminsul Forge — Genshin Impact 7.2 Team Builder, Builds & Farming Planner
 
-**Genshin Impact 7.2 team builder, build guides, and a personal build tracker.**
-Pick a character → the weapons worth using (including 4★ and free options), the teammates they
-actually want, the artifact set for this patch, talent order, Energy Recharge targets, constellation
-notes, and the full material list. Then set your level, your talent levels and what you already own,
-and it tells you exactly what's missing and what the next ascension needs.
+> **Live Website — Click to Open Immediately:**  
+> ### 👉 **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)**
 
-Everything runs in the browser: no backend, no build step, no account, no tracking, no CDN — all 123
-portraits, the weapon icons and the 309 material icons live in this repo.
+[![Open Live Site](https://img.shields.io/badge/Live_Site-Open_Irminsul_Forge-2b5fa8?style=for-the-badge)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)
+[![Team Builder](https://img.shields.io/badge/Tool-4--Slot_Team_Builder-e8c068?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)
+[![Meta Teams](https://img.shields.io/badge/Comps-12_Proven_7.2_Teams-4fb0ff?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)
+[![Weapons & Artifacts](https://img.shields.io/badge/Lookup-Weapons_%26_Artifacts-7ce8c0?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)
 
----
-
-## What is on the site
-
-| Page | What it does |
-|---|---|
-| `index.html` | Home: searchable grid of all 123 characters, 7.2 highlights, 8 preset teams |
-| `builder.html` | The team builder + tracker — one self-contained file, also works offline from your desktop |
-| `teams.html` | The 8 meta comps explained slot by slot |
-| `mitya.html`, `furina.html`, … | One build page per character (123 of them): weapons, artifacts, talents, materials, ER, teams, FAQ |
-| `sitemap.xml`, `robots.txt` | Ready for Google Search Console / Bing |
-
-### The tracker (the part you'll use every day)
-
-Open any character in the builder and scroll to **My progress**:
-
-1. **Type your level** (1–90). The app knows which ascension phase that is and which one comes next.
-2. **Type your three talent levels** (normal / skill / burst, 1–10).
-3. **Type how many of each material you own.** Only the materials that are still relevant are listed;
-   everything else is computed from the tables below.
-
-It then shows, live:
-- **Next ascension** — the exact items and how many you're short of, with a "ready ✓" badge when you have enough.
-- **Remaining ascension** to 90 — every item still ahead, each with *need / have / missing*.
-- **Remaining talents** — costs of the talent levels you haven't bought yet, per talent and Mora total.
-- **Two progress bars** and a percentage for ascension and for talents.
-
-Press **Tracker** in the header for the overview: every character you've entered, with level, talents,
-both bars, total missing items and remaining Mora. Click a row to jump to that character.
-
-Everything is stored in **localStorage** (`irminsul:tracker`) — no login, nothing uploaded, survives
-reloads. Clearing your browser's site data clears it. "Mark everything as collected" and "Reset this
-character" are one click each.
-
-### Material data
-
-Ascension totals are 1→90 (420,000 Mora, 168 local specialties, 46 boss drops, 18/30/36 enemy drops,
-plus the gem line); talent totals are per talent 1→10 (3/21/38 books, 6 weekly drops, 1 Crown,
-1,652,500 Mora). Costs are stored **per ascension step** (levels 20/40/50/60/70/80) and **per talent
-level** (2…10), so the tracker can subtract exactly rather than estimate. Source: genshin-db.
-
-Mitya and Valeriy are 7.2 units that are not in that database yet — their numbers come from
-pre-release checklists and are labelled beta in the UI. The Traveler is element-dependent, so it shows
-the rule instead of one fixed list.
+**Irminsul Forge** is a fast, zero-account, offline-capable **Genshin Impact Patch 7.2 (“Hour of Ruin”)** build guide, 4-slot team analyzer, weapon/artifact reverse lookup, and ascension/talent Resin planner covering **all 123 playable characters** — written for real accounts with **5★, 4★, and free/craftable options** side by side.
 
 ---
 
-## Put it online in 5 minutes (GitHub Pages, free)
+## ⚡ Quick-Launch Links (1-Click Access)
 
-No git, Node or terminal needed — the web uploader is enough.
+| Page / Tool | Direct Link | What You Can Do |
+| :--- | :--- | :--- |
+| **🏠 All 123 Characters** | **[Open Character Index →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** | Search & filter all 123 characters by Element, Weapon, Rarity, or Role (`/` to search), plus view live 7.2 banners. |
+| **⚙️ Interactive Team Builder** | **[Open Team Builder →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)** | Assemble 4-character teams with live Resonance, Reaction Enabler checks, Energy Recharge targets, Saved Comps & Material Tracker. |
+| **🏆 Best 7.2 Teams** | **[Open Meta & Budget Comps →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)** | Browse 12 proven Stellar, Lunar, Melt, Overload, Freeze & Dendro comps — automatically checked against your owned roster. |
+| **🗡️ Weapons & Artifacts** | **[Open Gear Lookup →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)** | Search any of **115 weapons** or **36 artifact sets** to see every character who uses them (`BiS`, `5★ Alt`, `4★`, `Free`). |
 
-**Step 1 — grab the name (optional, but worth it).**
-The GitHub username `irminsul-forge` was free when this build was made. If it still is, register it:
-**github.com/irminsul-forge** → the site lands on `https://irminsul-forge.github.io`, and every URL in
-this build already points there. No username? You get
-`https://YOUR-USERNAME.github.io/irminsul-forge` instead (fix with `set-url.py`, below).
+### 🎯 Jump Straight Into Featured 7.2 Character Guides
 
-**Step 2 — create the repo.**
-GitHub → **+** → *New repository* → name it `irminsul-forge` → **Public** → *Create repository*.
+- **Patch 7.2 Banners & Featured:** [Mitya](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/mitya.html) · [Valeriy](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/valeriy.html) · [Furina](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/furina.html) · [Zibai](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/zibai.html) · [Linnea](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/linnea.html) · [Varesa](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/varesa.html) · [Chasca](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/chasca.html) · [Xilonen](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/xilonen.html) · [Mualani](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/mualani.html) · [Kinich](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/kinich.html)
+- **7.x Stellar Core:** [Vesna](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/vesna.html) · [Vodyanitsa](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/vodyanitsa.html) · [Odette](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/odette.html) · [Alyosha](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/alyosha.html) · [Sandrone](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/sandrone.html) · [Traveler (Cryo)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/traveler-cryo.html)
+- **6.x Lunar Core:** [Columbina](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/columbina.html) · [Lauma](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/lauma.html) · [Nefer](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/nefer.html) · [Flins](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/flins.html) · [Ineffa](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/ineffa.html)
 
-**Step 3 — upload.**
-On the empty repo page click **“uploading an existing file”**, then drag **everything inside this
-folder** (all `.html` files, `img/`, `style.css`, `src/`, …) into the browser. Wait for the upload to
-finish → **Commit changes**.
-> `index.html` must sit at the **top level** of the repo, not inside a subfolder. That is the one
-> mistake that breaks a first deploy.
+### 🧪 1-Click Preloaded Teams in the Builder
 
-**Step 4 — turn on Pages.**
-Repo **Settings** → **Pages** → *Build and deployment* → Source: **Deploy from a branch** →
-Branch: **main**, folder **/ (root)** → **Save**.
+Click any link below to open that 4-character lineup directly inside the live Analyzer:
 
-**Step 5 — open it.**
-Wait 1–2 minutes → `https://irminsul-forge.github.io`.
+- **[7.2 Flagship Stellar-Conduct](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=mitya,valeriy,odette,sucrose)** — Mitya · Valeriy · Odette · Sucrose
+- **[Budget 4★ Stellar-Conduct](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=mitya,valeriy,diona,fischl)** — Mitya · Valeriy · Diona · Fischl
+- **[Stellar Swirl Hypercarry](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=vesna,odette,vodyanitsa,faruzan)** — Vesna · Odette · Vodyanitsa · Faruzan
+- **[Lunar-Crystallize](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=zibai,columbina,linnea,illuga)** — Zibai · Columbina · Linnea · Illuga
+- **[Freeze Premium](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=skirk,furina,escoffier,vodyanitsa)** — Skirk · Furina · Escoffier · Vodyanitsa
+- **[Mavuika Melt Hypercarry](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=mavuika,citlali,xilonen,bennett)** — Mavuika · Citlali · Xilonen · Bennett
 
-### Live deployment & changing the domain
+---
 
-This repository is configured for **`https://joshuaramos-ux.github.io/Irminsul-Forge1.0`**. If you move to a custom domain or rename the repository, run:
+## 📖 How to Use Irminsul Forge
+
+### 1. Build & Analyze Any 4-Character Team
+1. Open the **[Team Builder](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)** and click any of the four team slots to pick a character (filter by **Element**, **Weapon**, **Rarity**, or **Owned ★**).
+2. Click any slotted character to inspect their **Best-in-Slot 5★, 5★ Alternatives, Best 4★, and Free/Craftable Weapons**, **Artifact Sets & Main Stats**, **Talent Priority**, **Constellation Stopping Points**, and **Best Teammates**.
+3. Check the **Team Analysis** panel on the right for:
+   - Active **Elemental Resonances**
+   - **Reaction Engine Checks** (whether your Stellar-Conduct, Stellar Swirl, or Lunar reaction has its required Linchpin/Moonsign enabler)
+   - **Role Coverage** (Main DPS, Sub-DPS, Buffer, Healer/Shielder)
+   - **Live Energy Recharge (ER%) Calculator** — toggle same-element batteries and Favonius weapons to see exact ER% targets for every party member
+   - **Auto-Complete Suggestions** when you have 1–3 slots filled and want the best 4th teammate
+
+### 2. Mark Your Owned Roster (`My roster ★`)
+- Click **`My roster`** in the Builder header (or switch the character picker to **`Mark owned`**) and star every character on your account.
+- Enable **`★ Owned only`** in the picker to build strictly from characters you have.
+- Visit the **[Teams page](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)** — every meta comp automatically syncs with your saved roster and displays **`4/4 Owned ✓`** or **`3/4 Owned`** badges!
+
+### 3. Save Favorite Comps & Share Team Links
+- Below the 4 team slots in the Builder, type an optional name and click **`+ Save current team`** to store up to 16 favorite lineups for 1-click switching.
+- Click **`Share team`** (or copy the browser URL, e.g. `builder.html?t=mitya,valeriy,odette,sucrose`) to send your exact team to friends on Discord or Reddit.
+
+### 4. Track Ascension & Talent Materials + Estimate Resin
+- On any character page, click **`Track <Character> →`**, or in the Builder click **`Track team`** in the top bar to add your whole 4-unit lineup at once.
+- Set each character's current **Level (`1–90`)**, boundary **Ascended** status, and **Normal / Skill / Burst Talent Levels (`1–10`)**, then enter how many materials you already own.
+- Click **`Tracker`** in the top bar to view:
+  - **Estimated Original Resin & Days** (at 180 Resin/day), World Boss runs, Talent Domain runs, and Ley Line Mora runs
+  - **Combined Multi-Character Shopping List** grouped by Boss Drops, Talent Books, Weekly Bosses, Local Specialties, Gems, Enemy Drops, and Crowns
+  - **`Export backup (.json)` / `Import backup`** so you can transfer your roster, saved teams, and farming progress between devices
+
+### 5. Find Who Uses Your Weapons & Artifact Sets
+- Open **[Gear (`weapons.html`)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)** and press `/` to search any weapon or artifact set.
+- Filter by weapon type (`Sword`, `Claymore`, `Polearm`, `Catalyst`, `Bow`) or tier (`Signature / BiS`, `5★ Alternatives`, `Best 4★`, `Free / Craftable`) to see every character who wants that piece and why.
+
+### 6. Use Offline as an App (PWA)
+- Irminsul Forge includes a full Web App Manifest and Service Worker — open **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** in Chrome, Edge, or Safari and choose **Install App** / **Add to Home Screen** for instant offline access. All data stays 100% private in your browser's `localStorage` (no sign-up, no tracking cookies, no server uploads).
+
+---
+
+## 🛠️ Running Locally & Changing the Deployment URL
+
+No build step or external dependencies are required — all pages are pre-rendered static HTML/CSS/JS with local `.webp` icons:
+
+```bash
+# Preview locally on http://localhost:8080
+python3 -m http.server 8080
+```
+
+If you fork this repository or move it to a custom domain, update all canonical links, Open Graph tags, JSON-LD structured data, `robots.txt`, and `sitemap.xml` in one command:
 
 ```bash
 python3 set-url.py https://YOUR-DOMAIN-OR-PAGES-URL
 ```
 
-then commit and push the updated files so canonical links, Open Graph tags, JSON-LD, `robots.txt` and `sitemap.xml` match.
-
-### Get found on Google
-
-After the site loads, add it to **Google Search Console**, submit `sitemap.xml`, and request indexing
-for `index.html`. The traffic comes from the 123 character pages — people search “mitya ascension
-materials” and “furina build”, not “genshin team builder”. Post a page or two in the relevant subreddit
-or Discord when a new character drops.
-
 ---
 
-## Why this name
+## 📜 License & Fan-Content Notice
 
-**Irminsul** is the world-tree that stores Teyvat's knowledge — where everything about the game is
-recorded. **Forge** is where builds get made. Together: the tree that knows every character, and the
-workshop where you assemble (and now track) them.
-
-No collision with an existing Genshin tool, not tied to a patch number or a reaction name (so it
-survives 7.3 and 8.0), and “Genshin” stays out of the brand and domain — the game name lives in page
-titles where it earns search traffic. `irminsulforge.gg` was unregistered if you want a custom domain.
-
----
-
-## Editing content
-
-Character data lives in `src/data.js`; materials live in `src/mats.js` (generated).
-
-```bash
-cd src
-python3 build.py            # rebuild the single-file builder
-python3 build.py --site     # rebuild the builder + all 127 static pages
-node server.js 8080         # local preview at http://localhost:8080
-
-# materials only, when new characters or items ship:
-python3 genmats.py          # rebuild per-step totals from the genshin-db snapshot
-python3 fetchmats.py        # pull any missing icons from the wiki
-python3 buildmats.py        # assemble src/mats.js from data + icons
-```
-
-`src/` is only needed when editing — the published pages are already generated, so the site keeps
-working if you never touch it. `src/README.md` documents the internals.
-
-**When patch 7.3 lands:** add the characters and banners to `src/data.js`, add their materials to
-`genmats.py`, run `genmats.py` → `fetchmats.py` → `buildmats.py` → `build.py --site`, copy the
-regenerated pages and `img/` back over the published files, bump the “last reviewed” date in
-`src/template.html`, commit.
-
----
-
-## Licence / fan-project notice
-
-- **Code** (HTML/CSS/JS/Python): MIT — do what you like with it.
-- **Game data, names, portrait, weapon and material art:** © COGNOSPHERE / HoYoverse. This is an
-  unofficial fan project, not affiliated with or endorsed by them, and it follows their fan-content
-  expectations: free to use, no paywall on the tool, no selling of assets. If you later add ads or
-  donations, re-read the HoYoverse fan-content guidelines first — donations and affiliate links are
-  usually safer than display ads over official art.
+- **Site Code (HTML / CSS / JS / Python):** MIT License.
+- **Game Data, Names & Icons:** © COGNOSPHERE / HoYoverse. **Irminsul Forge** is an unofficial, non-commercial fan project and is not affiliated with or endorsed by HoYoverse / COGNOSPHERE.

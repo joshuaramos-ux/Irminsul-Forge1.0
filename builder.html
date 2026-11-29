@@ -392,6 +392,24 @@ window.GTB_ANALYTICS = "";
 
   footer{margin-top:34px;border-top:1px solid #1e2f4b;padding-top:16px;font-size:12px;color:var(--muted)}
   footer b{color:#cfdcf3}
+  .savedbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:10px 12px;background:#0c1626;border:1px solid #1e2f4b;border-radius:12px}
+  .savedbar .slabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  .savedinput{background:#09111f;border:1px solid #2c4266;border-radius:8px;color:var(--txt);font-size:12.5px;padding:5px 10px;min-width:170px;outline:none}
+  .savedinput:focus{border-color:var(--gold2)}
+  .savedchip{display:inline-flex;align-items:center;gap:6px;background:#111f34;border:1px solid #2c4266;border-radius:999px;padding:3px 6px 3px 11px;font-size:12px;color:#dbe8fc}
+  .savedchip button{background:none;border:none;color:inherit;cursor:pointer;padding:0;font:inherit}
+  .savedchip .sload:hover{color:var(--gold);text-decoration:underline}
+  .savedchip .sdel{width:18px;height:18px;border-radius:50%;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  .savedchip .sdel:hover{background:#2a1b24;color:#ff9b9b}
+  .resingrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:0 0 14px}
+  .resincard{background:#0b1524;border:1px solid #223552;border-radius:10px;padding:9px 11px}
+  .resincard .rk{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .resincard .rv{font-size:15px;font-weight:700;color:var(--gold2);margin-top:2px}
+  .resincard .rs{font-size:11.3px;color:var(--muted);margin-top:1px}
+  .trkshop{background:#0a1322;border:1px solid #1e2f4b;border-radius:12px;padding:10px 12px;margin:10px 0 12px}
+  .trkshop summary{cursor:pointer;font-weight:650;font-size:13px;color:var(--gold2);outline:none}
+  .trkbackup{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #1b2b44}
+  .trkbackup-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -401,6 +419,7 @@ window.GTB_ANALYTICS = "";
     <nav>
       <a href="index.html">Characters</a>
       <a href="teams.html">Teams</a>
+      <a href="weapons.html">Gear</a>
       <a href="builder.html" class="active">Builder</a>
     </nav>
   </div>
@@ -417,6 +436,7 @@ window.GTB_ANALYTICS = "";
       <button class="btn" id="patchToggle">What's new in 7.2?</button>
       <button class="btn ghost" id="rosterBtn">My roster · 0</button>
       <button class="btn ghost" id="trackerBtn">Tracker · <span id="trackerCount">0</span></button>
+      <button class="btn ghost" id="trackTeamBtn" title="Add everyone in your current team to the material tracker">Track team</button>
       <button class="btn ghost" id="shareBtn">Share team</button>
       <button class="btn ghost" id="clearTeam">Clear team</button>
     </div>
@@ -455,6 +475,12 @@ window.GTB_ANALYTICS = "";
     <span class="hint">Click a slot → choose a character. Click any recommended partner to add them instantly.</span>
   </div>
   <div id="slots"></div>
+  <div class="savedbar" id="savedTeamsBar">
+    <span class="slabel">Saved comps</span>
+    <input class="savedinput" id="saveTeamName" placeholder="Optional team name…" maxlength="44" aria-label="Saved team name">
+    <button class="btn ghost small" id="saveTeamBtn">+ Save current team</button>
+    <div id="savedTeamsList" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  </div>
 
   <div class="sectionhead" style="margin-top:22px">
     <h2>Or start from a 7.2 meta team</h2>
@@ -474,7 +500,7 @@ window.GTB_ANALYTICS = "";
     <p><b>My roster:</b> the ★ toggle stores your owned characters in this browser (localStorage) so you can filter the picker down to what you actually have. It is device-local, never uploaded, and can be cleared from the same panel.</p>
     <p><b>Share links &amp; your tracker:</b> the team is encoded in the URL (<code>?t=mitya,valeriy,odette,sucrose</code>), so any link reproduces the same four characters. Your build tracker (levels, talent levels and collected materials) is stored in this browser's localStorage — no account, no upload, and it survives reloads. Clearing site data clears the tracker.</p>
     <p><b>Data review:</b> patch 7.2 “Hour of Ruin” · last reviewed <b>29 Nov 2026</b>. Features in this build: <b>REQ</b> Energy Recharge targets with Favonius/battery toggles · <b>CONS</b> constellation notes · <b>ROSTER</b> ★ owned-character filter · <b>TRACK</b> personal ascension &amp; talent material tracker · <b>LINK</b> shareable team URLs · <b>SITE</b> 123 static build pages with sitemap/JSON-LD. When 7.3 lands, re-check the banner panel and the Stellar-Conduct set recommendations first.</p>
-    <p><b>Heads-up:</b> Mitya's and Valeriy's numbers are transcribed from 7.2 checklists, and entries marked with the general-guidance note use archetype-standard weapons rather than a hand-verified best-in-slot list. Everything else is a curated build. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="builder.html">Team builder</a></p>
+    <p><b>Heads-up:</b> Mitya's and Valeriy's numbers are transcribed from 7.2 checklists, and entries marked with the general-guidance note use archetype-standard weapons rather than a hand-verified best-in-slot list. Everything else is a curated build. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="builder.html">Team builder</a></p>
   </footer>
 </div>
 
@@ -493,10 +519,20 @@ window.GTB_ANALYTICS = "";
 
 <div id="trackerModal" class="modal">
   <div class="mcard wide">
-    <h3>My build tracker</h3>
-    <p class="mnote">Every character you've entered progress for, with what's still missing at your current level and talent levels. Open a character, set the level and talent levels, then type the materials you already own — the math is done for you.</p>
+    <h3>My build tracker &amp; farming planner</h3>
+    <p class="mnote">Every character you've entered progress for, with estimated Resin, combined shopping list, and per-character progress. Open a character, set the level and talent levels, then type the materials you already own — the math is done for you.</p>
     <div id="trackerBody"></div>
-    <button class="btn ghost" data-close="#trackerModal">Close</button>
+    <div class="trkbackup">
+      <div class="trkbackup-btns">
+        <button class="btn ghost small" id="exportDataBtn">Export backup (.json)</button>
+        <label class="btn ghost small" style="cursor:pointer;display:inline-flex;align-items:center;margin:0">
+          Import backup
+          <input type="file" id="importDataInput" accept=".json,application/json" style="display:none">
+        </label>
+        <span class="trksaved" id="backupMsg"></span>
+      </div>
+      <button class="btn ghost" data-close="#trackerModal">Close</button>
+    </div>
   </div>
 </div>
 
@@ -2936,8 +2972,11 @@ function ascStage(lvl, ascendedAtCap) {
   return 6;
 }
 
-function addRows(into, rows) {
-  (rows || []).forEach(([name, count]) => { into[name] = (into[name] || 0) + count; });
+function addRows(into, rows, cats) {
+  (rows || []).forEach(([name, count, cat]) => {
+    into[name] = (into[name] || 0) + count;
+    if (cats && cat) cats[name] = cat;
+  });
   return into;
 }
 
@@ -2963,13 +3002,13 @@ function trackerPlan(name) {
   const ascLeft = (m.ascPhases || []).slice(stage);
   const nextAsc = (m.ascPhases || [])[stage] || null;
 
-  const ascNeed = {}, nextNeed = {}, talNeed = {};
-  ascLeft.forEach(rows => addRows(ascNeed, rows));
-  addRows(nextNeed, nextAsc);
+  const ascNeed = {}, nextNeed = {}, talNeed = {}, cats = {};
+  ascLeft.forEach(rows => addRows(ascNeed, rows, cats));
+  addRows(nextNeed, nextAsc, cats);
   let talMora = 0;
   for (let t = 0; t < 3; t++) {
     for (let lv = tal[t] + 1; lv <= 10; lv++) {
-      addRows(talNeed, (m.talSteps || [])[lv - 2]);
+      addRows(talNeed, (m.talSteps || [])[lv - 2], cats);
       talMora += TAL_MORA[lv - 2];
     }
   }
@@ -2977,7 +3016,7 @@ function trackerPlan(name) {
   const ascMora = ASC_MORA.slice(stage).reduce((a, b) => a + b, 0);
   const packAsc = (need) => Object.keys(need).map(n => {
     const want = need[n], got = Math.max(0, Number(have[n]) || 0);
-    return { name: n, want: want, have: got, avail: got, reserved: 0, miss: Math.max(0, want - got) };
+    return { name: n, cat: cats[n] || "other", want: want, have: got, avail: got, reserved: 0, miss: Math.max(0, want - got) };
   }).sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name));
 
   /* Allocate shared enemy drops to Ascension first so inventory is never double-counted */
@@ -2985,7 +3024,7 @@ function trackerPlan(name) {
     const want = need[n], got = Math.max(0, Number(have[n]) || 0);
     const reserved = ascNeed[n] || 0;
     const avail = Math.max(0, got - reserved);
-    return { name: n, want: want, have: got, avail: avail, reserved: reserved, miss: Math.max(0, want - avail) };
+    return { name: n, cat: cats[n] || "other", want: want, have: got, avail: avail, reserved: reserved, miss: Math.max(0, want - avail) };
   }).sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name));
 
   const ascRows = packAsc(ascNeed), talRows = packTal(talNeed), nextRows = packAsc(nextNeed);
@@ -3083,6 +3122,62 @@ function trackerSection(c) {
     </div>`;
 }
 
+/* ---------------- saved teams ---------------- */
+const SAVED_TEAMS = {
+  key: "irminsul:savedTeams",
+  items: [],
+  load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(this.key) || "[]");
+      if (Array.isArray(raw)) this.items = raw.filter(x => x && Array.isArray(x.team));
+    } catch (e) { this.items = []; }
+  },
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch (e) {}
+  },
+  add(name, team) {
+    const clean = team.map(n => (n && BY_NAME[n]) ? n : null).slice(0, 4);
+    while (clean.length < 4) clean.push(null);
+    if (!clean.some(Boolean)) return false;
+    const label = (name || "").trim() || clean.filter(Boolean).join(" · ");
+    this.items = [{ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), name: label, team: clean }]
+      .concat(this.items.filter(x => x.name !== label)).slice(0, 16);
+    this.save();
+    return true;
+  },
+  remove(id) {
+    this.items = this.items.filter(x => x.id !== id);
+    this.save();
+  }
+};
+SAVED_TEAMS.load();
+
+function renderSavedTeams() {
+  const list = $("#savedTeamsList");
+  if (!list) return;
+  if (!SAVED_TEAMS.items.length) {
+    list.innerHTML = `<span class="trksub">Save favorite 4-slot lineups here for 1-click switching.</span>`;
+    return;
+  }
+  list.innerHTML = SAVED_TEAMS.items.map(item =>
+    `<span class="savedchip">
+      <button type="button" class="sload" data-load-team="${esc(item.id)}" title="${esc(item.team.filter(Boolean).join(', '))}">${esc(item.name)}</button>
+      <button type="button" class="sdel" data-del-team="${esc(item.id)}" aria-label="Delete ${esc(item.name)}" title="Remove saved comp">×</button>
+    </span>`
+  ).join("");
+  list.querySelectorAll("[data-load-team]").forEach(btn => btn.addEventListener("click", () => {
+    const found = SAVED_TEAMS.items.find(x => x.id === btn.dataset.loadTeam);
+    if (!found) return;
+    state.team = found.team.slice(0, 4);
+    state.active = Math.max(0, state.team.findIndex(Boolean));
+    renderAll();
+  }));
+  list.querySelectorAll("[data-del-team]").forEach(btn => btn.addEventListener("click", () => {
+    SAVED_TEAMS.remove(btn.dataset.delTeam);
+    renderSavedTeams();
+  }));
+}
+
 /* ---------------- tracker overview ---------------- */
 function renderTracker() {
   const box = $("#trackerBody");
@@ -3091,12 +3186,25 @@ function renderTracker() {
   if (cnt) cnt.textContent = names.length;
   if (!box) return;
   if (!names.length) {
-    box.innerHTML = `<p class="trkempty">No characters tracked yet. Open any character, set their level and talent levels,
-      and they show up here with what you still need.</p>`;
+    box.innerHTML = `<p class="trkempty">No characters tracked yet. Click <b>Track team</b> in the top bar (or open any character and adjust their level/talents) to calculate missing materials and estimated Resin.</p>`;
     return;
   }
+  let totalMora = 0, bossMiss = 0, bookGreenEq = 0, weeklyMiss = 0;
+  const shop = {};
   const rows = names.map(n => {
     const p = trackerPlan(n);
+    totalMora += (p.ascMora + p.talMora);
+    p.ascRows.concat(p.talRows).forEach(r => {
+      if (r.miss <= 0) return;
+      if (!shop[r.name]) shop[r.name] = { name: r.name, cat: r.cat || "other", miss: 0 };
+      shop[r.name].miss += r.miss;
+      if (r.cat === "boss") bossMiss += r.miss;
+      else if (r.cat === "weekly") weeklyMiss += r.miss;
+      else if (r.cat === "book") {
+        const mult = r.name.indexOf("Philosophies of ") === 0 ? 9 : r.name.indexOf("Guide to ") === 0 ? 3 : 1;
+        bookGreenEq += r.miss * mult;
+      }
+    });
     const ascPct = pct(p.ascMiss, p.ascWant), talPct = pct(p.talMiss, p.talWant);
     return `<tr data-goto="${esc(n)}">
       <td class="trkc">${charImg(n, 30, "wavatar")}<span>${esc(n)}</span></td>
@@ -3108,10 +3216,47 @@ function renderTracker() {
       <td>${fmtMora(p.ascMora + p.talMora)}</td>
     </tr>`;
   }).join("");
-  box.innerHTML = `<table class="trktable"><thead><tr>
+
+  const bossRuns = Math.ceil(bossMiss / 2.75);
+  const bookRuns = Math.ceil(bookGreenEq / 10);
+  const moraRuns = Math.ceil(totalMora / 60000);
+  const weeklyRuns = Math.ceil(weeklyMiss / 2.4);
+  const estResin = (bossRuns * 40) + (bookRuns * 20) + (moraRuns * 20) + (weeklyRuns * 30);
+  const estDays = (estResin / 180).toFixed(1);
+
+  const catLabels = [
+    ["boss", "World Boss Drops"],
+    ["book", "Talent Books"],
+    ["weekly", "Weekly Trounce Drops"],
+    ["specialty", "Local Specialties"],
+    ["gem", "Ascension Gems"],
+    ["mob", "Common / Elite Enemy Drops"],
+    ["crown", "Crowns"]
+  ];
+  const shopItems = Object.values(shop);
+  const shopGroupsHtml = catLabels.map(([ck, label]) => {
+    const list = shopItems.filter(x => x.cat === ck).sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name));
+    if (!list.length) return "";
+    const lis = list.map(it => {
+      const src = (typeof IMG_MAT !== "undefined" && IMG_MAT[it.name]) || "";
+      const ic = src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : `<b>${esc(matInitial(it.name))}</b>`;
+      return `<li class="matli">${ic}<span class="mname" title="${esc(it.name)}">${esc(it.name)}</span><span class="mqty">×${it.miss}</span></li>`;
+    }).join("");
+    return `<div class="matgroup" style="margin-top:9px"><span class="mcat">${label}</span><ul class="matgrid">${lis}</ul></div>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="resingrid">
+      <div class="resincard"><div class="rk">Est. Original Resin</div><div class="rv">~${estResin.toLocaleString()}</div><div class="rs">~${estDays} days at 180 Resin/day</div></div>
+      <div class="resincard"><div class="rk">World Bosses</div><div class="rv">${bossMiss} drops</div><div class="rs">~${bossRuns} runs (40 Resin each)</div></div>
+      <div class="resincard"><div class="rk">Talent Domains</div><div class="rv">~${bookRuns} runs</div><div class="rs">20-Resin runs (WL8/9 avg)</div></div>
+      <div class="resincard"><div class="rk">Missing Mora</div><div class="rv">${fmtMora(totalMora)}</div><div class="rs">~${moraRuns} Ley Line runs · ${weeklyRuns} weekly clears</div></div>
+    </div>
+    <table class="trktable"><thead><tr>
       <th>Character</th><th>Level</th><th>Talents</th><th>Ascension</th><th>Talents</th><th>Missing</th><th>Mora</th>
     </tr></thead><tbody>${rows}</tbody></table>
-    <p class="trkhint">Click a row to open that character. Everything here lives in this browser only — no account, no upload.</p>`;
+    ${shopItems.length ? `<details class="trkshop" open><summary>Combined shopping list (${shopItems.length} material types still needed)</summary>${shopGroupsHtml}</details>` : `<p class="trkhint">All tracked characters have 100% of their needed materials collected!</p>`}
+    <p class="trkhint">Click any character row to edit their level, talents or inventory. Data stays in your browser — use Export/Import below to back it up.</p>`;
   box.querySelectorAll("[data-goto]").forEach(tr => tr.addEventListener("click", () => {
     const n = tr.dataset.goto;
     state.team[state.active] = n;
@@ -3249,12 +3394,35 @@ function renderAll() {
   if (inp) inp.value = shareLink();
 }
 
+function trackCurrentTeam(openOverview) {
+  let added = 0;
+  state.team.filter(Boolean).forEach(n => {
+    if (BY_NAME[n] && trackerPlan(n).available) {
+      if (!TRACK.data[n]) TRACK.set(n, { lvl: 1, tal: [1, 1, 1], have: {} });
+      added++;
+    }
+  });
+  renderDetail();
+  renderTracker();
+  if (openOverview) openModal("#trackerModal");
+  return added;
+}
+
 function init() {
+  const initTrackParam = (() => {
+    try { return new URLSearchParams(location.search).get("track") === "1"; } catch (e) { return false; }
+  })();
   renderBanners();
   renderPresets();
   renderPatchSets();
+  renderSavedTeams();
   renderTracker();
   renderAll();
+  if (initTrackParam) {
+    trackCurrentTeam(false);
+    const trkEl = $("#trkLvl") || $("#detail");
+    if (trkEl && trkEl.scrollIntoView) trkEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   $("#search").addEventListener("input", e => { state.q = e.target.value; renderPickerGrid(); });
 
@@ -3317,9 +3485,89 @@ function init() {
     renderAll();
   });
 
-  // tracker modal
+  // saved teams
+  const stb = $("#saveTeamBtn"), stn = $("#saveTeamName");
+  const doSaveTeam = () => {
+    if (SAVED_TEAMS.add(stn ? stn.value : "", state.team)) {
+      if (stn) stn.value = "";
+      renderSavedTeams();
+    }
+  };
+  if (stb) stb.addEventListener("click", doSaveTeam);
+  if (stn) stn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doSaveTeam(); } });
+
+  // track whole team + tracker modal + backup export/import
+  const ttb = $("#trackTeamBtn");
+  if (ttb) ttb.addEventListener("click", () => trackCurrentTeam(true));
+
   const tb = $("#trackerBtn");
-  if (tb) tb.addEventListener("click", () => { renderTracker(); openModal("#trackerModal"); });
+  if (tb) tb.addEventListener("click", () => {
+    const bm = $("#backupMsg");
+    if (bm) bm.textContent = "";
+    renderTracker();
+    openModal("#trackerModal");
+  });
+
+  const expBtn = $("#exportDataBtn");
+  if (expBtn) expBtn.addEventListener("click", () => {
+    const payload = {
+      app: "Irminsul Forge",
+      version: "7.2",
+      exportedAt: new Date().toISOString(),
+      owned: Array.from(state.owned),
+      savedTeams: SAVED_TEAMS.items,
+      tracker: TRACK.data
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "irminsul-forge-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    const bm = $("#backupMsg");
+    if (bm) bm.textContent = "Backup downloaded.";
+  });
+
+  const impInp = $("#importDataInput");
+  if (impInp) impInp.addEventListener("change", () => {
+    const f = impInp.files && impInp.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || "{}"));
+        if (Array.isArray(data.owned)) {
+          state.owned = new Set(data.owned.filter(n => BY_NAME[n]));
+          OWN.save(state.owned);
+          renderRosterCount();
+        }
+        if (Array.isArray(data.savedTeams)) {
+          SAVED_TEAMS.items = data.savedTeams.filter(x => x && Array.isArray(x.team)).slice(0, 16);
+          SAVED_TEAMS.save();
+          renderSavedTeams();
+        }
+        if (data.tracker && typeof data.tracker === "object") {
+          Object.keys(data.tracker).forEach(n => {
+            if (BY_NAME[n] && data.tracker[n] && typeof data.tracker[n] === "object") {
+              TRACK.data[n] = data.tracker[n];
+            }
+          });
+          TRACK.save();
+        }
+        renderAll();
+        renderTracker();
+        const bm = $("#backupMsg");
+        if (bm) bm.textContent = "Backup imported successfully.";
+      } catch (err) {
+        const bm = $("#backupMsg");
+        if (bm) bm.textContent = "Invalid backup JSON file.";
+      }
+      impInp.value = "";
+    };
+    reader.readAsText(f);
+  });
 
   // share modal
   const sb = $("#shareBtn");
