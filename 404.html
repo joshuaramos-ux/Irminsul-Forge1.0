@@ -5,24 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found — Irminsul Forge</title>
 <meta name="description" content="That page does not exist. Browse all Genshin characters instead.">
-<link rel="canonical" href="https://irminsul-forge.github.io/404.html">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="article">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Irminsul Forge">
 <meta property="og:title" content="Page not found — Irminsul Forge">
 <meta property="og:description" content="That page does not exist. Browse all Genshin characters instead.">
-<meta property="og:url" content="https://irminsul-forge.github.io/404.html">
-<meta property="og:image" content="https://irminsul-forge.github.io/img/char/mitya.webp">
+<meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found — Irminsul Forge">
 <meta name="twitter:description" content="That page does not exist. Browse all Genshin characters instead.">
 <meta name="theme-color" content="#0c1524">
+<script>
+(function(){
+  var p = location.pathname;
+  var m = p.match(/^(\/Irminsul-Forge1\.0\/)/i);
+  var root = m ? m[1] : "/";
+  if (p !== root && p.slice(root.length).indexOf("/") !== -1) {
+    var b = document.createElement("base");
+    b.href = root;
+    document.head.appendChild(b);
+  }
+})();
+</script>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Genshin Teams">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Irminsul Forge","url":"https://irminsul-forge.github.io/","potentialAction":{"@type":"SearchAction","target":"https://irminsul-forge.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<meta name="apple-mobile-web-app-title" content="Irminsul Forge">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -30,23 +40,24 @@
   <nav>
     <a href="index.html">Characters</a>
     <a href="teams.html">Teams</a>
+    <a href="weapons.html">Gear</a>
     <a href="builder.html">Builder</a>
   </nav>
 </div></header>
-<main class="wrap"><h1>404</h1><p>That page does not exist. <a href="index.html">Browse all characters →</a></p></main>
+<main class="wrap">
+  <div class="card" style="margin-top:28px">
+    <h1 style="margin-top:0">404 — Page not found</h1>
+    <p class="lead">That page does not exist or may have moved.</p>
+    <p style="margin:14px 0 4px">
+      <a class="cta" href="index.html">Browse all 123 characters →</a>
+      <a class="cta ghost" href="builder.html">Open team builder</a>
+    </p>
+  </div>
+</main>
 <footer class="site"><div class="wrap">
   <p><b>Irminsul Forge</b> — unofficial fan project for Genshin Impact patch 7.2 “Hour of Ruin”. Character names and game data belong to COGNOSPHERE / HoYoverse; this site is not affiliated with or endorsed by them.</p>
-  <p>Builds are community estimates, not gospel. Last data review: 2026-11-02. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="builder.html">Team builder</a></p>
+  <p>Builds are community estimates, not gospel. Last data review: 2026-11-29. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="builder.html">Team builder</a></p>
 </div></footer>
-<script>
-document.querySelectorAll('[data-q]').forEach(function(i){
-  var cards=[].slice.call(document.querySelectorAll('.gcard[data-name]'));
-  i.addEventListener('input',function(){
-    var q=i.value.toLowerCase().trim();
-    cards.forEach(function(c){c.style.display=(!q||c.dataset.name.indexOf(q)>-1)?'':'none';});
-  });
-});
-</script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });

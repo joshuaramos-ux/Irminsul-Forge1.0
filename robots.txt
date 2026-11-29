@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://irminsul-forge.github.io/sitemap.xml
+Sitemap: https://joshuaramos-ux.github.io/Irminsul-Forge1.0/sitemap.xml
