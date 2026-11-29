@@ -83,16 +83,15 @@ Branch: **main**, folder **/ (root)** → **Save**.
 **Step 5 — open it.**
 Wait 1–2 minutes → `https://irminsul-forge.github.io`.
 
-### If your address is not `irminsul-forge.github.io`
+### Live deployment & changing the domain
 
-The canonical/OG/sitemap URLs are baked to `https://irminsul-forge.github.io`. That only affects search
-engines and link previews — the site works either way. To correct it, download the repo and run:
+This repository is configured for **`https://joshuaramos-ux.github.io/Irminsul-Forge1.0`**. If you move to a custom domain or rename the repository, run:
 
 ```bash
-python3 set-url.py https://YOUR-USERNAME.github.io/irminsul-forge
+python3 set-url.py https://YOUR-DOMAIN-OR-PAGES-URL
 ```
 
-then re-upload (or commit) the changed files.
+then commit and push the updated files so canonical links, Open Graph tags, JSON-LD, `robots.txt` and `sitemap.xml` match.
 
 ### Get found on Google
 

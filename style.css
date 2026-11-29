@@ -48,6 +48,9 @@ border:1px solid #3d78c4;color:#fff;font-weight:600;font-size:13.5px;padding:9px
 .wlist{list-style:none;margin:0;padding:0}
 .wlist li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:11px 0;border-top:1px solid #1b2b44}
 .wlist li:first-child{border-top:none}
+.wlist li>a{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;color:inherit;text-decoration:none}
+.wlist li>a:hover{text-decoration:none}
+.wlist li>a:hover .wname{color:var(--gold2);text-decoration:underline}
 .wlist .wname{font-weight:650;font-size:14px}
 .wlist .why{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
 .rchip{display:inline-block;font-size:10.5px;border:1px solid #3a5478;color:#a9c6ea;border-radius:5px;
@@ -108,5 +111,5 @@ footer.site a{color:#a9c6ea}
 .related a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:#bcd0ea;background:#0b1524}
 @media(max-width:620px){
  h1{font-size:24px}.hero{grid-template-columns:92px 1fr;gap:13px}.hero img.portrait{width:92px;height:92px}
- header.top nav{font-size:12px;gap:11px}.wlist li{grid-template-columns:38px 1fr}.ico{width:38px;height:38px}
+ header.top nav{font-size:12px;gap:11px}.wlist li,.wlist li>a{grid-template-columns:38px 1fr}.ico{width:38px;height:38px}
 }
