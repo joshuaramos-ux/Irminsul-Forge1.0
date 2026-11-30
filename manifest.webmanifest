@@ -1,7 +1,7 @@
 {
   "name": "Irminsul Forge — Genshin 7.2 Builds, Teams & Tracker",
   "short_name": "Irminsul Forge",
-  "description": "4-slot team analyzer, 123 character build guides, weapon/artifact lookup, and Resin planner for Genshin Impact 7.2.",
+  "description": "Solo character builder, 4-slot team analyzer, 123 character build guides, weapon/artifact lookup, and Resin planner for Genshin Impact 7.2.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -34,6 +34,12 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "Solo Builder",
+      "short_name": "Solo",
+      "url": "./solo.html",
+      "icons": [{ "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
     {
       "name": "Team Builder",
       "short_name": "Builder",
