@@ -1,0 +1,12 @@
+{
+  "name": "irminsul-forge",
+  "private": true,
+  "description": "Static Genshin Impact 7.2 build site. No build step: the HTML is the product.",
+  "scripts": {
+    "check": "node tools/site-check.js",
+    "test": "node tools/site-check.js && node tools/app-test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
