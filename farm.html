@@ -274,8 +274,12 @@ async function buildPlan() {
     const moraResin = entries.reduce((a, e) => a + (e.moraRuns || 0) * 20, 0);
     totalResin = Math.ceil(remBoss / 2.75) * 40 + Math.ceil(remWeekly / 2.4) * 30 + Math.ceil(remBookEq / 10) * 20 + moraResin;
   }
-  const totalDays = Math.ceil(totalResin / 180);
-  return { empty: false, names, entries, items, totalResin, totalDays };
+  const fragile = loadFragile();
+  const netResin = Math.max(0, totalResin - fragile * 60);
+  const totalDays = Math.ceil(netResin / 180);
+  const bookResin = entries.reduce((a, e) => a + (e.runs.book || 0) * 20, 0);
+  const condensed = Math.floor(bookResin / 40);
+  return { empty: false, names, entries, items, totalResin, netResin, fragile, condensed, totalDays };
 }
 
 const CAT_LABEL = { boss: "Boss", book: "Talent books", weekly: "Weekly boss", specialty: "Local specialty", gem: "Ascension gems", mob: "Enemy drops", crown: "Crown", other: "Other" };
@@ -296,6 +300,10 @@ function renderPlan(p) {
       '<div class="stat"><b>' + p.totalDays + '</b><span>days at 180/day</span></div>' +
       '<div class="stat"><b>' + p.items.length + '</b><span>materials to farm</span></div>' +
     '</div>' +
+    '<div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">' +
+      '<span><b>' + p.condensed + '</b> condensed runs (books)</span>' +
+      '<label style="display:inline-flex;align-items:center;gap:5px">Fragile resin to spend: <input type="number" min="0" id="fragIn" value="' + p.fragile + '" style="width:54px;padding:2px 5px;border-radius:6px;border:1px solid var(--line2);background:var(--card21);color:var(--txt);font-size:12px"></label>' +
+    '</div>' +
     p.entries.map(e =>
       '<div class="frow"><span class="nm">' + esc(e.name) + '</span>' +
       '<span class="qty">' + e.resin.toLocaleString() + ' resin</span>' +
@@ -312,6 +320,8 @@ function renderPlan(p) {
       '<label style="font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px">bag <input type="number" min="0" class="bag-in" data-item="' + esc(it.name) + '" value="' + (it.have || 0) + '" style="width:54px;padding:2px 5px;border-radius:6px;border:1px solid var(--line2);background:var(--card21);color:var(--txt);font-size:12px"></label>' +
       '<span class="qty">' + it.miss + '</span></div>'
     ).join("");
+  const fEl = document.getElementById("fragIn");
+  if (fEl) fEl.addEventListener("change", () => { saveFragile(parseInt(fEl.value || "0", 10) || 0); render(); });
   box.querySelectorAll(".bag-in").forEach(inp => {
     inp.addEventListener("change", () => {
       const b = loadBag();
@@ -327,6 +337,9 @@ function renderPlan(p) {
 /* ------------------------------------------------------------------ calendar */
 const BAG_KEY = "irminsul:bag";
 const SRV_KEY = "irminsul:server";
+const FRAG_KEY = "irminsul:fragile";
+function loadFragile() { try { return Math.max(0, parseInt(localStorage.getItem(FRAG_KEY) || "0", 10) || 0); } catch { return 0; } }
+function saveFragile(v) { try { localStorage.setItem(FRAG_KEY, String(Math.max(0, v))); } catch {} }
 const SRV_OFF = { Asia: 8, EU: 1, NA: -5 };
 function loadBag() { try { return JSON.parse(localStorage.getItem(BAG_KEY) || "{}"); } catch { return {}; } }
 function saveBag(b) { try { localStorage.setItem(BAG_KEY, JSON.stringify(b)); } catch {} }

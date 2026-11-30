@@ -958,6 +958,20 @@ function loadHero(n){
     if (v >= bLo && v <= bHi) return { cls: "ok4", text: "✓ 4★ (" + fmt(sLo - v) + esc(m.unit) + " to 5★)" };
     return { cls: "", text: "-" + fmt(sLo - v) + esc(m.unit) + " to 5★" };
   }
+  function rvCalc(g) {
+    const cr = Number(document.getElementById("rvCr")?.value || 0);
+    const cd = Number(document.getElementById("rvCd")?.value || 0);
+    const er = Number(document.getElementById("rvEr")?.value || 0);
+    const em = Number(document.getElementById("rvEm")?.value || 0);
+    const sc = Number(document.getElementById("rvSc")?.value || 0);
+    const cv = 2 * cr + cd;
+    const scMax = g.scaling === "def" ? 7.29 : 5.83;
+    const rv = (cr / 3.89 + cd / 7.77 + er / 6.48 + em / 23.31 + sc / scMax) * 100;
+    const out = document.getElementById("rvOut");
+    if (out) out.innerHTML = (cr || cd || er || em || sc)
+      ? "<b>CV:</b> " + cv.toFixed(1) + "% · <b>RV:</b> " + Math.round(rv) + "%"
+      : "Enter substats to check Crit Value & Roll Value";
+  }
   function statSummary(g, ms) {
     const cr = ms.cr, cd = ms.cd;
     const parts = [];
@@ -1021,6 +1035,17 @@ function loadHero(n){
       '<h4 class="sub">Goal stat line (total on the stat screen)</h4>' +
       '<table class="sstat"><thead><tr><th>Stat</th><th>5★ build</th><th>Mostly 4★</th><th>Current</th><th class="why">Why</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div id="statSummary" style="font-size:12px;color:var(--muted);margin-top:6px">' + statSummary(g, myStats) + '</div>' +
+      '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2X2);font-size:12px">' +
+        '<b style="color:var(--txtX9)">Artifact piece check</b> ' +
+        '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:4px">' +
+          '<input type="number" step="any" id="rvCr" class="sstat-in" placeholder="CR%">' +
+          '<input type="number" step="any" id="rvCd" class="sstat-in" placeholder="CD%">' +
+          '<input type="number" step="any" id="rvEr" class="sstat-in" placeholder="ER%">' +
+          '<input type="number" step="any" id="rvEm" class="sstat-in" placeholder="EM">' +
+          '<input type="number" step="any" id="rvSc" class="sstat-in" placeholder="' + (g.scaling === "def" ? "DEF%" : g.scaling === "hp" ? "HP%" : "ATK%") + '">' +
+        '</span>' +
+        '<div id="rvOut" style="color:var(--muted);margin-top:4px">Enter substats to check Crit Value & Roll Value</div>' +
+      '</div>' +
       '<p class="note" style="font-size:12.1px;color:var(--muted);margin:8px 0 0">Gold band = comfortable 5★ range, dim band = realistic 4★ ceiling. Hit the lower bound first. Full per-slot 4★ vs 5★ breakdown is on <a href="' + slugOf(c.n) + '.html#stattargets">the ' + esc(c.n) + ' guide</a>.</p>' +
     '</section>';
   }
@@ -1063,6 +1088,10 @@ function loadHero(n){
         const sumEl = document.getElementById("statSummary");
         if (sumEl) sumEl.innerHTML = statSummary(g, ms);
       });
+    });
+    ["rvCr","rvCd","rvEr","rvEm","rvSc"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", function() { rvCalc(heroGoals(c)); });
     });
     renderSavedBar();
       });

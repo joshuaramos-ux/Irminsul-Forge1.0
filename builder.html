@@ -2624,6 +2624,10 @@ function renderAnalysis() {
   Object.entries(setOwners).forEach(([setName, who]) => {
     if (who.length > 1) engines.push(["warn", `<b>Artifact overlap:</b> ${who.join(" & ")} both want 4pc <em>${setName}</em> (doesn't stack — give one a flex set).`]);
   });
+  const soloEls = Object.entries(counts).filter(([, n]) => n === 1).map(([e]) => e);
+  if (team.length >= 3 && soloEls.length === team.length) {
+    engines.push(["warn", `<b>Energy check:</b> 4 different elements (no same-element battery) — aim for +15–25% extra ER% or run a Favonius support.`]);
+  }
   const sugg = Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
   box.innerHTML = `<section class="card">
