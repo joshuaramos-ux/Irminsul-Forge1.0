@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Irminsul Forge · Genshin 7.2 Team Builder">
 <meta name="twitter:description" content="Pick a character, get best weapons (4★ + F2P), best teammates, artifacts for 7.2, talent priority, ER targets and a personal ascension &amp; talent material tracker.">
+<meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -128,6 +129,9 @@ window.GTB_ANALYTICS = "";
   .slot-x{position:absolute;top:8px;right:8px;background:#22334f;border:1px solid var(--line);color:#cfdcf3;
     width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;z-index:2}
   .slot-x:hover{background:#4a2b2b;border-color:#7a3b3b;color:#fff}
+  .slot-swap{position:absolute;top:8px;right:36px;background:#22334f;border:1px solid var(--line);color:#cfdcf3;
+    width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;z-index:2}
+  .slot-swap:hover{background:#2b3f61;border-color:var(--gold2);color:#fff}
 
   /* ---------- presets ---------- */
   #presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;margin:16px 0 6px}
@@ -472,7 +476,7 @@ window.GTB_ANALYTICS = "";
 
   <div class="sectionhead">
     <h2>Your team</h2>
-    <span class="hint">Click a slot → choose a character. Click any recommended partner to add them instantly.</span>
+    <span class="hint">Click a slot to inspect · click an empty slot (or ⇄) to choose a character · click any recommended partner to add them.</span>
   </div>
   <div id="slots"></div>
   <div class="savedbar" id="savedTeamsBar">
@@ -2355,7 +2359,15 @@ const PRESETS = [
   { name: "Lunar-Crystallize", team: ["Zibai", "Columbina", "Linnea", "Illuga"],
     why: "Zibai on field with Columbina enabling, Linnea shredding Geo RES and Illuga buffing — the highest-DPS Lunar composition right now." },
   { name: "Lunar-Charged", team: ["Flins", "Ineffa", "Columbina", "Sucrose"],
-    why: "Flins carries, Ineffa adds off-field Lunar-Charged damage and a shield, Columbina buffs the reaction, Sucrose shares EM." }
+    why: "Flins carries, Ineffa adds off-field Lunar-Charged damage and a shield, Columbina buffs the reaction, Sucrose shares EM." },
+  { name: "Mavuika Melt hypercarry", team: ["Mavuika", "Citlali", "Xilonen", "Bennett"],
+    why: "Natlan's premier Melt ceiling: Citlali enables forward Melt + shields, Xilonen shreds RES & fuels Fighting Spirit, Bennett stacks massive ATK." },
+  { name: "Neuvillette Furina hypercarry", team: ["Neuvillette", "Furina", "Kazuha", "Xilonen"],
+    why: "Effortless AoE consistency: Neuvillette self-sustains Furina's Fanfare stacks while Kazuha and Xilonen double-shred Hydro RES." },
+  { name: "Arlecchino Overload (Chevreuse)", team: ["Arlecchino", "Fischl", "Chevreuse", "Bennett"],
+    why: "One 5★ surrounded by three powerhouse 4★ units: Chevreuse provides 40% Pyro/Electro RES shred without needing Anemo." },
+  { name: "Alhaitham Quickbloom", team: ["Alhaitham", "Nahida", "Xingqiu", "Kuki Shinobu"],
+    why: "High-floor Dendro staple: Xingqiu + Shinobu trigger constant Hyperblooms while Alhaitham and Nahida drive Spread damage." }
 ];
 
 /* ---------- share links ----------------------------------------------- */
@@ -2366,6 +2378,7 @@ function updateURL() {
   try {
     const slugs = state.team.filter(Boolean).map(slugOf).join(",");
     const url = new URL(location.href);
+    url.searchParams.delete("track");
     if (slugs) url.searchParams.set("t", slugs); else url.searchParams.delete("t");
     history.replaceState(null, "", url.toString().replace(/%2C/g, ","));
   } catch (e) { /* file:// or sandboxed context — share button still works */ }
@@ -2375,7 +2388,9 @@ function teamFromURL() {
   try {
     const raw = new URLSearchParams(location.search).get("t");
     if (!raw) return null;
-    return raw.split(",").slice(0, SLOTS).map(s => SLUG2NAME[s.trim()] || null);
+    const t = raw.split(",").slice(0, SLOTS).map(s => SLUG2NAME[s.trim()] || null);
+    while (t.length < SLOTS) t.push(null);
+    return t.some(Boolean) ? t : null;
   } catch (e) { return null; }
 }
 
@@ -2383,6 +2398,7 @@ function shareLink() {
   const slugs = state.team.filter(Boolean).map(slugOf).join(",");
   try {
     const url = new URL(location.href);
+    url.searchParams.delete("track");
     url.searchParams.set("t", slugs || "");
     url.hash = "";
     if (!slugs) url.searchParams.delete("t");
@@ -2396,6 +2412,7 @@ const INIT_TEAM = (() => {
     const raw = new URLSearchParams(location.search).get("t");
     if (!raw) return null;
     const t = raw.split(",").slice(0, 4).map(s => SLUG2NAME[s.trim()] || null);
+    while (t.length < 4) t.push(null);
     return t.some(Boolean) ? t : null;
   } catch (e) { return null; }
 })();
@@ -2449,13 +2466,15 @@ const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;",
 function renderSlots() {
   const wrap = $("#slots");
   wrap.innerHTML = "";
+  while (state.team.length < SLOTS) state.team.push(null);
   state.team.forEach((name, i) => {
     const c = name ? BY_NAME[name] : null;
     const card = document.createElement("div");
     card.className = "slot" + (state.active === i ? " active" : "") + (c ? " filled" : "");
     if (c) card.style.setProperty("--el", EL_COLOR[c.e]);
     card.innerHTML = c
-      ? `<button class="slot-x" title="Remove" data-remove="${i}">×</button>
+      ? `<button class="slot-swap" title="Swap character" data-swap="${i}">⇄</button>
+         <button class="slot-x" title="Remove" data-remove="${i}">×</button>
          <div class="slot-body">
            ${charImg(c.n, 54, "chavatar")}
            <div class="slot-info">
@@ -2475,6 +2494,16 @@ function renderSlots() {
         renderAll();
         return;
       }
+      if (ev.target.dataset.swap !== undefined) {
+        state.active = +ev.target.dataset.swap;
+        openPicker(state.active);
+        return;
+      }
+      if (c && state.active !== i) {
+        state.active = i;
+        renderAll();
+        return;
+      }
       state.active = i;
       openPicker(i);
     });
@@ -2490,10 +2519,14 @@ function wlist(title, arr, kind, iconType, rarity) {
     <ul class="wlist">
       ${arr.map(([n, note]) => {
         const ref = iconType === "char" ? null : refineInfo(n, rarity === undefined ? 4 : rarity);
+        const cleanW = iconType === "weapon" ? stripParen(n) : "";
+        const nameNode = iconType === "weapon"
+          ? `<a class="wname" href="weapons.html?q=${encodeURIComponent(cleanW)}" style="color:inherit;text-decoration:none" title="See all characters who use ${esc(cleanW)}">${esc(n)}</a>`
+          : `<span class="wname">${esc(n)}</span>`;
         return `<li>
         ${iconType === "char" ? charImg(n, 30, "wavatar") : weaponImg(n, 30)}
         <div class="wtext">
-          <span class="wrow"><span class="wname">${esc(n)}</span>${ref ? `<span class="refine ${ref.lv}" title="${esc(ref.detail)}">${esc(ref.label)}</span>` : ""}</span>
+          <span class="wrow">${nameNode}${ref ? `<span class="refine ${ref.lv}" title="${esc(ref.detail)}">${esc(ref.label)}</span>` : ""}</span>
           <span class="wnote">${esc(note)}</span>
         </div>
       </li>`; }).join("")}
@@ -2504,13 +2537,13 @@ function artChips(text) {
   const found = SET_LIST.filter(s => text.includes(s.n));
   if (!found.length) return "";
   return `<div class="setchips">${found.map(s => `
-    <div class="setchip">
+    <a class="setchip" href="weapons.html?tab=sets&amp;q=${encodeURIComponent(s.n)}" style="color:inherit;text-decoration:none" title="See all characters using ${esc(s.n)}">
       ${setImg(s.n, 44)}
       <div class="settext">
         <span class="setname">${esc(s.n)}${/^[67]/.test(s.ver) ? ` <em class="setbadge">v${s.ver}</em>` : ""}</span>
         <span class="setnote">${esc(s.tag)}</span>
       </div>
-    </div>`).join("")}</div>`;
+    </a>`).join("")}</div>`;
 }
 
 function renderDetail() {
@@ -2705,10 +2738,11 @@ function renderAnalysis() {
   const counts = {};
   team.forEach(c => counts[c.e] = (counts[c.e] || 0) + 1);
   const resLines = [];
+  const partyNote = team.length < 4 ? ` <span class="muted">(activates once all 4 party slots are filled)</span>` : "";
   Object.entries(counts).forEach(([e, n]) => {
-    if (n >= 2) resLines.push(`<li><b style="color:${EL_COLOR[e]}">${e} Resonance · ${RESONANCE[e][0]}</b><span>${RESONANCE[e][1]}</span></li>`);
+    if (n >= 2) resLines.push(`<li><b style="color:${EL_COLOR[e]}">${e} Resonance · ${RESONANCE[e][0]}${partyNote}</b><span>${RESONANCE[e][1]}</span></li>`);
   });
-  if (Object.keys(counts).length >= 4) resLines.push(`<li><b>Protective Canopy</b><span>All elemental RES +15% (four different elements).</span></li>`);
+  if (team.length === 4 && Object.keys(counts).length >= 4) resLines.push(`<li><b>Protective Canopy</b><span>All elemental RES +15% (four different elements).</span></li>`);
 
   const has = e => team.some(c => c.e === e);
   const tag = t => team.filter(c => (c.tags || []).includes(t));
@@ -3599,6 +3633,11 @@ function init() {
 
 document.addEventListener("DOMContentLoaded", init);
 
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
 </script>
 </body>
 </html>
