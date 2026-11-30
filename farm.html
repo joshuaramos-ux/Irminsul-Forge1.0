@@ -262,18 +262,17 @@ async function buildPlan() {
   let totalResin = entries.reduce((a, e) => a + e.resin, 0);
   const hasBag = items.some(it => it.have > 0);
   if (hasBag) {
-    let saved = 0;
+    let remBoss = 0, remWeekly = 0, remBookEq = 0;
     items.forEach(it => {
-      const used = Math.min(it.need, it.have);
-      if (!used) return;
-      if (it.cat === "boss") saved += Math.floor(used / 2.75) * 40;
-      else if (it.cat === "weekly") saved += Math.floor(used / 2.4) * 30;
+      if (it.cat === "boss") remBoss += it.miss;
+      else if (it.cat === "weekly") remWeekly += it.miss;
       else if (it.cat === "book") {
         const mult = /^Philosophies/.test(it.name) ? 9 : /^Guide/.test(it.name) ? 3 : 1;
-        saved += Math.floor((used * mult) / 10) * 20;
+        remBookEq += it.miss * mult;
       }
     });
-    totalResin = Math.max(0, totalResin - saved);
+    const moraResin = entries.reduce((a, e) => a + (e.moraRuns || 0) * 20, 0);
+    totalResin = Math.ceil(remBoss / 2.75) * 40 + Math.ceil(remWeekly / 2.4) * 30 + Math.ceil(remBookEq / 10) * 20 + moraResin;
   }
   const totalDays = Math.ceil(totalResin / 180);
   return { empty: false, names, entries, items, totalResin, totalDays };

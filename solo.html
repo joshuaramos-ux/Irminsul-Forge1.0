@@ -958,6 +958,22 @@ function loadHero(n){
     if (v >= bLo && v <= bHi) return { cls: "ok4", text: "✓ 4★ (" + fmt(sLo - v) + esc(m.unit) + " to 5★)" };
     return { cls: "", text: "-" + fmt(sLo - v) + esc(m.unit) + " to 5★" };
   }
+  function statSummary(g, ms) {
+    const cr = ms.cr, cd = ms.cd;
+    const parts = [];
+    if (cr !== undefined && cd !== undefined && !isNaN(cr) && !isNaN(cd)) {
+      const cv = 2 * Number(cr) + Number(cd);
+      const ratio = Number(cr) > 0 ? (Number(cd) / Number(cr)).toFixed(2) : "—";
+      parts.push("<b>Crit Value:</b> " + cv.toFixed(1) + "% (1:" + ratio + " ratio)");
+    }
+    const entered = g.metrics.filter(m => ms[m.k] !== undefined && ms[m.k] !== "" && !isNaN(ms[m.k]));
+    if (entered.length) {
+      const hit5 = entered.filter(m => Number(ms[m.k]) >= m.full[0]).length;
+      const hit4 = entered.filter(m => Number(ms[m.k]) >= m.budget[0]).length;
+      parts.push("<b>Targets met:</b> " + hit5 + "/" + entered.length + " at 5★ min (" + hit4 + "/" + entered.length + " at 4★ min)");
+    }
+    return parts.join(" · ");
+  }
   function statBand(m, curVal) {
     const max = MAXV[m.k] || 100;
     const pct = v => Math.min(100, Math.max(0, v / max * 100)).toFixed(1);
@@ -1004,6 +1020,7 @@ function loadHero(n){
       '<p class="note" style="font-size:12.2px;color:var(--muted);margin:8px 0 0">' + esc(g.mains.note) + '</p>' +
       '<h4 class="sub">Goal stat line (total on the stat screen)</h4>' +
       '<table class="sstat"><thead><tr><th>Stat</th><th>5★ build</th><th>Mostly 4★</th><th>Current</th><th class="why">Why</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div id="statSummary" style="font-size:12px;color:var(--muted);margin-top:6px">' + statSummary(g, myStats) + '</div>' +
       '<p class="note" style="font-size:12.1px;color:var(--muted);margin:8px 0 0">Gold band = comfortable 5★ range, dim band = realistic 4★ ceiling. Hit the lower bound first. Full per-slot 4★ vs 5★ breakdown is on <a href="' + slugOf(c.n) + '.html#stattargets">the ' + esc(c.n) + ' guide</a>.</p>' +
     '</section>';
   }
@@ -1043,6 +1060,8 @@ function loadHero(n){
         if (dEl) { dEl.className = "sstat-delta " + d.cls; dEl.textContent = d.text; }
         const bRow = document.querySelector('tr.sbandrow[data-band="' + k + '"] td');
         if (bRow) bRow.innerHTML = statBand(m, inp.value);
+        const sumEl = document.getElementById("statSummary");
+        if (sumEl) sumEl.innerHTML = statSummary(g, ms);
       });
     });
     renderSavedBar();
