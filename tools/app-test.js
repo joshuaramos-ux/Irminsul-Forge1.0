@@ -266,6 +266,30 @@ function contrastProblems(root) {
   if (failures) { console.error('app-test: ' + failures + ' check(s) failed'); process.exit(1); }
   console.log('app-test: all checks passed');
 
+
+  // New feature regression checks
+  console.log('\nnew features');
+  {
+    const soloDoc = await open('solo.html', '?c=mitya');
+    const crIn = soloDoc.querySelector('.sstat-in[data-stat="cr"]');
+    check('solo.html has current-stat input', !!crIn);
+
+    const rvCr = soloDoc.getElementById('rvCr');
+    const rvCd = soloDoc.getElementById('rvCd');
+    check('solo.html has RV/CV inputs', !!(rvCr && rvCd));
+
+  }
+  {
+    const farmDoc = await open('farm.html', '', w => {
+      w.localStorage.setItem('irminsul:tracker', JSON.stringify({
+        Mitya: { lvl: 70, asc: false, tal: [6, 8, 6], tgtLvl: 90, tgtTal: [9, 9, 9] }
+      }));
+    });
+    const fragIn = farmDoc.getElementById('fragIn');
+    const bagIn = farmDoc.querySelector('.bag-in');
+    check('farm.html has fragile & bag inputs', !!(fragIn && bagIn));
+  }
+
   console.log('\ncolour themes');
   const themePages = [
     ['index.html', ''],

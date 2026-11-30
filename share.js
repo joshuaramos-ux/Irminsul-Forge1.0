@@ -271,6 +271,32 @@
 
       host.appendChild(bar);
     }
+
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        function showUpdate(worker) {
+          if (!worker || document.getElementById("swUpdateBtn")) return;
+          var host = document.querySelector(".if-tools");
+          if (!host) return;
+          var btn = document.createElement("button");
+          btn.id = "swUpdateBtn";
+          btn.type = "button";
+          btn.textContent = "Update available · Reload";
+          btn.style.fontWeight = "700";
+          btn.addEventListener("click", function () { location.reload(); });
+          host.insertBefore(btn, host.firstChild);
+        }
+        if (reg.waiting) showUpdate(reg.waiting);
+        reg.addEventListener("updatefound", function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate(nw);
+          });
+        });
+      }).catch(function () {});
+    }
   }
 
 

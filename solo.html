@@ -958,6 +958,25 @@ function loadHero(n){
     if (v >= bLo && v <= bHi) return { cls: "ok4", text: "✓ 4★ (" + fmt(sLo - v) + esc(m.unit) + " to 5★)" };
     return { cls: "", text: "-" + fmt(sLo - v) + esc(m.unit) + " to 5★" };
   }
+  const MY_PIECES_KEY = "gtb72:myPieces";
+  function loadMyPieces(slug) {
+    try { return (JSON.parse(localStorage.getItem(MY_PIECES_KEY) || "{}")[slug]) || {}; } catch (e) { return {}; }
+  }
+  function saveMyPiece(slug, slot, obj) {
+    try {
+      const all = JSON.parse(localStorage.getItem(MY_PIECES_KEY) || "{}");
+      all[slug] = all[slug] || {};
+      all[slug][slot] = obj;
+      localStorage.setItem(MY_PIECES_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function piecesSumText(slug) {
+    const ps = loadMyPieces(slug), slots = Object.keys(ps);
+    if (!slots.length) return "";
+    const tot = { cr: 0, cd: 0, er: 0, em: 0, sc: 0 };
+    slots.forEach(k => { const x = ps[k]; tot.cr += x.cr || 0; tot.cd += x.cd || 0; tot.er += x.er || 0; tot.em += x.em || 0; tot.sc += x.sc || 0; });
+    return "Saved (" + slots.length + "/5): +" + tot.cr.toFixed(1) + "% CR, +" + tot.cd.toFixed(1) + "% CD, +" + tot.er.toFixed(1) + "% ER, +" + Math.round(tot.em) + " EM";
+  }
   function rvCalc(g) {
     const cr = Number(document.getElementById("rvCr")?.value || 0);
     const cd = Number(document.getElementById("rvCd")?.value || 0);
@@ -1037,6 +1056,10 @@ function loadHero(n){
       '<div id="statSummary" style="font-size:12px;color:var(--muted);margin-top:6px">' + statSummary(g, myStats) + '</div>' +
       '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2X2);font-size:12px">' +
         '<b style="color:var(--txtX9)">Artifact piece check</b> ' +
+        '<select id="rvSlot" style="background:var(--card21);color:var(--txtX9);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;font-size:12px">' +
+          '<option>Flower</option><option>Feather</option><option>Sands</option><option>Goblet</option><option>Circlet</option>' +
+        '</select> ' +
+        '<button type="button" id="rvSave" style="background:var(--card21);color:var(--txtX9);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer">Save piece</button> ' +
         '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:4px">' +
           '<input type="number" step="any" id="rvCr" class="sstat-in" placeholder="CR%">' +
           '<input type="number" step="any" id="rvCd" class="sstat-in" placeholder="CD%">' +
@@ -1045,6 +1068,7 @@ function loadHero(n){
           '<input type="number" step="any" id="rvSc" class="sstat-in" placeholder="' + (g.scaling === "def" ? "DEF%" : g.scaling === "hp" ? "HP%" : "ATK%") + '">' +
         '</span>' +
         '<div id="rvOut" style="color:var(--muted);margin-top:4px">Enter substats to check Crit Value & Roll Value</div>' +
+        '<div id="rvSum" style="color:var(--muted);margin-top:2px">' + piecesSumText(slugOf(c.n)) + '</div>' +
       '</div>' +
       '<p class="note" style="font-size:12.1px;color:var(--muted);margin:8px 0 0">Gold band = comfortable 5★ range, dim band = realistic 4★ ceiling. Hit the lower bound first. Full per-slot 4★ vs 5★ breakdown is on <a href="' + slugOf(c.n) + '.html#stattargets">the ' + esc(c.n) + ' guide</a>.</p>' +
     '</section>';
@@ -1088,6 +1112,20 @@ function loadHero(n){
         const sumEl = document.getElementById("statSummary");
         if (sumEl) sumEl.innerHTML = statSummary(g, ms);
       });
+    });
+    const rvSaveBtn = document.getElementById("rvSave");
+    if (rvSaveBtn) rvSaveBtn.addEventListener("click", function() {
+      const slot = document.getElementById("rvSlot")?.value || "Flower";
+      const obj = {
+        cr: Number(document.getElementById("rvCr")?.value || 0),
+        cd: Number(document.getElementById("rvCd")?.value || 0),
+        er: Number(document.getElementById("rvEr")?.value || 0),
+        em: Number(document.getElementById("rvEm")?.value || 0),
+        sc: Number(document.getElementById("rvSc")?.value || 0)
+      };
+      saveMyPiece(slugOf(c.n), slot, obj);
+      const sumEl = document.getElementById("rvSum");
+      if (sumEl) sumEl.textContent = piecesSumText(slugOf(c.n));
     });
     ["rvCr","rvCd","rvEr","rvEm","rvSc"].forEach(function(id) {
       const el = document.getElementById(id);
