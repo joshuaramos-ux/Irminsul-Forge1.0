@@ -1,5 +1,5 @@
 /* Offline shell for the static build guides */
-const CACHE = "gtb-v9";
+const CACHE = "gtb-v10";
 const SHELL = [
   "index.html",
   "teams.html",
@@ -35,7 +35,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
 
-  if (/\.(webp|png|jpg|jpeg|svg|css|js|webmanifest)$/i.test(u.pathname)) {
+  if (/\.(webp|png|jpg|jpeg|svg|css|js|webmanifest|json)$/i.test(u.pathname)) {
     e.respondWith(
       caches.match(r).then(hit => hit || fetch(r).then(res => {
         if (res && res.ok && res.status === 200) {
