@@ -424,6 +424,7 @@ window.GTB_ANALYTICS = "";
       <a href="index.html">Characters</a>
       <a href="teams.html">Teams</a>
       <a href="weapons.html">Gear</a>
+      <a href="solo.html">Solo</a>
       <a href="builder.html" class="active">Builder</a>
     </nav>
   </div>
@@ -504,7 +505,7 @@ window.GTB_ANALYTICS = "";
     <p><b>My roster:</b> the ★ toggle stores your owned characters in this browser (localStorage) so you can filter the picker down to what you actually have. It is device-local, never uploaded, and can be cleared from the same panel.</p>
     <p><b>Share links &amp; your tracker:</b> the team is encoded in the URL (<code>?t=mitya,valeriy,odette,sucrose</code>), so any link reproduces the same four characters. Your build tracker (levels, talent levels and collected materials) is stored in this browser's localStorage — no account, no upload, and it survives reloads. Clearing site data clears the tracker.</p>
     <p><b>Data review:</b> patch 7.2 “Hour of Ruin” · last reviewed <b>29 Nov 2026</b>. Features in this build: <b>REQ</b> Energy Recharge targets with Favonius/battery toggles · <b>CONS</b> constellation notes · <b>ROSTER</b> ★ owned-character filter · <b>TRACK</b> personal ascension &amp; talent material tracker · <b>LINK</b> shareable team URLs · <b>SITE</b> 123 static build pages with sitemap/JSON-LD. When 7.3 lands, re-check the banner panel and the Stellar-Conduct set recommendations first.</p>
-    <p><b>Heads-up:</b> Mitya's and Valeriy's numbers are transcribed from 7.2 checklists, and entries marked with the general-guidance note use archetype-standard weapons rather than a hand-verified best-in-slot list. Everything else is a curated build. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="builder.html">Team builder</a></p>
+    <p><b>Heads-up:</b> Mitya's and Valeriy's numbers are transcribed from 7.2 checklists, and entries marked with the general-guidance note use archetype-standard weapons rather than a hand-verified best-in-slot list. Everything else is a curated build. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="solo.html">Solo builder</a> · <a href="builder.html">Team builder</a></p>
   </footer>
 </div>
 
@@ -2581,6 +2582,7 @@ function renderDetail() {
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="btn gold" style="text-decoration:none" href="solo.html?c=${esc(slugOf(c.n))}">Solo build →</a>
         <a class="btn ghost" style="text-decoration:none" href="${esc(slugOf(c.n))}.html">Full guide →</a>
         <button class="btn ghost" id="clearSlot">Remove from team</button>
       </div>

@@ -1,14 +1,15 @@
-# Irminsul Forge — Genshin Impact 7.2 Team Builder, Builds & Farming Planner
+# Irminsul Forge — Genshin Impact 7.2 Solo & Team Builders, Builds & Farming Planner
 
 > **Live Website — Click to Open Immediately:**  
 > ### 👉 **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)**
 
 [![Open Live Site](https://img.shields.io/badge/Live_Site-Open_Irminsul_Forge-2b5fa8?style=for-the-badge)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)
+[![Solo Character Builder](https://img.shields.io/badge/Tool-Solo_Character_Builder-ffb86b?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)
 [![Team Builder](https://img.shields.io/badge/Tool-4--Slot_Team_Builder-e8c068?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)
 [![Meta Teams](https://img.shields.io/badge/Comps-12_Proven_7.2_Teams-4fb0ff?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)
 [![Weapons & Artifacts](https://img.shields.io/badge/Lookup-Weapons_%26_Artifacts-7ce8c0?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)
 
-**Irminsul Forge** is a fast, zero-account, offline-capable **Genshin Impact Patch 7.2 (“Hour of Ruin”)** build guide, 4-slot team analyzer, weapon/artifact reverse lookup, and ascension/talent Resin planner covering **all 123 playable characters** — written for real accounts with **5★, 4★, and free/craftable options** side by side.
+**Irminsul Forge** is a fast, zero-account, offline-capable **Genshin Impact Patch 7.2 (“Hour of Ruin”)** build guide, solo character builder, 4-slot team analyzer, weapon/artifact reverse lookup, and ascension/talent Resin planner covering **all 123 playable characters** — written for real accounts with **5★, 4★, and free/craftable options** side by side.
 
 ---
 
@@ -17,6 +18,7 @@
 | Page / Tool | Direct Link | What You Can Do |
 | :--- | :--- | :--- |
 | **🏠 All 123 Characters** | **[Open Character Index →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** | Search & filter all 123 characters by Element, Weapon, Rarity, or Role (`/` to search), plus view live 7.2 banners. |
+| **🎛️ Solo Character Builder** | **[Open Solo Builder →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)** | Tune one character completely — weapon & refinement, 4pc or 2pc+2pc artifacts, 5-piece main stats, constellations, Level/Talent goals, live build checks & exact Resin cost. |
 | **⚙️ Interactive Team Builder** | **[Open Team Builder →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)** | Assemble 4-character teams with live Resonance, Reaction Enabler checks, Energy Recharge targets, Saved Comps & Material Tracker. |
 | **🏆 Best 7.2 Teams** | **[Open Meta & Budget Comps →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)** | Browse 12 proven Stellar, Lunar, Melt, Overload, Freeze & Dendro comps — automatically checked against your owned roster. |
 | **🗡️ Weapons & Artifacts** | **[Open Gear Lookup →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)** | Search any of **115 weapons** or **36 artifact sets** to see every character who uses them (`BiS`, `5★ Alt`, `4★`, `Free`). |
@@ -38,9 +40,30 @@ Click any link below to open that 4-character lineup directly inside the live An
 - **[Freeze Premium](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=skirk,furina,escoffier,vodyanitsa)** — Skirk · Furina · Escoffier · Vodyanitsa
 - **[Mavuika Melt Hypercarry](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html?t=mavuika,citlali,xilonen,bennett)** — Mavuika · Citlali · Xilonen · Bennett
 
+### 🎛️ 1-Click Preloaded Solo Builds
+
+- **[Mitya · BiS Stellar-Conduct carry](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html?c=mitya)** — 4pc Disenchantment in Deep Shadow, EM / EM / CRIT, no Elemental DMG% goblet.
+- **[Valeriy · Favonius R5 support](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html?c=valeriy&w=favonius-sword&r=5&ci=crit-rate)** — ER% Sands, ATK% Goblet, CRIT Rate Circlet for reliable particles.
+- **[Zibai · Lunar-Crystallize DEF scaler](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html?c=zibai&sm=2pc&s1=night-of-the-sky-s-unveiling&s2=emblem-of-severed-fate)** — check the 2pc + 2pc transitional mix before committing to a domain.
+- **[Collei · free-to-play budget](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html?c=collei&mode=f2p)** — best 4★ bow at R5 with Crown-free talent targets.
+
 ---
 
 ## 📖 How to Use Irminsul Forge
+
+### 0. Design a Single Character in the Solo Builder
+1. Open the **[Solo Character Builder](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)** and hit **`⇄ Choose character`** — search or filter by **Element / Weapon / Rarity / Owned ★** across all 123 characters.
+2. Set **Constellation (C0–C6)**, **Current → Target Level** (with a boundary-ascension checkbox at 20/40/50/60/70/80) and **Current → Target Talents** using the **`Smart Meta`**, **`No-Crown`** or **`10/10/10`** presets.
+3. Pick a **Weapon** from the recommended cards (BiS 5★, 5★ Alt, Best 4★, Free) or the full same-weapon-type pool, then choose **Refinement R1–R5**.
+4. Choose **4-Piece Set** or **2pc + 2pc Mix** from all 36 artifact sets, then set the **Sands / Goblet / Circlet** main stats (or click **`Match recommended main stats`**).
+5. Use **`★ Auto-fill BiS (5★)`** or **`Auto-fill 4★ / F2P`** to reset the whole loadout to the guide's answer, and **`+ Save build`** to keep up to 20 personal variants side by side.
+
+#### What the Solo Builder checks for you
+- **Synergy grade (`S / A / B / C`)** shown on the sticky Showcase Card, scored from weapon tier, set match, main-stat match and refinement.
+- **7.2 Stellar / Lunar Goblet trap** — reaction damage ignores Elemental DMG% goblets, so those carries are scored down if you equip one.
+- **Favonius refinement & CRIT tips**, **solo vs. battery Energy Recharge targets** (solo needs roughly +15% ER), and **Resin-saver warnings** when you crown a character's lowest-priority talent.
+- **Exact upgrade cost** — missing materials (boss drops, talent books, weekly boss, gems, specialties, Crowns), total Mora, and **Estimated Resin & days** at 180 Resin/day. Counts respect the material tracker, and **`Sync current Lv/Talents to Global Tracker`** pushes your solo settings back to `builder.html`.
+- **Share links** — **`Copy build link`** produces a URL like `solo.html?c=mitya&con=1&lv=1-90&tal=1,1,1-10,9,6&w=starsealed-edict&r=1&s1=disenchantment-i&...`; **`Copy text summary`** gives a Discord-ready block.
 
 ### 1. Build & Analyze Any 4-Character Team
 1. Open the **[Team Builder](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)** and click any of the four team slots to pick a character (filter by **Element**, **Weapon**, **Rarity**, or **Owned ★**).
@@ -74,7 +97,7 @@ Click any link below to open that 4-character lineup directly inside the live An
 - Filter by weapon type (`Sword`, `Claymore`, `Polearm`, `Catalyst`, `Bow`) or tier (`Signature / BiS`, `5★ Alternatives`, `Best 4★`, `Free / Craftable`) to see every character who wants that piece and why.
 
 ### 6. Use Offline as an App (PWA)
-- Irminsul Forge includes a full Web App Manifest and Service Worker — open **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** in Chrome, Edge, or Safari and choose **Install App** / **Add to Home Screen** for instant offline access. All data stays 100% private in your browser's `localStorage` (no sign-up, no tracking cookies, no server uploads).
+- Irminsul Forge includes a full Web App Manifest and Service Worker — open **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** in Chrome, Edge, or Safari and choose **Install App** / **Add to Home Screen** for instant offline access — the manifest now includes a **Solo Builder** shortcut next to the Team Builder, Teams and Gear shortcuts. All data stays 100% private in your browser's `localStorage` (no sign-up, no tracking cookies, no server uploads).
 
 ---
 

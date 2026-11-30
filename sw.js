@@ -1,8 +1,10 @@
 /* Offline shell for the static build guides */
-const CACHE = "gtb-v4";
+const CACHE = "gtb-v5";
 const SHELL = [
   "index.html",
   "teams.html",
+  "solo.html",
+  "weapons.html",
   "style.css",
   "manifest.webmanifest",
   "img/icon.svg",
