@@ -64,7 +64,31 @@ Every page is built to be sent to a friend and to be understood in 20 seconds.
 - **Install prompt.** An `Install Irminsul Forge` button appears when the browser supports installing the PWA.
 
 ### Performance note
-`builder.html` used to inline **1.6 MB of base64 images** that duplicated artwork already served from `img/`. Those maps are now derived at runtime (`img/char/<slug>.webp`, etc.), so the page is **2,130 KB → 490 KB** and every icon is served once, cached, and precached by the service worker. All HTML together went from ~3.9 MB of inline data to plain, cacheable markup.
+Two rounds of work took the payload down:
+
+1. `builder.html` used to inline **1.6 MB of base64 images** that duplicated artwork already served from `img/`. Those maps are now derived at runtime (`img/char/<slug>.webp`, etc.).
+2. Both builders inlined every character's data. That is now split and fetched on demand:
+
+| File | Before | After (gzip) |
+|---|---|---|
+| `solo.html` | 81 KB | **30 KB** |
+| `builder.html` | 83 KB | **60 KB** |
+
+- `data/solo/<slug>.json` — one playbook per character (avg 4.7 KB), loaded when you open that character.
+- `data/mats/<slug>.json` — ascension/talent tables (avg 2.2 KB), loaded for the active character and for whoever you track.
+
+Opening a character fetches exactly one file; the picker, filters and team analysis stay instant because a small index remains inline. Everything is cache-first in the service worker, so each file downloads once and then works offline.
+
+### Checks
+CI runs on every pull request (`.github/workflows/check.yml`):
+
+```bash
+npm install      # jsdom, for the behaviour tests
+npm test         # static checks + builder behaviour
+```
+
+- **`tools/site-check.js`** — broken internal links, missing assets, anchors, duplicate ids, required head tags, title/description length, single `h1`, inline-JS syntax, JSON-LD parsing and duplicates, sitemap coverage, and that every `data/*.json` payload parses.
+- **`tools/app-test.js`** — runs both builders in jsdom with `fetch` pointed at the real files: the wrap container, team slots, presets, analysis, detail panel, share link, tracker counts, the character picker, and that on-demand loading fetches **one** file and never refetches one it already has.
 
 ## 📖 How to Use Irminsul Forge
 
