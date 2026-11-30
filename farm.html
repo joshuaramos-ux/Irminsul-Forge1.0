@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm This Week — Genshin 7.2 Resin Planner | Irminsul Forge</title>
+<meta name="description" content="Turn your tracked Genshin 7.2 characters into a weekly farming plan: which talent domains are open today, resin and day estimates, and who needs each material.">
+<link rel="canonical" href="https://joshuaramos-ux/Irminsul-Forge1.0/farm.html">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Irminsul Forge">
+<meta property="og:title" content="Farm This Week — Genshin 7.2 Resin Planner">
+<meta property="og:description" content="Turn your tracked Genshin 7.2 characters into a weekly farming plan: which talent domains are open today, resin and day estimates, and who needs each material.">
+<meta property="og:image" content="https://joshuaramos-ux/Irminsul-Forge1.0/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://joshuaramos-ux/Irminsul-Forge1.0/farm.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Farm This Week — Genshin 7.2 Resin Planner">
+<meta name="twitter:description" content="Turn your tracked Genshin 7.2 characters into a weekly farming plan: which talent domains are open today, resin and day estimates, and who needs each material.">
+<meta name="twitter:image" content="https://joshuaramos-ux/Irminsul-Forge1.0/img/og/home.png">
+<script src="share.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Farm This Week — Genshin 7.2 Resin Planner","url":"https://joshuaramos-ux/Irminsul-Forge1.0/farm.html","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"Irminsul Forge","url":"https://joshuaramos-ux/Irminsul-Forge1.0/"}}</script>
+<style>
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}
+.frow:first-of-type{border-top:none}
+.frow .nm{font-weight:650;color:var(--txt);flex:1;min-width:140px}
+.frow .qty{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:650}
+.tag{display:inline-block;font-size:10.5px;border:1px solid var(--line2);color:var(--muted);border-radius:5px;padding:0 6px;margin-left:6px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--inset)}
+.day.today{border-color:var(--gold);background:var(--goldbg)}
+.day b{display:block;font-size:12.5px;color:var(--txt)}
+.day span{font-size:11.5px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.big{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--inset);min-width:120px}
+.stat b{display:block;font-size:20px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.who{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.who li a{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;color:var(--muted2);display:inline-block}
+.empty{border:1px dashed var(--line2);border-radius:12px;padding:16px;color:var(--muted);text-align:center}
+.wkend{border-left:3px solid var(--warn,#ffb86b);padding-left:10px;color:var(--muted);font-size:12.5px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Irminsul Forge <span>· Genshin 7.2</span></a>
+  <nav>
+    <a href="index.html">Characters</a>
+    <a href="teams.html">Teams</a>
+    <a href="weapons.html">Gear</a>
+    <a href="solo.html">Solo</a>
+    <a href="builder.html">Builder</a>
+    <a href="farm.html" class="active">Farm</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+<noscript><div class="nojs"><b>The planner needs JavaScript</b>
+It reads the character progress saved in this browser. Turn JavaScript on, or
+<a href="index.html">browse the 123 character guides</a> and work from their material lists by hand.</div></noscript>
+
+<h1>Farm this week<span class="sub">Your tracked characters, turned into a plan for today</span></h1>
+
+<p class="lead">This page reads the same progress the <a href="builder.html">team builder</a> saves — your levels, talents and material counts — and works out what to farm, in what order, and how long it takes.</p>
+
+<div id="plan" class="fcard" aria-live="polite">
+  <p class="empty">Reading your saved progress…</p>
+</div>
+
+<h2 id="today">Open today</h2>
+<p class="muted" style="font-size:13px">Talent domains rotate. The resin maths below assumes you farm during a day a domain is open — Wednesday, Saturday and Sunday open everything.</p>
+<div class="cal" id="cal"></div>
+
+<h2 id="weekend">If you only play at the weekend</h2>
+<div class="fcard" id="weekendBox"></div>
+
+<h2 id="lookup">Who needs this material?</h2>
+<p class="muted" style="font-size:13px">Reverse lookup for boss materials, weekly boss drops and talent-book series — handy when a drop lands and you want to know who it is for. Enemy drops and local specialties are listed on each character guide.</p>
+<div class="fcard">
+  <label for="mq" class="fbtn" style="display:block;margin-bottom:8px">Search a boss material, weekly boss drop or talent book series</label>
+  <input id="mq" type="search" placeholder="e.g. Severed Tail, Charity, Mask of the Virtuous Doctor…" aria-label="Search a material"
+         style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--inset);color:var(--txt);font-size:14px">
+  <div id="mres" style="margin-top:10px"></div>
+</div>
+
+<h2 id="phase">Banner clock</h2>
+<div class="fcard">
+  <p><b>7.2 Phase 2</b> — Nov 24 – Dec 15, 2026 · <b>16 days left</b>.
+  Featuring <span id="bannerChars"></span>.</p>
+  <p class="muted" style="font-size:12.5px">Characters on the current banner are worth checking first if you plan to pull — their materials are the ones you cannot pre-farm from a standing start.</p>
+</div>
+
+<p style="margin-top:22px"><a class="cta" href="builder.html">Open the team builder</a> <a class="cta ghost" href="solo.html">Plan one character</a></p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><b>Irminsul Forge</b> — unofficial fan project for Genshin Impact patch 7.2 “Hour of Ruin”. Not affiliated with COGNOSPHERE / HoYoverse.</p>
+  <p>Resin maths is an estimate using average drop rates (2.75 boss mats, 10 book-equivalents and 2.4 weekly mats per run). <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="solo.html">Solo builder</a> · <a href="builder.html">Team builder</a> · <a href="https://github.com/joshuaramos-ux/Irminsul-Forge1.0/issues/new" target="_blank" rel="noopener">Found a mistake or want a change? Tell me →</a></p>
+</div><p style="margin-top:8px"><button type="button" class="btn ghost small" data-install hidden>＋ Install Irminsul Forge</button> <span class="muted" style="font-size:12px">Free, no account, works offline.</span></p></footer>
+
+<script>
+const DATA = {"booksBySeries":{"Admonition":["Guide to Admonition","Philosophies of Admonition","Teachings of Admonition"],"Ballad":["Guide to Ballad","Philosophies of Ballad","Teachings of Ballad"],"Charity":["Guide to Charity","Philosophies of Charity","Teachings of Charity"],"Conflict":["Guide to Conflict","Philosophies of Conflict","Teachings of Conflict"],"Contention":["Guide to Contention","Philosophies of Contention","Teachings of Contention"],"Diligence":["Guide to Diligence","Philosophies of Diligence","Teachings of Diligence"],"Elegance":["Guide to Elegance","Philosophies of Elegance","Teachings of Elegance"],"Elysium":["Guide to Elysium","Philosophies of Elysium","Teachings of Elysium"],"Equity":["Guide to Equity","Philosophies of Equity","Teachings of Equity"],"Fortitude":["Guide to Fortitude","Philosophies of Fortitude","Teachings of Fortitude"],"Freedom":["Guide to Freedom","Philosophies of Freedom","Teachings of Freedom"],"Glory":["Guide to Glory","Philosophies of Glory","Teachings of Glory"],"Gold":["Guide to Gold","Philosophies of Gold","Teachings of Gold"],"Ingenuity":["Guide to Ingenuity","Philosophies of Ingenuity","Teachings of Ingenuity"],"Justice":["Guide to Justice","Philosophies of Justice","Teachings of Justice"],"Kindling":["Guide to Kindling","Philosophies of Kindling","Teachings of Kindling"],"Light":["Guide to Light","Philosophies of Light","Teachings of Light"],"Moonlight":["Guide to Moonlight","Philosophies of Moonlight","Teachings of Moonlight"],"Order":["Guide to Order","Philosophies of Order","Teachings of Order"],"Praxis":["Guide to Praxis","Philosophies of Praxis","Teachings of Praxis"],"Prosperity":["Guide to Prosperity","Philosophies of Prosperity","Teachings of Prosperity"],"Resistance":["Guide to Resistance","Philosophies of Resistance","Teachings of Resistance"],"Transience":["Guide to Transience","Philosophies of Transience","Teachings of Transience"],"Vagrancy":["Guide to Vagrancy","Philosophies of Vagrancy","Teachings of Vagrancy"]},"boss":{"\"Tourbillon Device\"":["Charlotte","Wriothesley"],"Artificed Spare Clockwork Component \u2014 Coppelia":["Chiori","Lynette"],"Artificed Spare Clockwork Component \u2014 Coppelius":["Freminet","Navia"],"Basalt Pillar":["Albedo","Ningguang","Noelle","Zhongli"],"Cleansing Heart":["Barbara","Mona","Tartaglia","Xingqiu"],"Cloudseam Scale":["Sethos","Xianyun"],"Crystalline Bloom":["Aloy","Eula"],"Cyclic Military Kuuvahki Core":["Durin","Illuga"],"Dew of Repudiation":["Ayato","Kokomi"],"Dragonheir's False Fin":["Shenhe","Yae Miko"],"Emperor's Resolution":["Gaming","Lyney"],"Ensnaring Gaze":["Chasca","Iansan","Skirk"],"Everflame Seed":["Amber","Bennett","Diluc","Klee","Xiangling","Xinyan"],"Evergloom Ring":["Baizhu","Kirara"],"Fontemer Unihorn":["Chevreuse","Clorinde","Neuvillette"],"Fragment of a Golden Melody":["Arlecchino","Emilie"],"Gold-Inscribed Secret Source Core":["Lan Yan","Mavuika","Xilonen"],"Hoarfrost Core":["Chongyun","Diona","Ganyu","Kaeya","Qiqi","Rosaria"],"Hurricane Seed":["Jean","Sucrose","Venti"],"Juvenile Jade":["Hu Tao","Xiao","Yanfei"],"Light Guiding Tetrahedron":["Candace","Dehya","Faruzan"],"Lightbearing Scale-Feather":["Jahoda","Lauma"],"Lightning Prism":["Beidou","Fischl","Keqing","Lisa","Razor"],"Majestic Hooked Beak":["Collei","Tighnari"],"Marionette Core":["Kazuha","Sayu"],"Mark of the Binding Blessing":["Mualani","Ororon"],"Overripe Flamegranate":["Kachina","Kinich"],"Perpetual Caliber":["Layla","Nilou","Wanderer"],"Perpetual Heart":["Ayaka","Gorou"],"Plume of the Fallen Watcher":["Linnea","Sandrone"],"Precision Kuuvahki Stamping Die":["Aino","Flins"],"Prismatic Severed Tail":["Lohen","Varka"],"Pseudo-Stamens":["Alhaitham","Mika"],"Quelled Creeper":["Kaveh","Nahida","Yaoyao"],"Radiant Antler":["Columbina","Nefer","Prune"],"Remnant of the Dreadwing":["Nicole","Zibai"],"Riftborn Regalia":["Itto","Yun Jin"],"Runic Fang":["Heizou","Kuki Shinobu","Yelan"],"Secret Source Airflow Accumulator":["Dahlia","Escoffier","Ineffa"],"Severed Tail of the Sky-Roamer":["Alyosha","Valeriy"],"Shattered Stabilizing Anchor":["Mitya"],"Smoldering Pearl":["Thoma","Yoimiya"],"Sparkless Statue Core":["Ifa","Varesa"],"Storm Beads":["Kujou Sara","Raiden Shogun"],"Talisman of the Enigmatic Land":["Citlali","Mizuki"],"Thunderclap Fruitcore":["Cyno","Dori"],"Unscorched Blossom Branch":["Odette","Vodyanitsa"],"Vagabond's Cracked Armor":["Vesna"],"Water That Failed To Transcend":["Furina","Sigewinne"]},"series":{"Admonition":["Candace","Cyno","Faruzan","Tighnari"],"Ballad":["Albedo","Dahlia","Durin","Fischl","Kaeya","Lisa","Mika","Rosaria","Venti"],"Charity":["Mitya","Odette"],"Conflict":["Chasca","Ifa","Ineffa","Kachina","Varesa"],"Contention":["Iansan","Mavuika","Mualani","Skirk"],"Diligence":["Chongyun","Ganyu","Hu Tao","Kazuha","Lan Yan","Xiangling","Yaoyao","Yun Jin"],"Elegance":["Ayaka","Ayato","Itto","Kujou Sara","Kuki Shinobu"],"Elysium":["Aino","Illuga","Nefer","Nicole"],"Equity":["Lyney","Navia","Neuvillette","Sigewinne"],"Fortitude":["Alyosha","Vodyanitsa"],"Freedom":["Aloy","Amber","Barbara","Diona","Klee","Sucrose","Tartaglia","Varka"],"Glory":["Valeriy","Vesna"],"Gold":["Baizhu","Beidou","Xianyun","Xingqiu","Xinyan","Yanfei","Zhongli","Zibai"],"Ingenuity":["Alhaitham","Dori","Kaveh","Layla","Nahida"],"Justice":["Charlotte","Clorinde","Escoffier","Freminet","Furina"],"Kindling":["Citlali","Kinich","Ororon","Xilonen"],"Light":["Chiori","Gorou","Raiden Shogun","Sayu","Yae Miko"],"Moonlight":["Columbina","Lauma"],"Order":["Arlecchino","Chevreuse","Emilie","Lynette","Wriothesley"],"Praxis":["Collei","Dehya","Nilou","Sethos","Wanderer"],"Prosperity":["Gaming","Keqing","Ningguang","Qiqi","Shenhe","Xiao","Yelan"],"Resistance":["Bennett","Diluc","Eula","Jean","Lohen","Mona","Noelle","Prune","Razor"],"Transience":["Heizou","Kirara","Kokomi","Mizuki","Thoma","Yoimiya"],"Vagrancy":["Flins","Jahoda","Linnea","Sandrone"]},"weekly":{"Ascended Sample: Knight":["Jahoda","Lohen","Skirk"],"Ascended Sample: Queen":["Flins","Zibai"],"Ascended Sample: Rook":["Ifa","Nefer","Varka"],"Ashen Heart":["Itto","Kujou Sara","Yun Jin"],"Bloodjade Branch":["Ayaka","Dori","Yanfei"],"Counterfeit Resin":["Nicole","Valeriy"],"Daka's Bell":["Sethos","Wanderer","Yaoyao"],"Denial and Judgment":["Citlali","Iansan","Kinich"],"Dragon Lord's Crown":["Eula","Yoimiya"],"Dvalin's Claw":["Lisa","Noelle","Razor","Xiangling"],"Dvalin's Plume":["Bennett","Diluc","Jean"],"Dvalin's Sigh":["Amber","Beidou","Chongyun"],"Elixir of the Heretic":["Alyosha","Linnea"],"Eroded Horn":["Escoffier","Illuga","Mavuika"],"Eroded Scale-Feather":["Dahlia","Lauma","Varesa"],"Eroded Sunfire":["Durin","Ineffa","Lan Yan"],"Everamber":["Clorinde","Kirara","Lynette","Neuvillette"],"Fading Candle":["Arlecchino","Kachina","Mizuki"],"Gilded Scale":["Kazuha","Sayu","Yelan"],"Hellfire Butterfly":["Kokomi","Shenhe","Thoma"],"Lightless Eye of the Maelstrom":["Chevreuse","Sigewinne","Xianyun"],"Lightless Mass":["Furina","Gaming","Mualani"],"Lightless Silk String":["Charlotte","Chiori","Navia","Ororon"],"Madman's Restraint":["Sandrone","Vodyanitsa"],"Mask of the Virtuous Doctor":["Columbina","Mitya","Prune"],"Mirror of Mushin":["Alhaitham","Layla","Mika","Xilonen"],"Molten Moment":["Aloy","Gorou","Raiden Shogun"],"Mudra of the Malefic General":["Ayato","Cyno"],"Primordial Greenbloom":["Kaveh","Lyney","Wriothesley"],"Profaned Sprout":["Vesna"],"Puppet Strings":["Dehya","Faruzan","Nahida"],"Ring of Boreas":["Barbara","Keqing","Klee","Mona"],"Shadow of the Warrior":["Ganyu","Rosaria","Xiao"],"Shard of a Foul Legacy":["Diona","Hu Tao","Tartaglia"],"Silken Feather":["Aino","Chasca","Emilie"],"Spirit Locket of Boreas":["Fischl","Kaeya","Ningguang","Sucrose"],"Tail of Boreas":["Qiqi","Venti","Xingqiu"],"Tears of the Calamitous God":["Candace","Collei","Kuki Shinobu","Nilou"],"The Meaning of Aeons":["Heizou","Tighnari","Yae Miko"],"Tusk of Monoceros Caeli":["Albedo","Xinyan","Zhongli"],"Twisted Withered Branch":["Odette"],"Worldspan Fern":["Baizhu","Freminet"]}};
+
+const CAPS = [20, 40, 50, 60, 70, 80, 90];
+const TAL_MORA = [12500, 17500, 25000, 30000, 37500, 120000, 260000, 450000, 700000];
+const TRACK_KEY = "irminsul:tracker";
+
+const WEEK = [
+  { d: 1, label: "Monday",    books: "Admonition · Conflict · Transience" },
+  { d: 2, label: "Tuesday",   books: "Diligence · Resistance · Elegance" },
+  { d: 3, label: "Wednesday", books: "Ballad · Gold · Prosperity" },
+  { d: 4, label: "Thursday",  books: "Admonition · Conflict · Transience" },
+  { d: 5, label: "Friday",    books: "Diligence · Resistance · Elegance" },
+  { d: 6, label: "Saturday",  books: "Ballad · Gold · Prosperity" },
+  { d: 0, label: "Sunday",    books: "every talent domain open" }
+];
+
+const RESIN = { boss: 40, book: 20, mora: 20, weekly: 30 };
+
+function crop(e) {
+  const i = CAPS.slice(0, 6).indexOf(e);
+  return i === -1 ? 6 : i;
+}
+function stageFor(lvl, asc) {
+  /* identical to builder.html's ascStage(): the capstone at a level is only
+     counted as done when the tracker says it was paid for */
+  for (let i = 0; i < 6; i++) {
+    if (lvl < CAPS[i]) return i;
+    if (lvl === CAPS[i]) return asc ? i + 1 : i;
+  }
+  return 6;
+}
+function addRows(into, rows, cats) {
+  (rows || []).forEach(r => {
+    into[r[0]] = (into[r[0]] || 0) + r[1];
+    if (r[2]) cats[r[0]] = r[2];
+  });
+}
+
+/* remaining need for one character, exactly as builder.html computes it */
+function plan(name, m, st) {
+  const lvl = Math.max(1, Math.min(90, Number(st && st.lvl) || 1));
+  const atCap = CAPS.slice(0, 6).indexOf(lvl) !== -1;
+  const ascFlag = Boolean(atCap && st && st.asc);
+  const tal = ((st && st.tal) || [1, 1, 1]).map(t => Math.max(1, Math.min(10, Number(t) || 1)));
+  const have = (st && st.have) || {};
+  if (!m || !(m.ascPhases || m.talSteps)) return null;
+
+  const stage = stageFor(lvl, ascFlag);
+  const ascNeed = {}, talNeed = {}, cats = {};
+  (m.ascPhases || []).slice(stage).forEach(rows => addRows(ascNeed, rows, cats));
+  for (let t = 0; t < 3; t++) {
+    for (let lv = tal[t] + 1; lv <= 10; lv++) addRows(talNeed, (m.talSteps || [])[lv - 2], cats);
+  }
+
+  let talMora = 0;
+  for (let t = 0; t < 3; t++) {
+    for (let lv = tal[t] + 1; lv <= 10; lv++) talMora += TAL_MORA[lv - 2] || 0;
+  }
+
+  const out = {};
+  const names = new Set(Object.keys(ascNeed).concat(Object.keys(talNeed)));
+  names.forEach(n => {
+    const wantAsc = ascNeed[n] || 0;
+    const wantTal = talNeed[n] || 0;
+    const got = Math.max(0, Number(have[n]) || 0);
+    /* ascension claims stock first, talents see what is left (same as builder) */
+    const forAsc = Math.min(got, wantAsc);
+    const forTal = Math.min(got - forAsc, wantTal);
+    out[n] = { cat: cats[n] || "other", want: wantAsc + wantTal, miss: (wantAsc - forAsc) + (wantTal - forTal) };
+  });
+  const ascMora = [20000, 40000, 60000, 80000, 100000, 120000].slice(stage).reduce((a, b) => a + b, 0);
+  return { stage, tal, rows: out, ascMora: ascMora, talMora: talMora };
+}
+
+/* collapse a character's remaining need into run counts */
+function runsFor(p) {
+  let boss = 0, bookEq = 0, weekly = 0, mob = 0;
+  Object.keys(p.rows).forEach(n => {
+    const r = p.rows[n];
+    if (r.miss <= 0) return;
+    if (r.cat === "boss") boss += r.miss;
+    else if (r.cat === "weekly") weekly += r.miss;
+    else if (r.cat === "mob") mob += r.miss;
+    else if (r.cat === "book") {
+      /* a Philosophies book is 9 Teachings, a Guide is 3 */
+      const mult = n.indexOf("Philosophies of ") === 0 ? 9 : n.indexOf("Guide to ") === 0 ? 3 : 1;
+      bookEq += r.miss * mult;
+    }
+  });
+  return {
+    boss: Math.ceil(boss / 2.75),
+    book: Math.ceil(bookEq / 10),
+    weekly: Math.ceil(weekly / 2.4),
+    mob: mob
+  };
+}
+
+/* ------------------------------------------------------------------ state */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const slugOf = n => String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+function loadTrack() {
+  try { return JSON.parse(localStorage.getItem(TRACK_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+
+function nameFromPayload(slug, payload) {
+  /* the mats payload does not carry the display name; the tracker is keyed by
+     the real name, so match on the slug of every name we can see */
+  return payload;
+}
+
+async function matsFor(name) {
+  const r = await fetch("data/mats/" + slugOf(name) + ".json", { cache: "force-cache" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json();
+  return j.m;
+}
+
+/* ------------------------------------------------------------------- plan */
+async function buildPlan() {
+  const track = loadTrack();
+  const names = Object.keys(track);
+  if (!names.length) {
+    return { empty: true, names: [] };
+  }
+  const entries = [];
+  for (const name of names) {
+    let m = null;
+    try { m = await matsFor(name); } catch (e) { m = null; }
+    const p = m ? plan(name, m, track[name]) : null;
+    if (!p) continue;
+    const runs = runsFor(p);
+    const mora = p.ascMora + p.talMora;
+    const moraRuns = Math.ceil(mora / 60000);
+    const resin = runs.boss * RESIN.boss + runs.book * RESIN.book + moraRuns * RESIN.mora + runs.weekly * RESIN.weekly;
+    entries.push({ name, rows: p.rows, runs, moraRuns, resin, mora: mora });
+  }
+  /* merge identical materials across characters */
+  const shop = {};
+  entries.forEach(e => Object.keys(e.rows).forEach(n => {
+    const r = e.rows[n];
+    if (r.miss <= 0) return;
+    if (!shop[n]) shop[n] = { name: n, cat: r.cat, miss: 0, who: [] };
+    shop[n].miss += r.miss;
+    shop[n].who.push(e.name);
+  }));
+  const items = Object.values(shop).sort((a, b) => {
+    const order = { boss: 0, book: 1, weekly: 2, specialty: 3, gem: 4, mob: 5, other: 6, crown: 7 };
+    return (order[a.cat] ?? 9) - (order[b.cat] ?? 9) || b.miss - a.miss;
+  });
+  const totalResin = entries.reduce((a, e) => a + e.resin, 0);
+  const totalDays = Math.ceil(totalResin / 180);
+  return { empty: false, names, entries, items, totalResin, totalDays };
+}
+
+const CAT_LABEL = { boss: "Boss", book: "Talent books", weekly: "Weekly boss", specialty: "Local specialty", gem: "Ascension gems", mob: "Enemy drops", crown: "Crown", other: "Other" };
+
+function renderPlan(p) {
+  const box = document.getElementById("plan");
+  if (p.empty) {
+    box.innerHTML = '<div class="empty"><b style="display:block;margin-bottom:4px;color:var(--txt)">Nothing tracked yet</b>' +
+      'Open the <a href="builder.html">team builder</a>, load a team and press <b>Track team</b> — or open any character and set their level and talents. ' +
+      'This page then turns that progress into a plan.</div>';
+    return;
+  }
+  const dayRate = 180; // resin per day, natural regeneration
+  box.innerHTML =
+    '<h2 style="margin-top:0">Your plan · ' + p.names.length + ' character' + (p.names.length === 1 ? "" : "s") + '</h2>' +
+    '<div class="big">' +
+      '<div class="stat"><b>' + p.totalResin.toLocaleString() + '</b><span>resin remaining</span></div>' +
+      '<div class="stat"><b>' + p.totalDays + '</b><span>days at 180/day</span></div>' +
+      '<div class="stat"><b>' + p.items.length + '</b><span>materials to farm</span></div>' +
+    '</div>' +
+    p.entries.map(e =>
+      '<div class="frow"><span class="nm">' + esc(e.name) + '</span>' +
+      '<span class="qty">' + e.resin.toLocaleString() + ' resin</span>' +
+      '<span class="muted" style="font-size:12px">' +
+        [e.runs.boss && e.runs.boss + " boss", e.runs.book && e.runs.book + " book", e.runs.weekly && e.runs.weekly + " weekly", e.moraRuns && e.moraRuns + " mora"].filter(Boolean).join(" · ") +
+      '</span>' +
+      '<a href="' + slugOf(e.name) + '.html" style="font-size:12px">guide →</a></div>'
+    ).join("") +
+    '<h3 style="margin-bottom:4px">Shopping list</h3>' +
+    '<div class="frow" style="border-top:none;padding-bottom:2px"><span class="qty" style="flex:1">Material</span><span class="qty">missing</span></div>' +
+    p.items.map(it =>
+      '<div class="frow"><span class="nm">' + esc(it.name) + '<span class="tag">' + (CAT_LABEL[it.cat] || it.cat) + '</span>' +
+      (it.who.length ? '<span class="muted" style="font-size:11.5px;display:block">for ' + it.who.map(esc).join(", ") + '</span>' : '') + '</span>' +
+      '<span class="qty">' + it.miss + '</span></div>'
+    ).join("");
+}
+
+/* ------------------------------------------------------------------ calendar */
+function renderCalendar() {
+  const now = new Date();
+  const today = now.getDay();
+  document.getElementById("cal").innerHTML = WEEK.map(w =>
+    '<div class="day' + (w.d === today ? " today" : "") + '"><b>' + w.label + (w.d === today ? " · today" : "") + '</b>' +
+    '<span>' + esc(w.books) + '</span></div>'
+  ).join("");
+  return today;
+}
+
+function renderWeekend(p, today) {
+  const box = document.getElementById("weekendBox");
+  if (p.empty) {
+    box.innerHTML = '<p class="empty" style="margin:0">Track some characters first and this will estimate what a single weekend can cover.</p>';
+    return;
+  }
+  /* Sunday + Wednesday open every domain; a weekend gives roughly two full days */
+  const weekendResin = 180 * 2;
+  const fits = weekendResin >= p.totalResin;
+  box.innerHTML = '<p style="margin-top:0">Sunday opens <b>every</b> talent domain and Wednesday is the other all-open day. ' +
+    'If you only play on Saturday and Sunday you get about <b>' + weekendResin + ' resin</b>, which covers ' +
+    (fits ? '<b style="color:var(--good)">your whole remaining plan</b>.' : '<b>' + Math.round(weekendResin / p.totalResin * 100) + '%</b> of your remaining plan — ' + Math.ceil((p.totalResin - weekendResin) / 180) + ' more days to finish.') +
+    '</p><p class="wkend">Farm boss materials first: they are needed for every ascension stage, cost the most resin per run (40), and are available every day. Talent books can wait for Wednesday or Sunday.</p>';
+}
+
+/* -------------------------------------------------------------------- lookup */
+function renderLookup(q) {
+  const box = document.getElementById("mres");
+  const term = (q || "").toLowerCase().trim();
+  if (!term) { box.innerHTML = '<p class="muted" style="font-size:12.5px;margin:0">Type a name to see who needs it.</p>'; return; }
+  const hits = [];
+  [["boss", "Boss material"], ["weekly", "Weekly boss"], ["series", "Talent books"]].forEach(([kind, label]) => {
+    Object.keys(DATA[kind]).forEach(k => {
+      if (k.toLowerCase().indexOf(term) !== -1) hits.push({ name: k, kind, label, users: DATA[kind][k] });
+    });
+  });
+  if (!hits.length) { box.innerHTML = '<p class="muted" style="margin:0">Nothing matches “' + esc(q) + '”.</p>'; return; }
+  box.innerHTML = hits.slice(0, 12).map(h =>
+    '<div class="frow"><span class="nm">' + esc(h.name) + '<span class="tag">' + h.label + '</span></span>' +
+    '<ul class="who">' + h.users.slice(0, 40).map(u => '<li><a href="' + slugOf(u) + '.html">' + esc(u) + '</a></li>').join("") + '</ul></div>'
+  ).join("");
+}
+
+/* ---------------------------------------------------------------------- boot */
+(async function () {
+  const today = renderCalendar();
+  document.getElementById("mq").addEventListener("input", e => renderLookup(e.target.value));
+  renderLookup("");
+  document.getElementById("bannerChars").innerHTML = ["Zibai", "Linnea"].map(n => '<a href="' + slugOf(n) + '.html">' + esc(n) + '</a>').join(", ");
+  let p;
+  try { p = await buildPlan(); }
+  catch (e) { p = { empty: true, names: [] }; }
+  renderPlan(p);
+  renderWeekend(p, today);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>

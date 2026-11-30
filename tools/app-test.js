@@ -45,6 +45,51 @@ async function open(file, query, setup) {
   return dom.window.document;
 }
 
+
+/* the two pages must never disagree about how much is left to farm */
+async function crossCheck() {
+  const bhtml = fs.readFileSync(path.join(ROOT, 'builder.html'), 'utf8');
+  const fhtml = fs.readFileSync(path.join(ROOT, 'farm.html'), 'utf8');
+  const grab = (src, name) => {
+    const i = src.indexOf('function ' + name + '(');
+    let depth = 0, k = src.indexOf('{', i);
+    while (true) { if (src[k] === '{') depth++; else if (src[k] === '}') { depth--; if (!depth) break; } k++; }
+    return src.slice(i, k + 1);
+  };
+  const CAPS = [20, 40, 50, 60, 70, 80, 90];
+  const ASC_MORA = [20000, 40000, 60000, 80000, 100000, 120000];
+  const TAL_MORA = [12500, 17500, 25000, 30000, 37500, 120000, 260000, 450000, 700000];
+  const slugOf = n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const cases = [
+    ['Mitya', { lvl: 70, asc: false, tal: [6, 8, 6], have: { Crystalfold: 40 } }],
+    ['Valeriy', { lvl: 1, asc: false, tal: [1, 1, 1], have: {} }],
+    ['Bennett', { lvl: 20, asc: true, tal: [2, 4, 6], have: {} }],
+    ['Skirk', { lvl: 80, asc: false, tal: [9, 9, 9], have: {} }],
+    ['Nahida', { lvl: 90, asc: true, tal: [10, 10, 10], have: {} }]
+  ];
+  const MATS = {};
+  const src = [grab(bhtml, 'ascStage'), grab(bhtml, 'addRows'), grab(bhtml, 'trackerPlan')].join('\n');
+  const builderPlan = new Function('CAPS', 'ASC_MORA', 'TAL_MORA', 'matsFor', 'TRACK',
+    src + '\nreturn trackerPlan;'
+  )(CAPS, ASC_MORA, TAL_MORA, n => MATS[n] || null, { get: () => MATS.__st || {} });
+  const model = fhtml.slice(fhtml.indexOf('const CAPS = [20'), fhtml.indexOf('/* ------------------------------------------------------------------ state */'));
+  const farm = new Function(model + '\nreturn { plan, runsFor };')();
+  for (const [name, st] of cases) {
+    const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/mats/' + slugOf(name) + '.json'), 'utf8')).m;
+    MATS[name] = m; MATS.__st = st;
+    const bp = builderPlan(name), fp = farm.plan(name, m, st);
+    if (bp.stage !== fp.stage) return false;
+    if (bp.ascMora + bp.talMora !== fp.ascMora + fp.talMora) return false;
+    const merged = {};
+    bp.ascRows.concat(bp.talRows).forEach(r => { merged[r.name] = (merged[r.name] || 0) + r.miss; });
+    for (const n of Object.keys(Object.assign({}, merged, fp.rows))) {
+      const a = merged[n] || 0, b = fp.rows[n] ? fp.rows[n].miss : 0;
+      if (a !== b) return false;
+    }
+  }
+  return true;
+}
+
 (async () => {
   console.log('builder.html');
   fetches = [];
@@ -95,6 +140,31 @@ async function open(file, query, setup) {
   const chip2 = [...d.querySelectorAll('#pgrid [data-pick]')].find(c => c.dataset.pick === 'Albedo');
   if (chip2) { chip2.click(); await sleep(900); }
   check('returning to a loaded character does not refetch', fetches.length === before, fetches.length - before + ' extra');
+
+
+  console.log('\nfarm.html');
+  const farmTrack = {
+    Mitya: { lvl: 70, asc: false, tal: [6, 8, 6], have: {} },
+    Furina: { lvl: 50, asc: true, tal: [4, 6, 8], have: {} }
+  };
+  d = await open('farm.html', '', w => w.localStorage.setItem('irminsul:tracker', JSON.stringify(farmTrack)));
+  await sleep(900);
+  const farmStats = [...d.querySelectorAll('.stat')].map(x => x.textContent.replace(/\s+/g, ' ').trim());
+  check('plan renders resin + day estimate', farmStats.length === 3 && /resin/.test(farmStats[0]), farmStats.join('|'));
+  check('shopping list populated', d.querySelectorAll('#plan .frow').length > 4, d.querySelectorAll('#plan .frow').length);
+  check('per-character rows link to guides', [...d.querySelectorAll('#plan .frow a')].some(a => /\.html$/.test(a.getAttribute('href') || '')));
+  check('calendar shows 7 days', d.querySelectorAll('#cal .day').length === 7, d.querySelectorAll('#cal .day').length);
+  check('today is marked', !!d.querySelector('#cal .day.today'));
+  const mq = d.getElementById('mq');
+  mq.value = 'Charity';
+  mq.dispatchEvent(new d.defaultView.Event('input'));
+  check('material lookup finds a talent series', /Charity/.test(d.getElementById('mres').textContent));
+  mq.value = 'zzz-no-such-material';
+  mq.dispatchEvent(new d.defaultView.Event('input'));
+  check('material lookup handles no results', /Nothing matches/.test(d.getElementById('mres').textContent));
+
+  console.log('\nfarm.html vs builder.html');
+  check('farm and builder disagree about nothing', await crossCheck());
 
   console.log('');
   if (failures) { console.error('app-test: ' + failures + ' check(s) failed'); process.exit(1); }
