@@ -87,8 +87,21 @@ npm install      # jsdom, for the behaviour tests
 npm test         # static checks + builder behaviour
 ```
 
-- **`tools/site-check.js`** — broken internal links, missing assets, anchors, duplicate ids, required head tags, title/description length, single `h1`, inline-JS syntax, JSON-LD parsing and duplicates, sitemap coverage, and that every `data/*.json` payload parses.
-- **`tools/app-test.js`** — runs both builders in jsdom with `fetch` pointed at the real files: the wrap container, team slots, presets, analysis, detail panel, share link, tracker counts, the character picker, and that on-demand loading fetches **one** file and never refetches one it already has.
+- **`tools/site-check.js`** — broken internal links, missing assets, anchors, duplicate ids, required head tags, title/description length, single `h1`, inline-JS syntax, JSON-LD parsing and duplicates, sitemap coverage, that every `data/*.json` payload parses, and that the 123-character roster is consistent across the index, the guides, the portraits and both payload folders (a character added to only one of those is the likeliest way this site breaks).
+- **`tools/app-test.js`** — runs all three tools in jsdom with `fetch` pointed at the real files: the wrap container, team slots, presets, analysis, detail panel, share link, tracker counts, the character picker, on-demand loading fetching **one** file and never refetching, the farming plan and its material lookup, and a cross-check that the farm page and the builder compute identical remaining materials.
+
+## 🌾 Farm This Week
+
+A resin planner that reads the progress the team builder already saves.
+
+**[Open the farming planner](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/farm.html)**
+
+- **Your plan** — every character you have tracked, how much resin is left, how many days that is at 180/day, and a merged shopping list across all of them.
+- **Open today** — the talent-domain rotation, with today highlighted. Wednesday, Saturday and Sunday open every domain.
+- **If you only play at the weekend** — what two days of resin actually covers.
+- **Who needs this material?** — reverse lookup over boss materials, weekly boss drops and talent-book series.
+
+The maths is the same code the builder's tracker uses; `tools/app-test.js` asserts the two pages agree on stage, mora and every remaining material for a set of tracked characters, so they cannot drift apart.
 
 ## 📖 How to Use Irminsul Forge
 

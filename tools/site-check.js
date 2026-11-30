@@ -108,6 +108,63 @@ if (exists('sitemap.xml')) {
   }
 } else add('missing-file', '.', 'sitemap.xml');
 
+
+// ------------------------------------------------- cross-file data consistency
+// The character roster is duplicated across the index, the per-character
+// payloads, the guides and the portraits. A new character that only lands in
+// one of those places is the most likely way this site goes wrong, so check.
+(function rosterConsistency() {
+  const readIndex = src => {
+    const i = src.indexOf('const DATA = ');
+    if (i < 0) return null;
+    let depth = 0, k = src.indexOf('{', i);
+    while (true) {
+      if (src[k] === '{') depth++;
+      else if (src[k] === '}') { depth--; if (!depth) break; }
+      k++;
+    }
+    try { return JSON.parse(src.slice(src.indexOf('{', i), k + 1)); } catch (e) { return null; }
+  };
+  const slug = n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+  const soloIdx = readIndex(read('solo.html'));
+  if (!soloIdx) { add('data-index', 'solo.html', 'could not parse the character index'); return; }
+
+  const names = soloIdx.CHARS.map(c => c.n);
+
+  // every character needs a guide, a portrait, a materials table and a playbook
+  for (const n of names) {
+    const s = slug(n);
+    if (!exists(s + '.html')) add('character-missing-guide', s, n);
+    if (!exists('img/char/' + s + '.webp')) add('character-missing-portrait', s, n);
+    if (!exists('data/mats/' + s + '.json')) add('character-missing-mats', s, n);
+    if (!exists('data/solo/' + s + '.json')) add('character-missing-playbook', s, n);
+  }
+
+  // the builder's preset teams and the teams page must only name real characters
+  const known = new Set(names);
+  for (const f of ['builder.html', 'teams.html', 'solo.html']) {
+    const src = read(f);
+    for (const m of src.matchAll(/builder\.html\?t=([a-z0-9,-]+)/g)) {
+      for (const part of m[1].split(',')) {
+        if (!part) continue;
+        const hit = names.some(n => slug(n) === part);
+        if (!hit) add('unknown-character-in-link', f, part);
+      }
+    }
+  }
+
+  // every payload must be readable and belong to a real character
+  for (const dir of ['data/solo', 'data/mats']) {
+    if (!exists(dir)) continue;
+    for (const file of fs.readdirSync(path.join(ROOT, dir))) {
+      if (!file.endsWith('.json')) continue;
+      const s = file.slice(0, -5);
+      if (!names.some(n => slug(n) === s)) add('orphan-payload', dir + '/' + file, s);
+    }
+  }
+})();
+
 // --------------------------------------------------------------- data payloads
 if (exists('data')) {
   const dirs = ['data/solo', 'data/mats'];
