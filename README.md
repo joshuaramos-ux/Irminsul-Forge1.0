@@ -4,6 +4,7 @@
 > ### 👉 **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)**
 
 [![Open Live Site](https://img.shields.io/badge/Live_Site-Open_Irminsul_Forge-2b5fa8?style=for-the-badge)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)
+[![Share](https://img.shields.io/badge/Share-1--click_to_Discord_X_%26_Reddit-7ce8c0?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)
 [![Solo Character Builder](https://img.shields.io/badge/Tool-Solo_Character_Builder-ffb86b?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)
 [![Stat Targets](https://img.shields.io/badge/Guide-4%E2%98%85_vs_5%E2%98%85_Stat_Targets-8fd8ee?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/mitya.html#stattargets)
 [![Team Builder](https://img.shields.io/badge/Tool-4--Slot_Team_Builder-e8c068?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)
@@ -50,6 +51,20 @@ Click any link below to open that 4-character lineup directly inside the live An
 - **[Collei · free-to-play budget](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html?c=collei&mode=f2p)** — best 4★ bow at R5 with Crown-free talent targets.
 
 ---
+
+## 🔗 Sharing & First Visit
+
+Every page is built to be sent to a friend and to be understood in 20 seconds.
+
+- **Real social previews.** All 129 pages ship a dedicated **1200×630 PNG card** in `img/og/` — 123 character cards showing that character's best 4pc, main stats and **both** stat bands (5★ and mostly-4★), plus cards for the Solo Builder, Team Builder, Teams, Gear and home. Discord, X, Slack, WhatsApp and Reddit now render a proper image instead of a blank `.webp`.
+- **One-click sharing.** A share bar on every guide and tool page offers **Share…** (native sheet on mobile), **Copy link**, **Post on X**, **Reddit**, and **Discord** (copies a formatted message incl. the build summary).
+- **Build links that survive the trip.** Solo Builder links encode the whole loadout (`solo.html?c=mitya&con=2&lv=1-90&tal=...`), and the page's share description rewrites itself to match the build you are looking at.
+- **Onboarding.** First-time visitors get a short “try this” panel on the home page, Solo Builder, Team Builder and Gear lookup — dismissible, and it never comes back.
+- **Recently viewed.** Guides record what you opened, so the home page surfaces a *Recently viewed* strip you can jump back into.
+- **Install prompt.** An `Install Irminsul Forge` button appears when the browser supports installing the PWA.
+
+### Performance note
+`builder.html` used to inline **1.6 MB of base64 images** that duplicated artwork already served from `img/`. Those maps are now derived at runtime (`img/char/<slug>.webp`, etc.), so the page is **2,130 KB → 490 KB** and every icon is served once, cached, and precached by the service worker. All HTML together went from ~3.9 MB of inline data to plain, cacheable markup.
 
 ## 📖 How to Use Irminsul Forge
 
@@ -111,7 +126,7 @@ Targets are derived per character from their scaling main stat and priority chai
 - Filter by weapon type (`Sword`, `Claymore`, `Polearm`, `Catalyst`, `Bow`) or tier (`Signature / BiS`, `5★ Alternatives`, `Best 4★`, `Free / Craftable`) to see every character who wants that piece and why.
 
 ### 6. Use Offline as an App (PWA)
-- Irminsul Forge includes a full Web App Manifest and Service Worker — open **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** in Chrome, Edge, or Safari and choose **Install App** / **Add to Home Screen** for instant offline access — the manifest now includes a **Solo Builder** shortcut next to the Team Builder, Teams and Gear shortcuts. All data stays 100% private in your browser's `localStorage` (no sign-up, no tracking cookies, no server uploads).
+- Irminsul Forge includes a full Web App Manifest and Service Worker — open **[https://joshuaramos-ux.github.io/Irminsul-Forge1.0/](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** in Chrome, Edge, or Safari and choose **Install App** / **Add to Home Screen** for instant offline access — the manifest now includes a **Solo Builder** shortcut next to the Team Builder, Teams and Gear shortcuts, and the service worker precaches `share.js` so sharing still works offline. All data stays 100% private in your browser's `localStorage` (no sign-up, no tracking cookies, no server uploads).
 
 ---
 

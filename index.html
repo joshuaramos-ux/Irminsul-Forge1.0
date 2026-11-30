@@ -12,15 +12,21 @@
 <meta property="og:title" content="Irminsul Forge — Genshin 7.2 Team Builder, Builds &amp; Materials">
 <meta property="og:description" content="Team builder and build guides for Genshin Impact 7.2 “Hour of Ruin”. Pick a character to see best weapons (4★ and free included), teams, artifacts and ER targets — plus a live 4-slot team analyzer.">
 <meta property="og:url" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/">
-<meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
+<meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Irminsul Forge build card">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@irminsulforge">
 <meta name="twitter:title" content="Irminsul Forge — Genshin 7.2 Team Builder, Builds &amp; Materials">
 <meta name="twitter:description" content="Team builder and build guides for Genshin Impact 7.2 “Hour of Ruin”. Pick a character to see best weapons (4★ and free included), teams, artifacts and ER targets — plus a live 4-slot team analyzer.">
-<meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
+<meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/home.png">
 <meta name="theme-color" content="#0c1524">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="share.js" defer></script>
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Genshin Teams">
@@ -48,6 +54,13 @@
     <a class="cta ghost" href="weapons.html">Weapons &amp; artifacts</a>
   </div>
 </div>
+
+<div class="fv-nudge" data-firstvisit hidden>
+  <p><b>New here? Three ways to start.</b> <a href="solo.html?c=mitya">Build one character</a> (weapon, artifacts, 4★ vs 5★ stat goals, Resin cost) · <a href="builder.html?t=mitya,valeriy,odette,sucrose">analyze a 4-slot team</a> (resonance, ER, owned roster) · or <a href="weapons.html">look up a weapon or artifact set</a> you just pulled. Everything is free, needs no account, and works offline.</p>
+  <button type="button" data-dismiss aria-label="Dismiss tip">×</button>
+</div>
+
+<div class="recentbar" data-recent-list></div>
 
 <div class="toolstrip">
   <a class="toolcard" href="solo.html"><span class="tk">New · Interactive</span><span class="tt">Solo Character Builder</span><span class="td">Weapon &amp; refinement, 4pc or 2pc+2pc artifacts, 4★ vs 5★ <b style="color:#e8c068">stat targets</b> (CRIT / EM / ATK / HP), constellations, talent goals &amp; Resin cost.</span></a>
@@ -140,7 +153,7 @@
 <footer class="site"><div class="wrap">
   <p><b>Irminsul Forge</b> — unofficial fan project for Genshin Impact patch 7.2 “Hour of Ruin”. Character names and game data belong to COGNOSPHERE / HoYoverse; this site is not affiliated with or endorsed by them.</p>
   <p>Builds are community estimates, not gospel. Last data review: 2026-11-29. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="solo.html">Solo builder</a> · <a href="builder.html">Team builder</a></p>
-</div></footer>
+</div><p style="margin-top:8px"><button type="button" class="btn ghost small" data-install hidden>＋ Install Irminsul Forge</button> <span class="muted" style="font-size:12px">Free, no account, keeps your roster &amp; farming progress on this device.</span></p></footer>
 <script>
 (function(){
   // Highlight currently active 7.2 banners based on today's date
