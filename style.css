@@ -305,76 +305,63 @@ h3.subh{font-size:13.5px;color:var(--gold2);margin:12px 0 8px}
 .if-tools button:hover{border-color:var(--accent)}
 
 /* ==========================================================================
-   Irminsul & Teyvat Dark Fantasy Glassmorphism + Mobile-First Sticky Header
+   Teyvat Daylight Light Theme + Frosted Sticky Mobile-First Header
    ========================================================================== */
 html:not(.x){
-  --bg:#090d16; --bg2:#0d1424; --surface2:#111827;
-  --card:rgba(17,24,39,0.94); --card2:rgba(17,24,39,0.92);
-  --card21:rgba(15,23,42,0.94); --card22:rgba(30,41,59,0.85); --card23:rgba(15,23,42,0.9);
-  --txt:#f1f5f9; --txtX:#e2e8f0; --txtX6:#f8fafc; --txtX9:#f8fafc; --txtX4:#f8fafc;
-  --muted:#cbd5e1; --txtX1:#e2e8f0; --txtX2:#e2e8f0; --txtX3:#e2e8f0; --txtX5:#f1f5f9; --txtX7:#f1f5f9; --txtX8:#f1f5f9; --accent:#2dd4bf; --ice:#2dd4bf; --iceX:#5eead4;
-  --gold:#fbbf24; --gold2:#fde68a; --goldbg:rgba(251,191,36,0.12);
-  --line:rgba(148,163,184,0.18); --line2:rgba(148,163,184,0.16);
-  --line2X6:rgba(45,212,191,0.45); --line2X9:rgba(148,163,184,0.18); --line2X11:rgba(148,163,184,0.22); --line2X15:rgba(45,212,191,0.5);
-  --solid:#0f766e; --solid1:#115e59; --on-blue:#f8fafc;
-  --chip-gold:rgba(251,191,36,0.18); --ink:#fde68a;
+  --bg:#f3f6fa; --bg2:#eaf4f4; --surface2:#ffffff;
+  --card:#ffffff; --card2:#ffffff;
+  --card21:#f8fafc; --card22:#f0fdfa; --card23:#f1f5f9;
+  --cardalt:#f8fafc; --cardalt1:#f8fafc; --cardalt2:#f8fafc; --cardalt3:#f8fafc;
+  --glow2:#f0fdfa;
+  --txt:#0f172a; --txtX:#0f172a; --txtX1:#0f172a; --txtX2:#0f172a; --txtX3:#0f172a;
+  --txtX4:#0f172a; --txtX5:#0f172a; --txtX6:#0f172a; --txtX7:#0f172a; --txtX8:#0f172a; --txtX9:#0f172a;
+  --muted:#475569; --accent:#0d9488; --ice:#0d9488; --iceX:#0f766e;
+  --gold:#b45309; --gold1:#b45309; --gold2:#b45309; --goldX:#b45309; --goldbg:#fef3c7;
+  --line:#e2e8f0; --line2:#e2e8f0;
+  --line2X6:#99f6e4; --line2X9:#e2e8f0; --line2X11:#cbd5e1; --line2X15:#0d9488;
+  --solid:#0d9488; --solid1:#0f766e; --on-blue:#ffffff;
+  --chip-gold:#fef3c7; --ink:#0f172a;
+  --electro:#6a3d9e; --pyro:#a63d10; --hydro:#0d5c86; --dendro:#4a6b0d; --cryo:#1a6b7d; --anemo:#17705a; --geo:#7a5203;
 }
-body{
-  background:
-    radial-gradient(900px 500px at 15% -10%, rgba(45,212,191,0.12), transparent 60%),
-    radial-gradient(700px 420px at 90% 5%, rgba(251,191,36,0.08), transparent 55%),
-    #090d16;
-  color:var(--txt);
+html:not(.x) body{
+  background:linear-gradient(180deg, #eaf4f4 0%, #f3f6fa 260px);
+  background-color:#f3f6fa;
+  color:#0f172a;
 }
 header, .topbar, nav.top{
   position:sticky; top:0; z-index:50;
-  background:rgba(9,13,22,0.82);
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(148,163,184,0.16);
+  background:rgba(255, 255, 255, 0.92);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2e8f0;
 }
+header a, .topbar a, .brand{color:#0f172a}
+header span, .topbar span{color:#475569}
 nav{
   display:flex; gap:8px; overflow-x:auto; white-space:nowrap;
   -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px;
 }
 nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto}
-.card, .gcard, .gearcard{
-  background:rgba(17,24,39,0.94);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(148,163,184,0.16);
+nav a{flex:0 0 auto; color:#475569}
+nav a.active{color:#0d9488; background:#f0fdfa; border-color:#99f6e4}
+.card, .gearcard{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(15, 23, 42, 0.05);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.gcard{
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  color:#0f172a;
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 .card:hover, .gcard:hover, .gearcard:hover{
-  border-color:rgba(45,212,191,0.45);
-  box-shadow:0 8px 24px rgba(0,0,0,0.35);
+  border-color:#0d9488;
+  box-shadow:0 6px 18px rgba(13, 148, 136, 0.12);
 }
 .gcard:hover{transform:translateY(-2px)}
-.gtab.on{background:linear-gradient(180deg,#0f766e,#115e59);border-color:rgba(45,212,191,0.55);color:#f8fafc}
-.cta{background:linear-gradient(180deg,#0f766e,#115e59);border-color:rgba(45,212,191,0.55);color:#f8fafc}
-
-header a, .topbar a, .brand, nav a.active{color:#fde68a}
-header span, .topbar span{color:#cbd5e1}
-nav a{color:#e2e8f0}
-
-html:not(.x){--electro:#b48ce0; --pyro:#f07a45; --hydro:#4cc2f1; --dendro:#a8d13f; --cryo:#9fd8e8; --anemo:#74d0b8; --geo:#f5b942;}
-html:not(.x) body{background-color:#090d16;}
-span.rchip.high{color:#fde68a;}
-
-html:not(.x){
-  --cardalt:rgba(17,24,39,0.92); --cardalt1:rgba(17,24,39,0.92);
-  --cardalt2:rgba(17,24,39,0.92); --cardalt3:rgba(17,24,39,0.92);
-  --glow2:rgba(17,24,39,0.92); --gold1:#fbbf24; --goldX:#fde68a;
-}
-
-.tchip,.tchip.alt5{background:rgba(15,23,42,0.92);color:#f1f5f9}
-.note.warn{color:#fde68a}
-.stat{background:rgba(17,24,39,0.92);color:#f1f5f9}
-
-.tchip.four{color:#93c5fd}
-span.badge.el-Electro{color:#d8b4fe;background:rgba(15,23,42,0.92)}
-
-span.badge.el-Hydro{color:#7dd3fc;background:rgba(15,23,42,0.92)}
-.big .stat{background:rgba(17,24,39,0.92);color:#f1f5f9}
-
-span.badge[class*="el-"]{background:rgba(15,23,42,0.92)}
-html:not(.x) .stat{background:rgba(17,24,39,0.92)!important;color:#f1f5f9}
+.gtab.on{background:#f0fdfa; border-color:#99f6e4; color:#0f766e}
+.cta{background:linear-gradient(180deg,#0d9488,#0f766e); border-color:#0d9488; color:#ffffff}
+.cta.ghost{background:#f8fafc; border-color:#cbd5e1; color:#0f172a}
+.badge.new, span.rchip.high{background:#fef3c7; border-color:#fde68a; color:#b45309}
