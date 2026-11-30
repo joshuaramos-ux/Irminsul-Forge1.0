@@ -39,7 +39,8 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">Irminsul Forge <span>· Genshin 7.2</span></a>
   <nav>
-    <a href="index.html" class="active">Characters</a>
+    <a href="#welcome" id="navWelcome" class="active">Welcome</a>
+    <a href="#characters" id="navChars">Characters</a>
     <a href="teams.html">Teams</a>
     <a href="weapons.html">Gear</a>
     <a href="solo.html">Solo</a>
@@ -101,13 +102,13 @@
 <h2 id="new">New and featured in 7.2</h2>
 
 
-<section class="card" id="welcomeBox" style="margin:14px 0 18px">
+<div id="welcome"></div><section class="card" id="welcomeBox" style="margin:14px 0 18px">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
     <div style="max-width:620px">
       <h2 style="margin:0 0 4px;font-size:18px">Welcome to Irminsul Forge</h2>
       <p class="note" style="margin:0 0 10px;font-size:13px">Everything you need for Genshin 7.2 — builds, team synergy, stat targets, and resin planning, all offline-ready.</p>
       <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:12px">
-        <a href="builder.html" style="padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--card21);text-decoration:none;color:inherit">
+        <a href="teams.html" style="padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--card21);text-decoration:none;color:inherit">
           <b style="display:block;font-size:12.5px">1. Build a Team</b>
           <span style="font-size:11.5px;color:var(--muted)">Pick 4 heroes &amp; check synergy</span>
         </a>
@@ -123,6 +124,16 @@
       <button type="button" class="cta sm" id="welcomeStart" style="cursor:pointer;font-family:inherit;margin:0">Let's get started</button>
     </div>
   </div>
+</section>
+
+<section class="card" id="serverResetsBox" style="margin:14px 0 18px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div>
+      <h2 style="margin:0;font-size:16px">Server Resets (Daily &amp; Weekly)</h2>
+      <p class="note" style="margin:2px 0 0;font-size:12px">Tap a server to sync Farm Planner · Daily (04:00): Commissions, Welkin, Domains · Weekly (Mon 04:00): Bosses, BP, Reputation</p>
+    </div>
+  </div>
+  <div id="srvGrid" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div>
 </section>
 <section class="card" id="bannerBox" style="margin:14px 0 18px">
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
@@ -182,7 +193,7 @@
     <a class="cta ghost sm" href="farm.html" style="margin-top:10px">Open Farm Planner →</a>
   </section>
 </div>
-<div class="grid" id="newGrid"><a class="gcard" href="mitya.html"><img class="" src="img/char/mitya.webp" width="38" height="38" alt="Mitya portrait" loading="lazy" decoding="async"><span>Mitya<small>Stellar-Conduct DPS (on-field or off-field)</small></span></a><a class="gcard" href="valeriy.html"><img class="" src="img/char/valeriy.webp" width="38" height="38" alt="Valeriy portrait" loading="lazy" decoding="async"><span>Valeriy<small>Electro shielder / Stellar-Conduct support</small></span></a><a class="gcard" href="vesna.html"><img class="" src="img/char/vesna.webp" width="38" height="38" alt="Vesna portrait" loading="lazy" decoding="async"><span>Vesna<small>Stellar Swirl on-field DPS</small></span></a><a class="gcard" href="vodyanitsa.html"><img class="" src="img/char/vodyanitsa.webp" width="38" height="38" alt="Vodyanitsa portrait" loading="lazy" decoding="async"><span>Vodyanitsa<small>HP-scaling healer / RES shred / ATK buffer</small></span></a><a class="gcard" href="odette.html"><img class="" src="img/char/odette.webp" width="38" height="38" alt="Odette portrait" loading="lazy" decoding="async"><span>Odette<small>Cryo sub-DPS + Stellar Glimmer enabler/buffer</small></span></a><a class="gcard" href="alyosha.html"><img class="" src="img/char/alyosha.webp" width="38" height="38" alt="Alyosha portrait" loading="lazy" decoding="async"><span>Alyosha<small>Electro healer + ATK/Stellar support</small></span></a><a class="gcard" href="traveler-cryo.html"><img class="" src="img/char/traveler-cryo.webp" width="38" height="38" alt="Traveler (Cryo) portrait" loading="lazy" decoding="async"><span>Traveler (Cryo)<small>Free Stellar Linchpin — on-field DPS or off-field Cryo</small></span></a></div>
+<div id="characters"></div><div class="grid" id="newGrid"><a class="gcard" href="mitya.html"><img class="" src="img/char/mitya.webp" width="38" height="38" alt="Mitya portrait" loading="lazy" decoding="async"><span>Mitya<small>Stellar-Conduct DPS (on-field or off-field)</small></span></a><a class="gcard" href="valeriy.html"><img class="" src="img/char/valeriy.webp" width="38" height="38" alt="Valeriy portrait" loading="lazy" decoding="async"><span>Valeriy<small>Electro shielder / Stellar-Conduct support</small></span></a><a class="gcard" href="vesna.html"><img class="" src="img/char/vesna.webp" width="38" height="38" alt="Vesna portrait" loading="lazy" decoding="async"><span>Vesna<small>Stellar Swirl on-field DPS</small></span></a><a class="gcard" href="vodyanitsa.html"><img class="" src="img/char/vodyanitsa.webp" width="38" height="38" alt="Vodyanitsa portrait" loading="lazy" decoding="async"><span>Vodyanitsa<small>HP-scaling healer / RES shred / ATK buffer</small></span></a><a class="gcard" href="odette.html"><img class="" src="img/char/odette.webp" width="38" height="38" alt="Odette portrait" loading="lazy" decoding="async"><span>Odette<small>Cryo sub-DPS + Stellar Glimmer enabler/buffer</small></span></a><a class="gcard" href="alyosha.html"><img class="" src="img/char/alyosha.webp" width="38" height="38" alt="Alyosha portrait" loading="lazy" decoding="async"><span>Alyosha<small>Electro healer + ATK/Stellar support</small></span></a><a class="gcard" href="traveler-cryo.html"><img class="" src="img/char/traveler-cryo.webp" width="38" height="38" alt="Traveler (Cryo) portrait" loading="lazy" decoding="async"><span>Traveler (Cryo)<small>Free Stellar Linchpin — on-field DPS or off-field Cryo</small></span></a></div>
 
 <h2 id="all">All characters</h2>
 <div class="searchbar"><input placeholder="Filter characters by name, element, weapon, or role… (press /)" data-q aria-label="Filter characters"></div>
@@ -347,7 +358,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   }
   // Relative to patch 7.2 cycle so the countdowns are always live
   const EVENTS = [
-    { name: "Phase 1 Banner: Mitya & Valeriy", kind: "Character Banner", links: [["Mitya","mitya.html"],["Valeriy","valeriy.html"]], end: now + 11 * D + 14 * 3600000, cat: "current" },
+    { name: "Phase 2: Zibai & Linnea + Natlan Chronicled Wish", kind: "Character Banner", links: [["Zibai","zibai.html"],["Linnea","linnea.html"]], end: new Date("2026-12-15T17:59:59Z").getTime(), cat: "current" },
     { name: "Stellar-Conduct Trial & Co-op", kind: "Flagship Event", end: now + 2 * D + 6 * 3600000, cat: "current" },
     { name: "Spiral Abyss · Monthly Reset (16th)", kind: "Endgame Reset", end: nextReset(16), cat: "current" },
     { name: "Imaginarium Theater · Monthly Reset (1st)", kind: "Endgame Reset", end: nextReset(1), cat: "current" },
@@ -523,6 +534,75 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   }
   document.getElementById("rqRange")?.addEventListener("input", renderResin);
   renderResin();
+})();
+</script>
+
+<script>
+(function(){
+  // Tab switching: Welcome vs Characters
+  const navW = document.getElementById("navWelcome");
+  const navC = document.getElementById("navChars");
+  const wBox = document.getElementById("welcomeBox");
+  const bBox = document.getElementById("bannerBox");
+  const sBox = document.getElementById("serverResetsBox");
+  const qpBox = document.getElementById("quickPreview");
+  const newH = document.getElementById("newGrid");
+  function setTab(tab) {
+    const isW = tab === "welcome";
+    navW?.classList.toggle("active", isW);
+    navC?.classList.toggle("active", !isW);
+    [wBox, bBox, sBox, qpBox].forEach(el => { if (el) el.style.display = isW ? "" : "none"; });
+    if (!isW && newH) newH.scrollIntoView({ behavior: "smooth" });
+  }
+  navW?.addEventListener("click", e => { e.preventDefault(); setTab("welcome"); });
+  navC?.addEventListener("click", e => { e.preventDefault(); setTab("characters"); });
+  document.getElementById("welcomeStart")?.addEventListener("click", () => setTab("characters"));
+
+  // Live Server Resets (pure UTC math)
+  const SRVS = [
+    { id: "Asia", label: "Asia (UTC+8)", off: 8 },
+    { id: "TW/HK/MO", label: "TW / HK / MO (UTC+8)", off: 8 },
+    { id: "EU", label: "Europe (UTC+1)", off: 1 },
+    { id: "NA", label: "America (UTC-5)", off: -5 }
+  ];
+  function fmtDur(ms, withDays) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (withDays && d ? d + "d " : "") + h + "h " + m + "m " + sec + "s";
+  }
+  function paintServers() {
+    const grid = document.getElementById("srvGrid");
+    if (!grid) return;
+    let active = "Asia";
+    try { active = localStorage.getItem("irminsul:server") || "Asia"; } catch (e) {}
+    const now = Date.now();
+    grid.innerHTML = SRVS.map(sv => {
+      const srvNow = new Date(now + sv.off * 3600000);
+      const clock = String(srvNow.getUTCHours()).padStart(2, "0") + ":" + String(srvNow.getUTCMinutes()).padStart(2, "0");
+      // Next 04:00 server time
+      let daily = Date.UTC(srvNow.getUTCFullYear(), srvNow.getUTCMonth(), srvNow.getUTCDate(), 4, 0, 0) - sv.off * 3600000;
+      if (daily <= now) daily += 86400000;
+      // Next Monday 04:00 server time
+      const dow = srvNow.getUTCDay();
+      let daysToMon = (1 - dow + 7) % 7;
+      let weekly = Date.UTC(srvNow.getUTCFullYear(), srvNow.getUTCMonth(), srvNow.getUTCDate() + daysToMon, 4, 0, 0) - sv.off * 3600000;
+      if (weekly <= now) weekly += 7 * 86400000;
+      const isAct = active === sv.id;
+      return '<button type="button" data-srv="' + sv.id + '" style="text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:inherit;background:var(--card21);color:var(--txt);border:1px solid ' + (isAct ? 'var(--accent)' : 'var(--line2)') + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b>' + sv.label + '</b><span style="font-size:11.5px;color:var(--gold)">' + clock + '</span></div>' +
+        '<div style="font-size:12px;margin-top:4px;color:var(--ice)">Daily: <b>' + fmtDur(daily - now, false) + '</b></div>' +
+        '<div style="font-size:12px;color:var(--muted)">Weekly: <b>' + fmtDur(weekly - now, true) + '</b></div>' +
+      '</button>';
+    }).join("");
+  }
+  document.getElementById("srvGrid")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-srv]");
+    if (!b) return;
+    try { localStorage.setItem("irminsul:server", b.dataset.srv); } catch (err) {}
+    paintServers();
+  });
+  paintServers();
+  if (!/jsdom/i.test(navigator.userAgent)) setInterval(paintServers, 1000);
 })();
 </script>
 </body>
