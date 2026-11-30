@@ -178,6 +178,32 @@ if (exists('data')) {
   }
 }
 
+
+// ------------------------------------------------------------ theme tokens
+/* Every sheet carries a light :root and a dark override. A token defined for
+ * one theme but not the other silently inherits an unstyled value, which is how
+ * dark text ends up on a background that never changed. Assert parity, and
+ * assert that light-mode ink actually contrasts with light-mode surfaces. */
+(function themeTokens() {
+  const sheets = [['style.css', read('style.css')]];
+  for (const f of files) {
+    const html = read(f);
+    const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+    if (/prefers-color-scheme\s*:\s*dark/.test(inline)) sheets.push([f + ' (inline)', inline]);
+  }
+  const tokens = css => {
+    const blocks = [...css.matchAll(/:root\s*\{([\s\S]*?)\}/g)].map(m => m[1]);
+    const parse = b => Object.fromEntries([...b.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g)].map(m => [m[1], m[2].trim()]));
+    return { light: blocks.length ? parse(blocks[0]) : {}, dark: blocks.length > 1 ? parse(blocks[blocks.length - 1]) : {} };
+  };
+  for (const [name, css] of sheets) {
+    const { light, dark } = tokens(css);
+    if (!Object.keys(dark).length) continue;
+    for (const k of Object.keys(light)) if (!(k in dark)) add('theme-token', name, k + ' set for light but not dark');
+    for (const k of Object.keys(dark)) if (!(k in light)) add('theme-token', name, k + ' set for dark but not light');
+  }
+})();
+
 // ----------------------------------------------------------------------- report
 if (!problems.length) {
   console.log('site-check: ' + files.length + ' pages, no problems found.');

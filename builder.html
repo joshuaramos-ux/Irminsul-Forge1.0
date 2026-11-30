@@ -53,6 +53,7 @@ window.GTB_ANALYTICS = "";
     --txt:#14203a; --txtX:#14203a; --txtX1:#14203a; --txtX2:#14203a;
     --txtX3:#14203a; --txtX4:#14203a; --txtX5:#14203a; --txtX6:#14203a;
     --txtX7:#14203a; --txtX8:#14203a; --txtX9:#14203a; --warn:#8a4b12;
+    --chip-blue:#dbe7fa; --chip-blue2:#c9dcf7; --chip-blueline:#a8c4e8;
   }
   /* players who ask their device for dark still get the original palette */
   @media (prefers-color-scheme: dark){
@@ -77,6 +78,7 @@ window.GTB_ANALYTICS = "";
       --txt:#e8eefb; --txtX:#cfdcf3; --txtX1:#fff; --txtX2:#c7d7f2;
       --txtX3:#ffd9ad; --txtX4:#b9d3f0; --txtX5:#ffe6ab; --txtX6:#e8eefb;
       --txtX7:#a9c6ea; --txtX8:#dbe8fc; --txtX9:#ff9b9b; --warn:#ffb86b;
+      --chip-blue:#2c4670; --chip-blue2:#1e3a5f; --chip-blueline:#4d7bb5;
     }
   }
 
@@ -290,7 +292,7 @@ window.GTB_ANALYTICS = "";
   .fgroup>span{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-right:2px}
   .fgroup button{background:var(--cardalt4);border:1px solid var(--line2X6);color:var(--txtX);border-radius:8px;padding:4px 9px;
     font-size:12px;cursor:pointer}
-  .fgroup button.on{background:var(--solid1);border-color:var(--line2X8);color:var(--txtX1)}
+  .fgroup button.on{background:var(--chip-blue);border-color:var(--chip-blueline);color:var(--ink)}
   #grid{padding:14px 16px;overflow:auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
   .gchip{display:flex;align-items:center;gap:9px;background:var(--card22);border:1px solid var(--line2X9);border-radius:10px;
     padding:6px 9px;color:var(--txt);cursor:pointer;text-align:left;transition:.13s}
@@ -313,13 +315,13 @@ window.GTB_ANALYTICS = "";
   .talent{display:inline-flex;align-items:center;gap:6px;background:var(--card22);border:1px solid var(--line);
     border-radius:9px;padding:5px 10px;font-size:12.8px}
   .talent b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;
-    background:var(--solid1);color:var(--txtX1);font-size:11px}
+    background:var(--chip-blue);color:var(--ink);font-size:11px}
   .talent:first-child{border-color:var(--gold2);color:var(--txtX5)}
-  .talent:first-child b{background:var(--gold2);color:var(--ink)}
+  .talent:first-child b{background:var(--chip-gold);color:var(--ink)}
   .tarrow{color:var(--muted1);font-size:15px}
   .modes{display:flex;gap:0;border:1px solid var(--line2X6);border-radius:9px;overflow:hidden}
   .modes button{background:var(--cardalt4);border:0;color:var(--txtX);padding:7px 11px;font-size:12.5px;cursor:pointer}
-  .modes button.on{background:var(--solid1);color:var(--txtX1);font-weight:650}
+  .modes button.on{background:var(--chip-blue);color:var(--ink);font-weight:650}
   .phint{margin:0;padding:8px 16px 0;font-size:12.2px;color:var(--muted)}
   .phint.warn{color:var(--warn)}
   .gchip{position:relative}
@@ -2035,15 +2037,32 @@ const CONS = {
    App logic — team builder, build cards, synergy analysis
    ========================================================================= */
 
-const EL_COLOR = {
+/* Element accents double as text colour (pills, resonance lines, counts), so in
+   light mode they need darker variants to stay legible on white cards. */
+const EL_COLOR_DARK_BG = {
   Anemo: "#74d0b8", Geo: "#f5b942", Electro: "#b48ce0", Dendro: "#a8d13f",
   Hydro: "#4cc2f1", Pyro: "#f07a45", Cryo: "#9fd8e8"
 };
+const EL_COLOR_LIGHT_BG = {
+  Anemo: "#17705a", Geo: "#7a5203", Electro: "#6a3d9e", Dendro: "#4a6b0d",
+  Hydro: "#0d5c86", Pyro: "#a63d10", Cryo: "#1a6b7d"
+};
+
 const EL_GLYPH = {
   Anemo: "◈", Geo: "◆", Electro: "✧", Dendro: "❖",
   Hydro: "◉", Pyro: "▲", Cryo: "❄"
 };
 
+const prefersDark = () => {
+  try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+  catch (e) { return false; }
+};
+const elPalette = () => (prefersDark() ? EL_COLOR_DARK_BG : EL_COLOR_LIGHT_BG);
+/* Read live on each render so the palette follows the device setting. */
+const EL_COLOR = new Proxy(EL_COLOR_DARK_BG, {
+  get: (t, k) => elPalette()[k] || t[k],
+  has: (t, k) => k in EL_COLOR_DARK_BG
+});
 const BY_NAME = Object.fromEntries(CHARS.map(c => [c.n, c]));
 
 /* ---------- image helpers --------------------------------------------- */

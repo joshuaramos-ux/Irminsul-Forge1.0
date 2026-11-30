@@ -33,12 +33,34 @@ function stubFetch(window) {
   };
 }
 
-async function open(file, query, setup) {
-  const dom = new JSDOM(fs.readFileSync(path.join(ROOT, file), 'utf8'), {
+/* jsdom does not fetch external stylesheets, so a page relying on <link
+ * rel=stylesheet> would compute as unstyled and any layout/colour check on it
+ * would pass vacuously. Inline local sheets before parsing. */
+function inlineLocalCss(html) {
+  return html.replace(/<link[^>]+rel=["']stylesheet["'][^>]*>/gi, tag => {
+    const href = (tag.match(/href=["']([^"']+)["']/) || [])[1];
+    if (!href || /^https?:|^\/\//.test(href)) return tag;
+    const p = path.join(ROOT, href);
+    if (!fs.existsSync(p)) return tag;
+    return '<style>' + fs.readFileSync(p, 'utf8') + '</style>';
+  });
+}
+
+async function open(file, query, setup, opts) {
+  const dark = !!(opts && opts.dark);
+  const dom = new JSDOM(inlineLocalCss(fs.readFileSync(path.join(ROOT, file), 'utf8')), {
     url: 'https://x.test/' + file + (query || ''),
     runScripts: 'dangerously',
     pretendToBeVisual: true,
-    beforeParse: w => { stubFetch(w); if (setup) setup(w); }
+    beforeParse: w => {
+      stubFetch(w);
+      w.matchMedia = qs => ({
+        matches: dark && /dark/.test(String(qs)), media: qs,
+        addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {},
+        dispatchEvent() { return false; }
+      });
+      if (setup) setup(w);
+    }
   });
   await new Promise(r => dom.window.addEventListener('load', r));
   await sleep(1400);
@@ -88,6 +110,80 @@ async function crossCheck() {
     }
   }
   return true;
+}
+
+
+/* ---------- light-mode contrast ----------
+ * The site follows the device colour scheme, so with no preference set the
+ * light :root applies. This catches the recurring bug where a rule keeps a
+ * hardcoded dark surface (or a dark background token) while the text colour
+ * moves to the light-theme ink, leaving dark-on-dark text.
+ *
+ * Each element that paints text is compared against its *effective* background
+ * (the nearest self-or-ancestor with an opaque fill, alpha >= 0.9), so a dark
+ * wrapper hiding dark child text is caught as well as a dark element. Elements
+ * over a gradient or image have nothing decidable and are skipped, as is light
+ * text on a dark accent (text luminance > 0.5).
+ */
+function parseColor(v) {
+  const m = String(v).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+  if (!m) return null;
+  return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+}
+function relLum(c) {
+  const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+function gradientStops(bgi) {
+  const out = [];
+  const re = /rgba?\([\d.]+,\s*[\d.]+,\s*[\d.]+(?:,\s*[\d.]+)?\)/g;
+  let m;
+  while ((m = re.exec(String(bgi || '')))) {
+    const c = parseColor(m[0]);
+    if (c && c.a >= 0.9) out.push(c);
+  }
+  return out;
+}
+
+/* Every candidate background painted behind this element's text: an opaque
+ * background-color, or — when the fill is a gradient, as .card and .btn.primary
+ * are — each of its stops. Walks ancestors until one of them paints. */
+function surfacesBehind(win, el) {
+  for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+    const st = win.getComputedStyle(n);
+    const bg = parseColor(st.backgroundColor);
+    if (bg && bg.a >= 0.9) return [bg];
+    const stops = gradientStops(st.backgroundImage);
+    if (stops.length) return stops;
+  }
+  return [];
+}
+
+/* The site follows the device colour scheme; with no preference set the light
+ * :root applies, so anything painted dark here is invisible or unreadable.
+ * Catches both failure modes seen in practice: a surface left dark while the
+ * text moved to light-theme ink, and an accent colour too pale on white. */
+function contrastProblems(root) {
+  const win = root.defaultView || root.ownerDocument.defaultView;
+  const out = [];
+  for (const el of root.querySelectorAll('*')) {
+    const ownText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+    if (!ownText) continue;
+    const st = win.getComputedStyle(el);
+    const fg = parseColor(st.color);
+    if (!fg) continue;
+    const bgs = surfacesBehind(win, el);
+    if (!bgs.length) continue;              // over an image: nothing decidable
+    const ratio = Math.min(...bgs.map(b => {
+      const a = relLum(fg), c = relLum(b);
+      return (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+    }));
+    const darkSurface = bgs.every(b => relLum(b) < 0.15);
+    const label = el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : '');
+    if (darkSurface && relLum(fg) < 0.5) out.push(label + ' dark-on-dark [' + st.color + ']');
+    else if (ratio < 3) out.push(label + ' ' + ratio.toFixed(2) + ':1 [' + st.color + ']');
+  }
+  return out;
 }
 
 (async () => {
@@ -169,4 +265,27 @@ async function crossCheck() {
   console.log('');
   if (failures) { console.error('app-test: ' + failures + ' check(s) failed'); process.exit(1); }
   console.log('app-test: all checks passed');
+
+  console.log('\ncolour themes');
+  const themePages = [
+    ['index.html', ''],
+    ['teams.html', ''],
+    ['weapons.html', ''],
+    ['mitya.html', ''],
+    ['farm.html', ''],
+    ['builder.html', '?t=mitya,valeriy'],
+    ['builder.html', '?t=mitya,valeriy&track=1'],
+    ['solo.html', '?c=mitya'],
+    ['404.html', '']
+  ];
+  for (const [file, q] of themePages) {
+    const lightDoc = await open(file, q, null, { dark: false });
+    const lightBad = contrastProblems(lightDoc.body);
+    check('light mode readable: ' + file + (q ? ' ' + q : ''), lightBad.length === 0, lightBad.slice(0, 3).join(' ; '));
+  }
+  // Dark mode is NOT re-checked here on purpose: jsdom applies the light :root
+  // regardless of prefers-color-scheme, so a dark run would compare dark-theme
+  // accents against light-theme CSS and produce bogus results. Dark-theme token
+  // parity is asserted statically in tools/site-check.js instead.
+
 })().catch(e => { console.error('app-test: crashed -> ' + e.message); process.exit(1); });

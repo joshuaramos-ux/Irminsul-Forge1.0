@@ -20,6 +20,7 @@
   --txtX2:#14203a; --txtX3:#14203a; --txtX4:#14203a; --txtX5:#14203a;
   --txtX6:#14203a; --txtX7:#14203a; --txtX8:#14203a; --txtX9:#14203a;
   --note-bg:#fdf5e3; --note-accent:#b26a1f;
+  --surface2:#ffffff; --chip-gold:#f5e3b0; --on-blue:#ffffff;
 }
 /* players who ask their device for dark still get the original palette */
 @media (prefers-color-scheme: dark){
@@ -45,6 +46,7 @@
     --txtX2:#c9d8ee; --txtX3:#a9c6ea; --txtX4:#fff; --txtX5:#bcd0ea;
     --txtX6:#e8eefb; --txtX7:#f6dd9a; --txtX8:#d6beff; --txtX9:#dbe8fc;
     --note-bg:#1b1710; --note-accent:#ffb86b;
+    --surface2:#0c1524; --chip-gold:#e8c068; --on-blue:#ffffff;
   }
 }
 
@@ -69,7 +71,7 @@ h2{font-size:19px;margin:30px 0 12px;color:var(--gold2);scroll-margin-top:70px}
 h3{font-size:15px;margin:18px 0 8px;color:var(--txtX)}
 p{margin:0 0 12px;color:var(--txtX1)}
 .lead{font-size:15.5px;color:var(--txtX2)}
-.card{background:linear-gradient(180deg,var(--card2),var(--ink));border:1px solid var(--line);border-radius:14px;
+.card{background:linear-gradient(180deg,var(--card2),var(--surface2));border:1px solid var(--line);border-radius:14px;
 padding:16px 18px;margin:14px 0}
 .crumbs{font-size:12.5px;color:var(--muted);margin:16px 0 0}
 .crumbs a{color:var(--muted)}
@@ -86,7 +88,7 @@ box-shadow:0 8px 30px var(--shadow1);object-fit:cover;background:var(--card21)}
 .el-Anemo{color:var(--anemo);border-color:var(--goodline)}.el-Geo{color:var(--geo);border-color:var(--line2X5)}
 .el-Dendro{color:var(--dendro);border-color:var(--goodline1)}
 .cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--solid),var(--solid1));
-border:1px solid var(--line2X6);color:var(--txtX4);font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:10px;margin:12px 8px 0 0}
+border:1px solid var(--line2X6);color:var(--on-blue);font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:10px;margin:12px 8px 0 0}
 .cta:hover{text-decoration:none;filter:brightness(1.08)}
 .cta.ghost{background:var(--card21);border-color:var(--line2);color:var(--txtX)}
 .toc{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:12.5px}
@@ -138,7 +140,7 @@ padding:1px 6px;color:var(--muted);font-weight:500;margin-left:6px;vertical-alig
 .mora b{color:var(--txtX)}
 .note.warn{color:var(--goldX1);border-color:var(--goldline1)}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px}
-.gcard{display:flex;align-items:center;gap:9px;background:var(--ink);border:1px solid var(--line);border-radius:11px;
+.gcard{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:11px;
 padding:8px 10px;color:var(--txtX6);font-size:13px}
 .gcard:hover{border-color:var(--gold);text-decoration:none}
 .gcard img{width:38px;height:38px;border-radius:50%;flex:0 0 38px;background:var(--card21)}
@@ -180,8 +182,8 @@ header.top nav a.active{color:var(--gold);font-weight:700}
 .kbd{display:inline-block;font-size:11px;padding:0 6px;border-radius:5px;border:1px solid var(--line2);background:var(--card2);color:var(--txtX);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .gtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
 .gtab{background:var(--card21);border:1px solid var(--line2);color:var(--txtX);border-radius:10px;padding:8px 15px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
-.gtab.on{background:linear-gradient(180deg,var(--solid),var(--solid1));border-color:var(--line2X6);color:var(--txtX4)}
-.gearcard{background:linear-gradient(180deg,var(--card2),var(--ink));border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.gtab.on{background:linear-gradient(180deg,var(--solid),var(--solid1));border-color:var(--line2X6);color:var(--on-blue)}
+.gearcard{background:linear-gradient(180deg,var(--card2),var(--surface2));border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .gearhead{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;margin-bottom:10px}
 .gearhead img{width:48px;height:48px;border-radius:10px;background:var(--card21);border:1px solid var(--line2X9);object-fit:cover}
 .geartitle{font-weight:700;font-size:15.5px;color:var(--txtX4);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -219,7 +221,7 @@ header.top nav a.active{color:var(--gold);font-weight:700}
 .pathlist li b{color:var(--txtX4)}
 .pathlist li span{display:block;color:var(--muted);font-size:12.2px;margin-top:1px}
 .pathlist .pk{display:inline-block;margin-left:6px;font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;
-  color:var(--ink);background:var(--gold);border-radius:4px;padding:1px 5px;vertical-align:1px;font-weight:700}
+  color:var(--ink);background:var(--chip-gold);border-radius:4px;padding:1px 5px;vertical-align:1px;font-weight:700}
 .pc2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.4px;font-weight:650;color:var(--txtX6);margin:2px 0 8px}
 .pc2 span{background:var(--card23);border:1px solid var(--line23);border-radius:8px;padding:5px 10px}
 .pc2 b{color:var(--gold);font-size:15px}

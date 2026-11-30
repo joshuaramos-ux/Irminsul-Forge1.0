@@ -51,6 +51,7 @@
     --txtX1:#14203a; --txtX2:#14203a; --txtX3:#14203a; --txtX4:#14203a;
     --txtX5:#14203a; --txtX6:#14203a; --txtX7:#14203a; --txtX8:#14203a;
     --txtX9:#14203a; --warn:#8a4b12;
+    --chip-blue:#dbe7fa; --chip-blue2:#c9dcf7; --chip-blueline:#a8c4e8;
   }
   /* players who ask their device for dark still get the original palette */
   @media (prefers-color-scheme: dark){
@@ -76,6 +77,7 @@
       --txtX1:#fff; --txtX2:#dbe8fc; --txtX3:#ff9b9b; --txtX4:#f6dd9a;
       --txtX5:#d6beff; --txtX6:#d6e3f8; --txtX7:#ffe1bd; --txtX8:#a9c6ea;
       --txtX9:#e8eefb; --warn:#ffb86b;
+      --chip-blue:#2c4670; --chip-blue2:#1e3a5f; --chip-blueline:#4d7bb5;
     }
   }
 
@@ -114,7 +116,7 @@
   .btn{background:var(--cardalt3);border:1px solid var(--line);color:var(--txt);padding:8px 13px;border-radius:10px;
     cursor:pointer;font-size:13px;font-weight:600;transition:.15s;font-family:inherit;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
   .btn:hover{background:var(--solid);border-color:var(--line2);text-decoration:none}
-  .btn.primary{background:linear-gradient(180deg,var(--solid1),var(--solid2));border-color:var(--line2X);color:var(--txtX1)}
+  .btn.primary{background:linear-gradient(180deg,var(--chip-blue),var(--chip-blue2));border-color:var(--chip-blueline);color:var(--ink);font-weight:700}
   .btn.gold{background:linear-gradient(180deg,var(--goldbg),var(--goldbg1));border-color:var(--line2X1);color:var(--gold)}
   .btn.ghost{background:transparent}
   .btn.small{padding:5px 10px;font-size:12px;border-radius:8px}
@@ -254,7 +256,7 @@
   .pfgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
   .pfgroup>span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
   .pfgroup button{background:var(--cardalt4);border:1px solid var(--line2X3);color:var(--txtX);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit}
-  .pfgroup button.on{background:var(--solid3);border-color:var(--line2X12);color:var(--txtX1)}
+  .pfgroup button.on{background:var(--chip-blue);border-color:var(--chip-blueline);color:var(--ink)}
   #pgrid{padding:14px 16px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
   .gchip{display:flex;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line2X7);border-radius:10px;padding:6px 9px;color:var(--txt);cursor:pointer;text-align:left;font-family:inherit}
   .gchip:hover{background:var(--cardalt4);border-color:var(--el)}
@@ -1057,8 +1059,20 @@ function loadHero(n){
     document.body.classList.add("ready");
   }
 
+  /* Element accents are also text colour, so light mode needs darker variants. */
+  const EL_COLOR_LIGHT_BG = { Anemo: "#17705a", Geo: "#7a5203", Electro: "#6a3d9e",
+    Dendro: "#4a6b0d", Hydro: "#0d5c86", Pyro: "#a63d10", Cryo: "#1a6b7d" };
+  function prefersDark() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+    catch (e) { return false; }
+  }
+  function elColor(e) {
+    const base = EL_COLOR[e] || "#8fd8ee";
+    return prefersDark() ? base : (EL_COLOR_LIGHT_BG[e] || base);
+  }
+
   function paint(c) {
-    const col = EL_COLOR[c.e] || "#8fd8ee";
+    const col = elColor(c.e);
     document.documentElement.style.setProperty("--el", col);
     document.body.classList.add("ready");
 
@@ -1452,7 +1466,7 @@ function loadHero(n){
     grid.innerHTML = list.length
       ? list.map(function(c) {
           const own = pFilter.owned.has(c.n);
-          return '<button type="button" class="gchip" data-pick="' + esc(c.n) + '" style="--el:' + (EL_COLOR[c.e] || "#8fd8ee") + '">' +
+          return '<button type="button" class="gchip" data-pick="' + esc(c.n) + '" style="--el:' + elColor(c.e) + '">' +
             '<img src="img/char/' + slugOf(c.n) + '.webp" width="38" height="38" alt="" loading="lazy">' +
             '<span><span class="gname">' + esc(c.n) + '</span><span class="gmeta">' + esc(c.e) + ' · ' + esc(c.w) + ' · ' + "★".repeat(c.r) + '</span></span>' +
             '<span class="ownstar' + (own ? ' on' : '') + '">★</span>' +
