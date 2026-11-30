@@ -40,6 +40,14 @@
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Irminsul Forge">
+<script>
+(function () {
+  var m = (window.location.pathname || "").match(/\/([a-z0-9-]+)\.html$/i);
+  if (m && m[1] && !/^(404|index|teams|weapons|builder|solo|farm|character)$/i.test(m[1])) {
+    window.location.replace("character.html?id=" + encodeURIComponent(m[1].toLowerCase()));
+  }
+})();
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">

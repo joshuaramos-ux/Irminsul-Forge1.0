@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Character Guide · Irminsul Forge</title>
+  <meta name="description" content="Genshin Impact 7.2 character build guide — weapons, artifacts, stat targets, teams, and materials.">
+    <link rel="canonical" href="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/character.html">
+  <meta property="og:title" content="Character Guide · Irminsul Forge">
+  <meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#090d16">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Irminsul Forge</a>
+    <nav>
+      <a href="index.html#welcome">Welcome</a>
+      <a href="index.html#characters" class="active">Characters</a>
+      <a href="teams.html">Teams</a>
+      <a href="weapons.html">Gear</a>
+      <a href="solo.html">Solo Builder</a>
+      <a href="farm.html">Farm</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" style="margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <div>
+      <strong style="font-size:14px">Switch Character</strong>
+      <span class="muted" style="font-size:12px;margin-left:6px">123 heroes</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="search" id="charFilter" placeholder="Filter by name…" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card21);color:var(--txt);font-size:13px">
+      <select id="charSelect" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card21);color:var(--txt);font-size:13px;min-width:190px"></select>
+    </div>
+  </section>
+  <div id="charMain">
+    <section class="card"><p class="muted">Loading character guide…</p></section>
+  </div>
+</main>
+<script src="characters-data.js"></script>
+<script>
+(function () {
+  const db = window.CHARACTER_DB || {};
+  const list = Object.values(db).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  const sel = document.getElementById("charSelect");
+  const flt = document.getElementById("charFilter");
+  const main = document.getElementById("charMain");
+
+  function getSlug() {
+    const q = new URLSearchParams(location.search).get("id");
+    if (q) return q.toLowerCase();
+    if (location.hash) return location.hash.slice(1).toLowerCase();
+    return list[0] ? list[0].slug : "mitya";
+  }
+
+  function fillSelect(q) {
+    const term = (q || "").trim().toLowerCase();
+    const filtered = term ? list.filter(c => (c.name || "").toLowerCase().includes(term) || (c.slug || "").includes(term)) : list;
+    const cur = getSlug();
+    sel.innerHTML = filtered.map(c =>
+      '<option value="' + c.slug + '"' + (c.slug === cur ? " selected" : "") + '>' + c.name + ' (' + c.element + ' · ' + c.rarity + '★)</option>'
+    ).join("");
+  }
+
+  function renderChar(slug) {
+    const char = db[slug];
+    if (!char) {
+      main.innerHTML = '<section class="card"><h1>Character not found</h1><p class="muted">No entry for <code>' + slug + '</code> in characters-data.js. <a href="index.html">Back to home</a></p></section>';
+      return;
+    }
+    document.title = char.title || (char.name + " Build · Irminsul Forge");
+    main.innerHTML = char.contentHtml || "";
+    if (sel) sel.value = char.slug;
+  }
+
+  fillSelect("");
+  renderChar(getSlug());
+
+  flt?.addEventListener("input", () => fillSelect(flt.value));
+  sel?.addEventListener("change", () => {
+    const s = sel.value;
+    if (!s) return;
+    history.replaceState(null, "", "character.html?id=" + encodeURIComponent(s));
+    renderChar(s);
+  });
+  window.addEventListener("hashchange", () => renderChar(getSlug()));
+})();
+</script>
+<script src="share.js"></script>
+</body>
+</html>
