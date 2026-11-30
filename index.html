@@ -138,6 +138,50 @@
   </div>
   <div id="evList" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px"></div>
 </section>
+
+<section class="card" id="quickPreview" style="margin:14px 0 18px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+    <div>
+      <h2 style="margin:0;font-size:16px">Quick-Preview Character Build</h2>
+      <p class="note" style="margin:2px 0 0;font-size:12.5px">Tap an element and a hero to preview weapon, 4pc set &amp; stat targets</p>
+    </div>
+    <div id="qpEls" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="gtab on" data-qel="All">All</button>
+      <button type="button" class="gtab" data-qel="Pyro">Pyro</button>
+      <button type="button" class="gtab" data-qel="Hydro">Hydro</button>
+      <button type="button" class="gtab" data-qel="Electro">Electro</button>
+      <button type="button" class="gtab" data-qel="Dendro">Dendro</button>
+      <button type="button" class="gtab" data-qel="Cryo">Cryo</button>
+      <button type="button" class="gtab" data-qel="Anemo">Anemo</button>
+      <button type="button" class="gtab" data-qel="Geo">Geo</button>
+    </div>
+  </div>
+  <div id="qpChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+  <div id="qpCard" style="margin-top:12px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--card21)">
+    <span class="muted" style="font-size:12.5px">Select a character above to preview their 7.2 build.</span>
+  </div>
+</section>
+
+<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0 18px">
+  <section class="card" id="resSandbox" style="margin:0">
+    <h2 style="margin:0 0 4px;font-size:16px">4-Slot Resonance Sandbox</h2>
+    <p class="note" style="margin:0 0 10px;font-size:12.5px">Tap any slot to cycle elements &amp; preview live Elemental Resonance</p>
+    <div id="rsSlots" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+    <div id="rsOut" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"></div>
+    <a class="cta sm" href="builder.html" style="margin-top:10px">▸ Open Full Team Builder</a>
+  </section>
+
+  <section class="card" id="resinQuick" style="margin:0">
+    <h2 style="margin:0 0 4px;font-size:16px">Live Resin &amp; Domain Widget</h2>
+    <p class="note" style="margin:0 0 10px;font-size:12.5px">Slide your current Resin (0–200) for instant runs &amp; today's books</p>
+    <div style="display:flex;align-items:center;gap:10px">
+      <input type="range" id="rqRange" min="0" max="200" step="5" value="160" style="flex:1;accent-color:#2dd4bf">
+      <b id="rqVal" style="min-width:56px;text-align:right;color:var(--gold)">160 / 200</b>
+    </div>
+    <div id="rqStats" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
+    <a class="cta ghost sm" href="farm.html" style="margin-top:10px">Open Farm Planner →</a>
+  </section>
+</div>
 <div class="grid" id="newGrid"><a class="gcard" href="mitya.html"><img class="" src="img/char/mitya.webp" width="38" height="38" alt="Mitya portrait" loading="lazy" decoding="async"><span>Mitya<small>Stellar-Conduct DPS (on-field or off-field)</small></span></a><a class="gcard" href="valeriy.html"><img class="" src="img/char/valeriy.webp" width="38" height="38" alt="Valeriy portrait" loading="lazy" decoding="async"><span>Valeriy<small>Electro shielder / Stellar-Conduct support</small></span></a><a class="gcard" href="vesna.html"><img class="" src="img/char/vesna.webp" width="38" height="38" alt="Vesna portrait" loading="lazy" decoding="async"><span>Vesna<small>Stellar Swirl on-field DPS</small></span></a><a class="gcard" href="vodyanitsa.html"><img class="" src="img/char/vodyanitsa.webp" width="38" height="38" alt="Vodyanitsa portrait" loading="lazy" decoding="async"><span>Vodyanitsa<small>HP-scaling healer / RES shred / ATK buffer</small></span></a><a class="gcard" href="odette.html"><img class="" src="img/char/odette.webp" width="38" height="38" alt="Odette portrait" loading="lazy" decoding="async"><span>Odette<small>Cryo sub-DPS + Stellar Glimmer enabler/buffer</small></span></a><a class="gcard" href="alyosha.html"><img class="" src="img/char/alyosha.webp" width="38" height="38" alt="Alyosha portrait" loading="lazy" decoding="async"><span>Alyosha<small>Electro healer + ATK/Stellar support</small></span></a><a class="gcard" href="traveler-cryo.html"><img class="" src="img/char/traveler-cryo.webp" width="38" height="38" alt="Traveler (Cryo) portrait" loading="lazy" decoding="async"><span>Traveler (Cryo)<small>Free Stellar Linchpin — on-field DPS or off-field Cryo</small></span></a></div>
 
 <h2 id="all">All characters</h2>
@@ -359,6 +403,126 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     box.style.display = "none";
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
   });
+})();
+</script>
+
+<script>
+(function(){
+  // 1. Quick-Preview Character Strip
+  const QP_HEROES = [
+    ["Varesa","Electro"],["Mitya","Electro"],["Mavuika","Pyro"],["Arlecchino","Pyro"],
+    ["Neuvillette","Hydro"],["Furina","Hydro"],["Skirk","Cryo"],["Citlali","Cryo"],
+    ["Flins","Electro"],["Zibai","Geo"],["Xilonen","Geo"],["Nefer","Dendro"],
+    ["Kinich","Dendro"],["Chasca","Anemo"],["Varka","Anemo"]
+  ];
+  let qpEl = "All", qpSel = "Varesa";
+  const slug = n => n.toLowerCase().replace(/ /g, "-");
+  function renderQpChips() {
+    const box = document.getElementById("qpChips");
+    if (!box) return;
+    const list = QP_HEROES.filter(h => qpEl === "All" || h[1] === qpEl);
+    box.innerHTML = list.map(([n, e]) =>
+      '<button type="button" class="gtab' + (n === qpSel ? ' on' : '') + '" data-qh="' + n + '">' + n + ' <small style="opacity:.75">(' + e + ')</small></button>'
+    ).join("");
+  }
+  async function loadQpCard(name) {
+    const box = document.getElementById("qpCard");
+    if (!box) return;
+    box.innerHTML = '<span class="muted" style="font-size:12.5px">Loading ' + name + ' build…</span>';
+    try {
+      const res = await fetch("data/solo/" + slug(name) + ".json");
+      const j = await res.json();
+      const h = j.h || {};
+      const bis = h.build?.bis?.[0]?.[0] || "Signature 5★";
+      const f2p = h.build?.four?.[0]?.[0] || h.build?.free?.[0]?.[0] || "4★ / F2P option";
+      const set4 = h.STATGOALS?.four?.[0]?.name || "Recommended 4pc";
+      const cr = h.STATGOALS?.metrics?.find(m => m.k === "cr");
+      const er = h.STATGOALS?.metrics?.find(m => m.k === "er");
+      box.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' +
+          '<div><b style="font-size:15px">' + name + '</b> <span class="muted" style="font-size:12px">· ' + set4 + '</span>' +
+          '<div style="font-size:12.5px;margin-top:4px"><b>5★ BiS:</b> ' + bis + ' · <b>4★/F2P:</b> ' + f2p + '</div>' +
+          (cr ? '<div style="font-size:12px;margin-top:4px;color:var(--gold)">CRIT Rate target: ' + cr.full[0] + '–' + cr.full[1] + '%</div>' : '') +
+          (er ? '<div style="font-size:12px;color:var(--ice)">ER% target: ' + er.full[0] + '–' + er.full[1] + '%</div>' : '') +
+          '</div>' +
+          '<a class="cta sm" href="solo.html?c=' + slug(name) + '">▸ Open Full Build</a>' +
+        '</div>';
+    } catch (e) {
+      box.innerHTML = '<a class="cta sm" href="solo.html?c=' + slug(name) + '">▸ Open ' + name + ' Full Build</a>';
+    }
+  }
+  document.getElementById("qpEls")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-qel]");
+    if (!b) return;
+    qpEl = b.dataset.qel;
+    document.querySelectorAll("#qpEls .gtab").forEach(x => x.classList.toggle("on", x === b));
+    renderQpChips();
+  });
+  document.getElementById("qpChips")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-qh]");
+    if (!b) return;
+    qpSel = b.dataset.qh;
+    renderQpChips();
+    loadQpCard(qpSel);
+  });
+  renderQpChips();
+  loadQpCard(qpSel);
+
+  // 2. 4-Slot Resonance Sandbox
+  const ELS = ["Pyro","Hydro","Electro","Dendro","Cryo","Anemo","Geo"];
+  const RES_MAP = {
+    Pyro: "Fervent Flames (+25% ATK)",
+    Hydro: "Sovereign of Waters (+25% Max HP)",
+    Electro: "High Voltage (Extra Electro particles)",
+    Dendro: "Sprawling Greenery (+50–100 EM)",
+    Cryo: "Shattering Ice (+15% CRIT Rate)",
+    Anemo: "Impetuous Winds (-5% CD, +10% SPD)",
+    Geo: "Enduring Rock (+15% Shield, +15% DMG)"
+  };
+  let slots = ["Pyro","Pyro","Hydro","Anemo"];
+  function renderSandbox() {
+    const sBox = document.getElementById("rsSlots"), oBox = document.getElementById("rsOut");
+    if (!sBox || !oBox) return;
+    sBox.innerHTML = slots.map((el, i) =>
+      '<button type="button" class="gtab" data-rs="' + i + '" style="padding:10px 6px;text-align:center">' + el + '</button>'
+    ).join("");
+    const cnt = {};
+    slots.forEach(e => cnt[e] = (cnt[e] || 0) + 1);
+    const active = Object.entries(cnt).filter(([, n]) => n >= 2).map(([e]) => RES_MAP[e]);
+    if (Object.keys(cnt).length === 4) active.push("Protective Canopy (+15% All RES)");
+    oBox.innerHTML = active.length
+      ? active.map(t => '<span class="badge new">' + t + '</span>').join("")
+      : '<span class="muted" style="font-size:12px">Tap slots to pair 2+ elements for Resonance.</span>';
+  }
+  document.getElementById("rsSlots")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-rs]");
+    if (!b) return;
+    const i = +b.dataset.rs;
+    slots[i] = ELS[(ELS.indexOf(slots[i]) + 1) % ELS.length];
+    renderSandbox();
+  });
+  renderSandbox();
+
+  // 3. Live Resin & Domain Quick-Widget
+  const BOOKS_BY_DAY = [
+    "All talent books open (Sunday)",
+    "Freedom · Prosperity · Transience · Admonition · Equity · Contention",
+    "Resistance · Diligence · Elegance · Ingenuity · Justice · Kindling",
+    "Ballad · Gold · Light · Praxis · Order · Conflict",
+    "Freedom · Prosperity · Transience · Admonition · Equity · Contention",
+    "Resistance · Diligence · Elegance · Ingenuity · Justice · Kindling",
+    "Ballad · Gold · Light · Praxis · Order · Conflict"
+  ];
+  function renderResin() {
+    const r = +(document.getElementById("rqRange")?.value || 160);
+    const vEl = document.getElementById("rqVal"), sEl = document.getElementById("rqStats");
+    if (vEl) vEl.textContent = r + " / 200";
+    if (sEl) sEl.innerHTML =
+      '<div><b>Condensed Resin:</b> ' + Math.floor(r / 40) + ' · <b>20-Resin Domain Runs:</b> ' + Math.floor(r / 20) + '</div>' +
+      '<div class="muted" style="font-size:12px;margin-top:4px"><b>Today:</b> ' + BOOKS_BY_DAY[new Date().getDay()] + '</div>';
+  }
+  document.getElementById("rqRange")?.addEventListener("input", renderResin);
+  renderResin();
 })();
 </script>
 </body>
