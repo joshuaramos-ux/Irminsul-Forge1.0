@@ -20,6 +20,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const MATS = path.join(ROOT, 'data/mats');
+const SOLO = path.join(ROOT, 'data/solo');
 
 /* ------------------------------------------------------- game-wide constants
  * Identical for every character; that is the whole point of the table. */
@@ -629,19 +630,39 @@ function main() {
   if (write) {
     for (const slug of slugs) {
       if (!onDisk.includes(slug)) continue;
-      fs.writeFileSync(path.join(MATS, slug + '.json'), render(slug));
+      const built = buildMats(TABLE[slug]);
+      fs.writeFileSync(path.join(MATS, slug + '.json'), JSON.stringify({ v: 1, m: built }));
+      const soloPath = path.join(SOLO, slug + '.json');
+      if (fs.existsSync(soloPath)) {
+        const solo = JSON.parse(fs.readFileSync(soloPath, 'utf8'));
+        if (solo.h) {
+          solo.h.MATS = built;
+          fs.writeFileSync(soloPath, JSON.stringify(solo));
+        }
+      }
     }
-    console.log('gen-mats: wrote ' + slugs.length + ' payloads from the table.');
+    console.log('gen-mats: wrote ' + slugs.length + ' mats + solo payloads from the table.');
     return problems.length ? 1 : 0;
   }
 
   let mismatched = 0;
   for (const slug of onDisk) {
     if (!TABLE[slug]) continue;
-    const want = JSON.stringify(buildMats(TABLE[slug]), Object.keys(buildMats(TABLE[slug])).sort());
+    const built = buildMats(TABLE[slug]);
+    const want = JSON.stringify(built, Object.keys(built).sort());
     const haveObj = JSON.parse(fs.readFileSync(path.join(MATS, slug + '.json'), 'utf8')).m;
     const have = JSON.stringify(haveObj, Object.keys(haveObj).sort());
     if (want !== have) { mismatched++; problems.push('data/mats/' + slug + '.json is out of date with the TABLE'); }
+    const soloPath = path.join(SOLO, slug + '.json');
+    if (fs.existsSync(soloPath)) {
+      const solo = JSON.parse(fs.readFileSync(soloPath, 'utf8'));
+      const soloMats = solo.h && solo.h.MATS;
+      if (!soloMats) { mismatched++; problems.push('data/solo/' + slug + '.json is missing h.MATS'); }
+      else {
+        const haveSolo = JSON.stringify(soloMats, Object.keys(soloMats).sort());
+        if (want !== haveSolo) { mismatched++; problems.push('data/solo/' + slug + '.json h.MATS is out of date with the TABLE'); }
+      }
+    }
   }
 
   if (!problems.length) {

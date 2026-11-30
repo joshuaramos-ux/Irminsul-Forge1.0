@@ -1063,6 +1063,9 @@ function loadHero(n){
   const EL_COLOR_LIGHT_BG = { Anemo: "#17705a", Geo: "#7a5203", Electro: "#6a3d9e",
     Dendro: "#4a6b0d", Hydro: "#0d5c86", Pyro: "#a63d10", Cryo: "#1a6b7d" };
   function prefersDark() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
     try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
     catch (e) { return false; }
   }
