@@ -206,3 +206,23 @@ header.top nav a.active{color:var(--gold);font-weight:700}
   .stattable .why{display:none}
   .stattable{font-size:12.4px}
 }
+
+/* ---------- share bar ---------- */
+.sharebar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:16px 0 4px;padding:10px 12px;
+  background:#0c1626;border:1px solid #1e2f4b;border-radius:12px}
+.sharebar .sb-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-right:2px}
+.sb-btn{display:inline-flex;align-items:center;gap:5px;background:#14243a;border:1px solid #2c4266;color:#cfdcf3;
+  border-radius:8px;padding:5px 11px;font-size:12.3px;font-weight:600;cursor:pointer;font-family:inherit;
+  text-decoration:none;transition:.14s;white-space:nowrap}
+.sb-btn:hover{background:#1d3252;border-color:#4d7bb5;color:#fff;text-decoration:none}
+.sb-btn:active{transform:translateY(1px)}
+.rv-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-right:2px}
+.rv-chip{background:#111f34;border:1px solid #2c4266;border-radius:999px;padding:3px 11px;font-size:12px;color:#dbe8fc;text-decoration:none}
+.rv-chip:hover{border-color:var(--gold,#e8c068);color:#fff}
+.fv-nudge{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:11px 13px;
+  background:linear-gradient(180deg,#1b2233,#121a29);border:1px solid #3a5680;border-left:3px solid var(--gold,#e8c068);border-radius:10px}
+.fv-nudge p{margin:0;font-size:12.7px;line-height:1.5;color:#d6e3f8}
+.fv-nudge b{color:#fff}
+.fv-nudge button{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
+.fv-nudge button:hover{color:#fff}
+@media(max-width:620px){.sharebar{gap:6px;padding:9px 10px}.sb-btn{font-size:11.7px;padding:5px 9px}}

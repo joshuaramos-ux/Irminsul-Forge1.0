@@ -1,14 +1,16 @@
 /* Offline shell for the static build guides */
-const CACHE = "gtb-v6";
+const CACHE = "gtb-v7";
 const SHELL = [
   "index.html",
   "teams.html",
   "solo.html",
   "weapons.html",
   "style.css",
+  "share.js",
   "manifest.webmanifest",
   "img/icon.svg",
-  "img/icon-192.png"
+  "img/icon-192.png",
+  "img/icon-512.png"
 ];
 
 self.addEventListener("install", e =>

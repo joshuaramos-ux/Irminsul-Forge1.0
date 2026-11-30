@@ -1,0 +1,195 @@
+/*!
+ * Irminsul Forge — sharing + return-visit helpers (no dependencies).
+ * Exposes window.IFORGE and auto-mounts a share bar when the page declares
+ * <div class="sharebar" data-share="auto"></div>.
+ */
+(function () {
+  "use strict";
+
+  var BASE = "https://joshuaramos-ux.github.io/Irminsul-Forge1.0/";
+  var VISITS = "gtb72:visits";
+  var SEEN_TOUR = "gtb72:tourDone";
+
+  function store(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function bumpVisits() {
+    var n = parseInt(read(VISITS) || "0", 10) + 1;
+    store(VISITS, String(n));
+    return n;
+  }
+
+  function label(btn, text) {
+    var old = btn.getAttribute("data-label") || btn.textContent;
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = old; }, 1900);
+  }
+
+  function copy(text, done, fail) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacy(text, done, fail); });
+    } else {
+      legacy(text, done, fail);
+    }
+  }
+  function legacy(text, done, fail) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      ok ? done() : fail();
+    } catch (e) { fail(); }
+  }
+
+  function isMobile() {
+    return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  }
+
+  /* ---------- native share ---------- */
+  function nativeShare(title, text, url) {
+    if (navigator.share) {
+      return navigator.share({ title: title, text: text, url: url }).then(function () { return true; }, function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+
+  /* ---------- per-page share text ---------- */
+  function pageShare() {
+    var t = document.querySelector('meta[property="og:title"]');
+    var d = document.querySelector('meta[property="og:description"]');
+    return {
+      title: (t && t.content) || document.title,
+      text: (d && d.content) || "",
+      url: location.href
+    };
+  }
+
+  /* ---------- share bar ---------- */
+  function buildBar(el) {
+    var mode = el.getAttribute("data-share") || "auto";
+    var title = el.getAttribute("data-title") || pageShare().title;
+    var text = el.getAttribute("data-text") || pageShare().text;
+    var url = el.getAttribute("data-url") || location.href;
+
+    el.classList.add("sb-ready");
+    el.innerHTML =
+      '<span class="sb-label">Share</span>' +
+      (navigator.share ? '<button type="button" class="sb-btn" data-act="native">Share…</button>' : '') +
+      '<button type="button" class="sb-btn" data-act="copy">Copy link</button>' +
+      '<a class="sb-btn" data-act="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url) + '">Post on X</a>' +
+      '<a class="sb-btn" data-act="reddit" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(title) + '">Reddit</a>' +
+      '<button type="button" class="sb-btn" data-act="discord" title="Copies a Discord-ready message">Discord</button>';
+
+    el.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-act]");
+      if (!btn) {
+        if (mode === "auto") return;
+        return;
+      }
+      var act = btn.getAttribute("data-act");
+      if (act === "native") {
+        nativeShare(title, text, url).then(function (ok) { if (!ok) copy(url, function () { label(btn, "Link copied ✓"); }, function () { label(btn, "Copy failed"); }); });
+      } else if (act === "copy") {
+        copy(url, function () { label(btn, "Link copied ✓"); }, function () { label(btn, "Copy failed"); });
+      } else if (act === "discord") {
+        copy("**" + title + "**\n" + text + "\n" + url, function () { label(btn, "Copied for Discord ✓"); }, function () { label(btn, "Copy failed"); });
+      }
+    });
+  }
+
+  /* ---------- recently viewed ---------- */
+  var RV_KEY = "gtb72:recent";
+  function pushRecent() {
+    var slot = document.querySelector("[data-recent]");
+    if (!slot) return;
+    var slug = slot.getAttribute("data-recent");
+    if (!slug) return;
+    var name = slot.getAttribute("data-name") || document.title;
+    var list = [];
+    try { list = JSON.parse(read(RV_KEY) || "[]"); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (x) { return x && x.slug !== slug; });
+    list.unshift({ slug: slug, name: name, t: Date.now() });
+    store(RV_KEY, JSON.stringify(list.slice(0, 8)));
+  }
+  function renderRecent() {
+    var slot = document.querySelector("[data-recent-list]");
+    if (!slot) return;
+    var list = [];
+    try { list = JSON.parse(read(RV_KEY) || "[]"); } catch (e) { list = []; }
+    if (!Array.isArray(list) || !list.length) { slot.parentNode.removeChild(slot); return; }
+    slot.innerHTML = '<span class="rv-label">Recently viewed</span>' + list.slice(0, 6).map(function (x) {
+      return '<a class="rv-chip" href="' + x.slug + '.html">' + x.name.replace(/[<>&]/g, "") + '</a>';
+    }).join("");
+  }
+
+  /* ---------- install (PWA) ---------- */
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var btns = document.querySelectorAll("[data-install]");
+    Array.prototype.forEach.call(btns, function (b) { b.hidden = false; });
+  });
+  function install() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    var visits = bumpVisits();
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-share="auto"]'), buildBar);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-install]"), function (b) {
+      b.addEventListener("click", install);
+    });
+
+    var shareBtns = document.querySelectorAll("[data-share-native]");
+    Array.prototype.forEach.call(shareBtns, function (b) {
+      if (!navigator.share) { b.hidden = true; return; }
+      b.addEventListener("click", function () {
+        var p = pageShare();
+        nativeShare(b.getAttribute("data-share-title") || p.title, p.text, b.getAttribute("data-share-native") || p.url);
+      });
+    });
+
+    pushRecent();
+    renderRecent();
+
+    // first-visit nudge on the tools: only once per browser
+    var nudge = document.querySelector("[data-firstvisit]");
+    if (nudge && !read(SEEN_TOUR) && visits <= 3) {
+      nudge.hidden = false;
+      var close = nudge.querySelector("[data-dismiss]");
+      if (close) close.addEventListener("click", function () {
+        nudge.hidden = true;
+        store(SEEN_TOUR, "1");
+      });
+    }
+  }
+
+  window.IFORGE = {
+    copy: copy,
+    share: nativeShare,
+    install: install,
+    visits: function () { return parseInt(read(VISITS) || "0", 10); },
+    base: BASE
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

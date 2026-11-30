@@ -12,14 +12,20 @@
 <meta property="og:title" content="Solo Character Builder — Genshin 7.2 Custom Builds &amp; Upgrade Planner">
 <meta property="og:description" content="Customize any Genshin Impact 7.2 character's weapon, refinement, artifact sets, main stats, constellation &amp; talent goals — with live build checks and exact Resin cost.">
 <meta property="og:url" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html">
-<meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
+<meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/solo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Irminsul Forge Solo Character Builder">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Solo Character Builder — Genshin 7.2 Custom Builds &amp; Upgrade Planner">
 <meta name="twitter:description" content="Customize any Genshin Impact 7.2 character's weapon, refinement, artifact sets, main stats, constellation &amp; talent goals — with live build checks and exact Resin cost.">
-<meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/char/mitya.webp">
+<meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/solo.png">
+<meta name="twitter:site" content="@irminsulforge">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="share.js" defer></script>
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Irminsul Forge — Solo Character Builder","url":"https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html","applicationCategory":"GameApplication","operatingSystem":"Any","description":"Interactive solo character builder and upgrade calculator for all 123 characters in Genshin Impact 7.2."}</script>
 <style>
@@ -238,6 +244,11 @@
   .sband .b4{background:#2f6d86}
   .sband .b5{background:linear-gradient(90deg,#c9a24a,#f0c96b)}
   @media(max-width:620px){.sstat .why{display:none}}
+  .demorow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 0}
+  .demo-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-right:2px}
+  .demo-chip{background:#101f36;border:1px solid #2c4266;border-radius:999px;padding:4px 12px;font-size:12.2px;color:#dbe8fc;text-decoration:none;transition:.13s}
+  .demo-sep{width:1px;height:16px;background:#2c4266;margin:0 3px}
+  .demo-chip:hover{border-color:var(--gold);color:#fff;text-decoration:none;background:#17273f}
   .toast{font-size:12.3px;color:var(--good);min-height:16px}
   footer{margin-top:36px;border-top:1px solid #1e2f4b;padding-top:16px;font-size:12.2px;color:var(--muted)}
   @media(max-width:620px){
@@ -277,6 +288,24 @@
     </div>
   </header>
 
+  <div class="fv-nudge" data-firstvisit hidden>
+    <p><b>New here? Try this in 20 seconds.</b> Hit <b>Lv. 90</b> as your target, pick any character, then press <b>★ Auto-fill BiS</b> — the build check, the 4★ vs 5★ stat goals and the exact Resin cost all update as you change things. <a href="index.html">Prefer a character guide instead?</a></p>
+    <button type="button" data-dismiss aria-label="Dismiss tip">×</button>
+  </div>
+
+  <div class="demorow">
+    <span class="demo-label">1-click demos</span>
+    <a class="demo-chip" href="solo.html?c=mitya">Mitya · Stellar carry</a>
+    <a class="demo-chip" href="solo.html?c=valeriy&w=favonius-sword&r=5&ci=crit-rate">Valeriy · Favonius support</a>
+    <a class="demo-chip" href="solo.html?c=collei&mode=f2p">Collei · free to play</a>
+    <a class="demo-chip" href="solo.html?c=zibai&sm=2pc">Zibai · 2pc + 2pc</a>
+    <a class="demo-chip" href="solo.html?c=furina&con=2">Furina · C2 support</a>
+  </div>
+
+  <div class="demorow" id="demoRail"></div>
+
+  <div class="sharebar" data-share="auto"></div>
+
   <div class="savedbar">
     <span class="slabel">Saved solo builds</span>
     <input class="savedinput" id="saveSoloLabel" placeholder="Label (e.g. Mitya F2P EM)…" maxlength="44" aria-label="Saved solo build label">
@@ -291,6 +320,7 @@
 
   <footer>
     <p><b style="color:#cfdcf3">Irminsul Forge · Solo Character Builder</b> — unofficial fan tool for Genshin Impact patch 7.2 “Hour of Ruin”. Your saved solo builds and material progress stay in this browser's localStorage (no account, no uploads).</p>
+    <p><button type="button" class="btn ghost small" data-install hidden>＋ Install Irminsul Forge</button> <span class="muted" style="font-size:12px">Free, no account, works offline.</span></p>
     <p><a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="solo.html">Solo builder</a> · <a href="builder.html">Team builder</a></p>
   </footer>
 </div>
@@ -872,6 +902,36 @@ const DATA = {"STATGOALS":{"Mitya":{"four":[{"name":"Disenchantment in Deep Shad
     return opts.map(o => '<option value="' + esc(o) + '"' + (cur === o ? ' selected' : '') + '>' + esc(o) + '</option>').join("");
   }
 
+  function updateDemoRail(c) {
+    const rail = document.getElementById("demoRail");
+    if (!rail) return;
+    const others = CHARS.filter(x => x.n !== c.n).filter((x, i) => i % 11 === 0).slice(0, 4);
+    rail.innerHTML = '<span class="demo-label">Try another</span>' +
+      others.map(x => '<a class="demo-chip" href="solo.html?c=' + slugOf(x.n) + '">' + esc(x.n) + '</a>').join("") +
+      '<span class="demo-sep"></span><span class="demo-label">Presets</span>' +
+      '<button type="button" class="demo-chip" data-demo="bis">★ BiS 5★</button>' +
+      '<button type="button" class="demo-chip" data-demo="f2p">4★ / F2P</button>' +
+      '<button type="button" class="demo-chip" data-demo="em">EM build</button>' +
+      '<button type="button" class="demo-chip" data-demo="crit">CRIT build</button>';
+    [].forEach.call(rail.querySelectorAll("[data-demo]"), function(btn) {
+      btn.addEventListener("click", function() {
+        const kind = btn.dataset.demo;
+        const keep = { char: st.char, curLvl: st.curLvl, curAsc: st.curAsc, curTal: st.curTal.slice(), con: st.con, tgtLvl: st.tgtLvl };
+        if (kind === "f2p") { st = Object.assign(defaultBuildFor(c.n, "f2p"), keep); }
+        else if (kind === "em") { const b0 = defaultBuildFor(c.n, "bis"); st = Object.assign(b0, keep, { sands: "Elemental Mastery", goblet: "Elemental Mastery", setMode: "2pc", set1: "Wanderer's Troupe", set2: "Gilded Dreams" }); }
+        else if (kind === "crit") { const b0 = defaultBuildFor(c.n, "bis"); st = Object.assign(b0, keep, { circlet: "CRIT DMG%", setMode: "2pc", set1: "Marechaussee Hunter", set2: "Gladiator's Finale" }); }
+        else { st = Object.assign(defaultBuildFor(c.n, "bis"), keep); }
+        render();
+      });
+    });
+  }
+
+  function shareTextFor(c) {
+    return c.n + " build (C" + st.con + " · Lv." + st.tgtLvl + " · Talents " + st.tgtTal.join("/") + ") — " +
+      st.weapon + " R" + st.refine + " · " + (st.setMode === "4pc" ? "4pc " + st.set1 : "2pc " + st.set1 + " + 2pc " + st.set2) +
+      " · " + st.sands + " / " + st.goblet + " / " + st.circlet + " — stat targets, build check and Resin cost.";
+  }
+
   function render() {
     const c = BY_NAME[st.char] || CHARS[0];
     const col = EL_COLOR[c.e] || "#8fd8ee";
@@ -1102,7 +1162,12 @@ const DATA = {"STATGOALS":{"Mitya":{"four":[{"name":"Disenchantment in Deep Shad
       '</section>';
 
     wireWorkbench(c);
+    updateDemoRail(c);
     syncURL();
+    ['og:description', 'twitter:description'].forEach(function(sel) {
+      var meta = document.querySelector('meta[property="' + sel + '"], meta[name="' + sel + '"]');
+      if (meta) meta.setAttribute("content", shareTextFor(c));
+    });
   }
 
   function flash(id, msg) {
