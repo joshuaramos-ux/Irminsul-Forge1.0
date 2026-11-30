@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Irminsul Forge · Genshin 7.2 Team Builder, Builds &amp; Materials</title>
-<meta name="description" content="Genshin Impact 7.2 team builder, build guides and personal progress tracker: best weapons (4★ and free options included), best teammates, artifact builds, talent priority, Energy Recharge targets and full ascension / talent material lists. Filter to your owned roster and share team links.">
+<meta name="description" content="Genshin Impact 7.2 team builder and progress tracker: 123 build guides, 4★ + free weapons, artifact sets, ER targets, ascension materials and shareable team links.">
 <link rel="canonical" href="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irminsul Forge">
 <meta property="og:title" content="Irminsul Forge · Genshin 7.2 Team Builder">
-<meta property="og:description" content="Pick a character, get best weapons (4★ + F2P), best teammates, artifacts for 7.2, talent priority, ER targets and a personal ascension &amp; talent material tracker.">
+<meta property="og:description" content="Genshin Impact 7.2 team builder and progress tracker: 123 build guides, 4★ + free weapons, artifact sets, ER targets, ascension materials and shareable team links.">
 <meta property="og:url" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html">
 <meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/builder.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@irminsulforge">
 <meta name="twitter:title" content="Irminsul Forge · Genshin 7.2 Team Builder">
-<meta name="twitter:description" content="Pick a character, get best weapons (4★ + F2P), best teammates, artifacts for 7.2, talent priority, ER targets and a personal ascension &amp; talent material tracker.">
+<meta name="twitter:description" content="Genshin Impact 7.2 team builder and progress tracker: 123 build guides, 4★ + free weapons, artifact sets, ER targets, ascension materials and shareable team links.">
 <meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/builder.png">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -435,6 +435,12 @@ window.GTB_ANALYTICS = "";
     </nav>
   </div>
 </div>
+<main class="wrap" id="main">
+<noscript><div class="nojs"><b>The Team Builder needs JavaScript</b>
+Team analysis, roster tracking and shareable links all run in your browser. Turn JavaScript on to use the builder — or
+<a href="index.html">browse the 123 character guides</a>, <a href="teams.html">see the best 7.2 teams</a>, or
+<a href="solo.html">build one character at a time</a>. Those pages are plain HTML and work without JavaScript.</div></noscript>
+
 <div class="fv-nudge" data-firstvisit hidden>
     <p><b>Start with a preloaded comp.</b> Click any slot to swap a character, or open a <a href="teams.html">curated 7.2 team</a> with one click. Mark who you own under <b>My roster ★</b> and every team shows <b>4/4 Owned</b>. Need just one character? Use the <a href="solo.html">Solo Builder</a>.</p>
     <button type="button" data-dismiss aria-label="Dismiss tip">×</button>
@@ -458,7 +464,7 @@ window.GTB_ANALYTICS = "";
 
   <section id="patch">
     <div class="pcard">
-      <h3>Version 7.2 — Hour of Ruin · live November 4, 2026</h3>
+      <h2>Version 7.2 — Hour of Ruin · live November 4, 2026</h2>
       <ul>
         <li><b>New 5★: Mitya</b> — Electro Catalyst, a <b>Stellar Linchpin</b> who turns Superconduct into Stellar-Conduct. Scales on Elemental Mastery and can be played on-field or off-field.</li>
         <li><b>New 4★: Valeriy</b> — Electro Sword shielder. ATK-scaling Electro shield plus Electro / Stellar-Conduct damage buffs; boosted on both Phase 1 banners.</li>
@@ -516,14 +522,14 @@ window.GTB_ANALYTICS = "";
     <p><b>Data review:</b> patch 7.2 “Hour of Ruin” · last reviewed <b>29 Nov 2026</b>. Features in this build: <b>REQ</b> Energy Recharge targets with Favonius/battery toggles · <b>CONS</b> constellation notes · <b>ROSTER</b> ★ owned-character filter · <b>TRACK</b> personal ascension &amp; talent material tracker · <b>LINK</b> shareable team URLs · <b>SITE</b> 123 static build pages with sitemap/JSON-LD. When 7.3 lands, re-check the banner panel and the Stellar-Conduct set recommendations first.</p>
     <p><b>Heads-up:</b> Mitya's and Valeriy's numbers are transcribed from 7.2 checklists, and entries marked with the general-guidance note use archetype-standard weapons rather than a hand-verified best-in-slot list. Everything else is a curated build. <a href="index.html">All characters</a> · <a href="teams.html">Team comps</a> · <a href="weapons.html">Weapons &amp; artifacts</a> · <a href="solo.html">Solo builder</a> · <a href="builder.html">Team builder</a></p>
   <p style="margin-top:8px"><button type="button" class="btn ghost small" data-install hidden>＋ Install Irminsul Forge</button> <span class="muted" style="font-size:12px">Free, no account, works offline.</span></p></footer>
-</div>
+</main>
 
 <div id="shareModal" class="modal">
   <div class="mcard">
     <h3>Share this team</h3>
     <p class="mnote">Anyone who opens the link gets the same four characters loaded. Handy for asking “is this team good?” in Discord or Reddit.</p>
     <div class="uidrow">
-      <input id="shareOut" readonly>
+      <input id="shareOut" readonly aria-label="Your shareable team link">
       <button class="btn" id="shareCopy">Copy</button>
     </div>
     <p class="mmsg" id="shareMsg"></p>
@@ -554,7 +560,7 @@ window.GTB_ANALYTICS = "";
   <div class="pmodal">
     <div class="phead">
       <h3>Choose a character</h3>
-      <input id="search" placeholder="Search name or role…" autocomplete="off">
+      <input id="search" aria-label="Search characters by name or role" placeholder="Search name or role…" autocomplete="off">
       <div class="modes">
         <button data-mode="add" class="on">Add to team</button>
         <button data-mode="own">Mark owned</button>

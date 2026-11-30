@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solo Character Builder — Genshin 7.2 Custom Builds &amp; Upgrade Cost | Irminsul Forge</title>
-<meta name="description" content="Interactive solo character builder for all 123 Genshin Impact 7.2 characters: pick weapon &amp; refinement, 4pc or 2pc+2pc artifacts, Sands/Goblet/Circlet main stats, constellations, talent goals, live build audit, and exact Resin/material cost.">
+<meta name="description" content="Solo character builder for all 123 Genshin Impact 7.2 characters: weapon and refinement, 4pc or 2pc+2pc artifacts, main stats, constellations and exact Resin cost.">
 <link rel="canonical" href="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Irminsul Forge">
 <meta property="og:title" content="Solo Character Builder — Genshin 7.2 Custom Builds &amp; Upgrade Planner">
-<meta property="og:description" content="Customize any Genshin Impact 7.2 character's weapon, refinement, artifact sets, main stats, constellation &amp; talent goals — with live build checks and exact Resin cost.">
+<meta property="og:description" content="Solo character builder for all 123 Genshin Impact 7.2 characters: weapon and refinement, 4pc or 2pc+2pc artifacts, main stats, constellations and exact Resin cost.">
 <meta property="og:url" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html">
 <meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/solo.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Irminsul Forge Solo Character Builder">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Solo Character Builder — Genshin 7.2 Custom Builds &amp; Upgrade Planner">
-<meta name="twitter:description" content="Customize any Genshin Impact 7.2 character's weapon, refinement, artifact sets, main stats, constellation &amp; talent goals — with live build checks and exact Resin cost.">
+<meta name="twitter:description" content="Solo character builder for all 123 Genshin Impact 7.2 characters: weapon and refinement, 4pc or 2pc+2pc artifacts, main stats, constellations and exact Resin cost.">
 <meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/solo.png">
 <meta name="twitter:site" content="@irminsulforge">
 <meta name="theme-color" content="#070b14">
@@ -201,7 +201,7 @@
   #picker.open{display:flex}
   .pmodal{width:min(980px,100%);max-height:86vh;display:flex;flex-direction:column;background:#0f1a2b;border:1px solid #2c4266;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
   .phead{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #22344f;flex-wrap:wrap}
-  .phead h3{margin:0;font-size:15px;color:var(--gold)}
+  .phead h2{margin:0;font-size:15px;color:var(--gold)}
   #psearch{flex:1;min-width:180px;background:#0b1524;border:1px solid #2c4266;border-radius:10px;padding:9px 12px;color:var(--txt);font-size:14px;outline:none;font-family:inherit}
   #psearch:focus{border-color:var(--gold)}
   .pfilters{padding:10px 16px;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid #22344f}
@@ -272,7 +272,12 @@
   </div>
 </div>
 
-<div class="wrap">
+<main class="wrap" id="main">
+<noscript><div class="nojs"><b>The Solo Builder needs JavaScript</b>
+It runs entirely in your browser (no account, no server) so it can save builds to this device. Turn JavaScript on to use it — or
+<a href="index.html">browse all 123 character guides</a>, which are plain HTML and work without JavaScript, or
+<a href="weapons.html">look up a weapon or artifact set</a>.</div></noscript>
+
   <header class="top">
     <div class="titleblock">
       <span class="kicker"><span class="dot"></span> Solo Character Forge · 123 Characters</span>
@@ -316,7 +321,7 @@
   <div class="layout">
     <div class="col-main" id="mainWorkbench"></div>
     <aside class="col-side" id="sideSummary"></aside>
-  </div>
+  </main>
 
   <footer>
     <p><b style="color:#cfdcf3">Irminsul Forge · Solo Character Builder</b> — unofficial fan tool for Genshin Impact patch 7.2 “Hour of Ruin”. Your saved solo builds and material progress stay in this browser's localStorage (no account, no uploads).</p>
@@ -328,8 +333,8 @@
 <div id="picker">
   <div class="pmodal">
     <div class="phead">
-      <h3>Choose a character to build</h3>
-      <input id="psearch" placeholder="Search character name or role…" autocomplete="off">
+      <h2>Choose a character to build</h2>
+      <input id="psearch" placeholder="Search character name or role…" autocomplete="off" aria-label="Search character name or role…">
       <button type="button" class="btn ghost small" id="ownedOnlyBtn">★ Owned only</button>
       <button type="button" class="btn ghost small" id="closePickerBtn">Close</button>
     </div>
