@@ -273,6 +273,15 @@
     }
   }
 
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var inp = document.querySelector('input[type="search"], input[placeholder*="Search" i], input[placeholder*="Filter" i], #q, #search, #matq');
+    if (inp) { e.preventDefault(); inp.focus(); inp.select && inp.select(); }
+  });
+
   window.IFORGE = {
     copy: copy,
     share: nativeShare,
