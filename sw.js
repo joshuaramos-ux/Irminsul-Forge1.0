@@ -1,5 +1,5 @@
 /* Offline shell for the static build guides */
-const CACHE = "gtb-v15";
+const CACHE = "gtb-v16";
 const SHELL = [
   "index.html",
   "teams.html",

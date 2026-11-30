@@ -291,7 +291,12 @@
   .sband i{position:absolute;top:0;bottom:0;border-radius:99px}
   .sband .b4{background:var(--solid4)}
   .sband .b5{background:linear-gradient(90deg,var(--solid5),var(--solid6))}
-  @media(max-width:620px){.sstat .why{display:none}}
+  .sband .cur{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--txtX9);border-radius:2px;transform:translateX(-50%);z-index:2}
+  .sstat-in{width:64px;padding:3px 6px;border-radius:6px;border:1px solid var(--line2);background:var(--card21);color:var(--txtX9);font-size:12px;font-variant-numeric:tabular-nums}
+  .sstat-delta{display:block;font-size:11px;margin-top:2px;white-space:nowrap;color:var(--muted)}
+  .sstat-delta.ok5{color:var(--gold);font-weight:700}
+  .sstat-delta.ok4{color:var(--ice);font-weight:700}
+  @media(max-width:620px){.sstat .why,.sstat th.why{display:none}}
   .demorow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 0}
   .demo-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-right:2px}
   .demo-chip{background:var(--card21);border:1px solid var(--line2X3);border-radius:999px;padding:4px 12px;font-size:12.2px;color:var(--txtX2);text-decoration:none;transition:.13s}
@@ -933,12 +938,34 @@ function loadHero(n){
 
   const MAXV = { cr: 100, cd: 250, er: 300, em: 1200, hp: 55000, def: 3500, atk: 3200, atkPct: 130, hb: 50 };
 
-  function statBand(m) {
+  const MY_STATS_KEY = "gtb72:myStats";
+  function loadMyStats(slug) {
+    try { return (JSON.parse(localStorage.getItem(MY_STATS_KEY) || "{}")[slug]) || {}; } catch (e) { return {}; }
+  }
+  function saveMyStats(slug, obj) {
+    try {
+      const all = JSON.parse(localStorage.getItem(MY_STATS_KEY) || "{}");
+      all[slug] = obj;
+      localStorage.setItem(MY_STATS_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function statDelta(m, val) {
+    if (val === "" || val === null || val === undefined || isNaN(val)) return { cls: "", text: "" };
+    const v = Number(val), [sLo, sHi] = m.full, [bLo, bHi] = m.budget;
+    const fmt = n => Math.abs(n) >= 100 ? Math.round(n).toLocaleString("en-US") : Number(n.toFixed(1)).toString();
+    if (v >= sLo && v <= sHi) return { cls: "ok5", text: "✓ 5★ range" };
+    if (v > sHi) return { cls: "ok5", text: "+" + fmt(v - sHi) + esc(m.unit) + " above 5★" };
+    if (v >= bLo && v <= bHi) return { cls: "ok4", text: "✓ 4★ (" + fmt(sLo - v) + esc(m.unit) + " to 5★)" };
+    return { cls: "", text: "-" + fmt(sLo - v) + esc(m.unit) + " to 5★" };
+  }
+  function statBand(m, curVal) {
     const max = MAXV[m.k] || 100;
     const pct = v => Math.min(100, Math.max(0, v / max * 100)).toFixed(1);
     const lo = pct(m.full[0]), hi = pct(m.full[1]), blo = pct(m.budget[0]), bhi = pct(m.budget[1]);
+    const hasCur = curVal !== "" && curVal !== null && curVal !== undefined && !isNaN(curVal);
     return '<div class="sband"><i class="b4" style="left:' + blo + '%;width:' + Math.max(1, bhi - blo) + '%"></i>' +
-      '<i class="b5" style="left:' + lo + '%;width:' + Math.max(1, hi - lo) + '%"></i></div>';
+      '<i class="b5" style="left:' + lo + '%;width:' + Math.max(1, hi - lo) + '%"></i>' +
+      (hasCur ? '<i class="cur" style="left:' + pct(Number(curVal)) + '%"></i>' : '') + '</div>';
   }
 
   function statGoalsBlock(c) {
@@ -948,14 +975,18 @@ function loadHero(n){
       ? '<li class="' + (g.four.length && g.four[0].name === st.set1 ? 'on' : '') + '"><b>4pc ' + esc(st.set1) + '</b><span>' + (g.four.length && g.four[0].name === st.set1 ? 'matches the guide\'s first pick' : 'your current 4pc — guide wants ' + esc(g.four.map(f => f.name).join(' or ') || 'a stat-first build')) + '</span></li>'
       : '<li class="' + (g.twoPc[0] === st.set1 && g.twoPc[1] === st.set2 ? 'on' : '') + '"><b>2pc ' + esc(st.set1) + ' + 2pc ' + esc(st.set2) + '</b><span>' + (g.twoPc[0] === st.set1 && g.twoPc[1] === st.set2 ? 'matches the recommended mix' : 'recommended mix: 2pc ' + esc(g.twoPc[0]) + ' + 2pc ' + esc(g.twoPc[1])) + '</span></li>';
 
+    const myStats = loadMyStats(slugOf(c.n));
     const rows = g.metrics.map(function(m) {
       const [sLo, sHi] = m.full, [bLo, bHi] = m.budget;
       const fmtv = v => v >= 1000 ? v.toLocaleString("en-US") : String(v);
+      const cur = myStats[m.k] !== undefined ? myStats[m.k] : "";
+      const d = statDelta(m, cur);
       return '<tr><th scope="row">' + esc(m.label) + '</th>' +
         '<td class="num five">' + fmtv(sLo) + '–' + fmtv(sHi) + esc(m.unit) + '</td>' +
         '<td class="num four">' + fmtv(bLo) + '–' + fmtv(bHi) + esc(m.unit) + '</td>' +
+        '<td><input type="number" step="any" class="sstat-in" data-stat="' + esc(m.k) + '" value="' + esc(String(cur)) + '" placeholder="—"><span class="sstat-delta ' + d.cls + '">' + d.text + '</span></td>' +
         '<td class="why">' + esc(m.why) + '</td></tr>' +
-        '<tr class="sbandrow"><td colspan="4">' + statBand(m) + '</td></tr>';
+        '<tr class="sbandrow" data-band="' + esc(m.k) + '"><td colspan="5">' + statBand(m, cur) + '</td></tr>';
     }).join("");
 
     const mains = [["Sands", g.mains.sands, st.sands], ["Goblet", g.mains.goblet, st.goblet], ["Circlet", g.mains.circlet, st.circlet]]
@@ -972,7 +1003,7 @@ function loadHero(n){
       '<h4 class="sub">Main stats</h4><div class="smgrid">' + mains + '</div>' +
       '<p class="note" style="font-size:12.2px;color:var(--muted);margin:8px 0 0">' + esc(g.mains.note) + '</p>' +
       '<h4 class="sub">Goal stat line (total on the stat screen)</h4>' +
-      '<table class="sstat"><thead><tr><th>Stat</th><th>5★ build</th><th>Mostly 4★</th><th>Why</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="sstat"><thead><tr><th>Stat</th><th>5★ build</th><th>Mostly 4★</th><th>Current</th><th class="why">Why</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="note" style="font-size:12.1px;color:var(--muted);margin:8px 0 0">Gold band = comfortable 5★ range, dim band = realistic 4★ ceiling. Hit the lower bound first. Full per-slot 4★ vs 5★ breakdown is on <a href="' + slugOf(c.n) + '.html#stattargets">the ' + esc(c.n) + ' guide</a>.</p>' +
     '</section>';
   }
@@ -1000,7 +1031,21 @@ function loadHero(n){
     [].forEach.call(box.querySelectorAll("[data-sdel]"), function(b) {
       b.addEventListener("click", function() {
         SAVED_SOLO.remove(b.dataset.sdel);
-        renderSavedBar();
+        [].forEach.call(document.querySelectorAll(".sstat-in"), function(inp) {
+      inp.addEventListener("input", function() {
+        const k = inp.dataset.stat, slug = slugOf(c.n), ms = loadMyStats(slug);
+        if (inp.value === "") delete ms[k]; else ms[k] = Number(inp.value);
+        saveMyStats(slug, ms);
+        const g = heroGoals(c), m = g && g.metrics.find(x => x.k === k);
+        if (!m) return;
+        const d = statDelta(m, inp.value);
+        const dEl = inp.parentElement.querySelector(".sstat-delta");
+        if (dEl) { dEl.className = "sstat-delta " + d.cls; dEl.textContent = d.text; }
+        const bRow = document.querySelector('tr.sbandrow[data-band="' + k + '"] td');
+        if (bRow) bRow.innerHTML = statBand(m, inp.value);
+      });
+    });
+    renderSavedBar();
       });
     });
   }
