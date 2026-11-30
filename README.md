@@ -5,6 +5,7 @@
 
 [![Open Live Site](https://img.shields.io/badge/Live_Site-Open_Irminsul_Forge-2b5fa8?style=for-the-badge)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)
 [![Solo Character Builder](https://img.shields.io/badge/Tool-Solo_Character_Builder-ffb86b?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)
+[![Stat Targets](https://img.shields.io/badge/Guide-4%E2%98%85_vs_5%E2%98%85_Stat_Targets-8fd8ee?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/mitya.html#stattargets)
 [![Team Builder](https://img.shields.io/badge/Tool-4--Slot_Team_Builder-e8c068?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)
 [![Meta Teams](https://img.shields.io/badge/Comps-12_Proven_7.2_Teams-4fb0ff?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)
 [![Weapons & Artifacts](https://img.shields.io/badge/Lookup-Weapons_%26_Artifacts-7ce8c0?style=for-the-badge&labelColor=0c1524)](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/weapons.html)
@@ -18,6 +19,7 @@
 | Page / Tool | Direct Link | What You Can Do |
 | :--- | :--- | :--- |
 | **🏠 All 123 Characters** | **[Open Character Index →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/)** | Search & filter all 123 characters by Element, Weapon, Rarity, or Role (`/` to search), plus view live 7.2 banners. |
+| **🎯 Artifact Goals (every character)** | **[Open a guide's Stat Targets →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/mitya.html#stattargets)** | On any of the 123 guides: the 4pc answer, a **2pc + 2pc fallback** you can build today, and **goal stat lines for a 5★ build vs a mostly-4★ one** (CRIT Rate/DMG, EM, ATK%, HP/DEF, ER, Healing Bonus). |
 | **🎛️ Solo Character Builder** | **[Open Solo Builder →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/solo.html)** | Tune one character completely — weapon & refinement, 4pc or 2pc+2pc artifacts, 5-piece main stats, constellations, Level/Talent goals, live build checks & exact Resin cost. |
 | **⚙️ Interactive Team Builder** | **[Open Team Builder →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/builder.html)** | Assemble 4-character teams with live Resonance, Reaction Enabler checks, Energy Recharge targets, Saved Comps & Material Tracker. |
 | **🏆 Best 7.2 Teams** | **[Open Meta & Budget Comps →](https://joshuaramos-ux.github.io/Irminsul-Forge1.0/teams.html)** | Browse 12 proven Stellar, Lunar, Melt, Overload, Freeze & Dendro comps — automatically checked against your owned roster. |
@@ -57,6 +59,18 @@ Click any link below to open that 4-character lineup directly inside the live An
 3. Pick a **Weapon** from the recommended cards (BiS 5★, 5★ Alt, Best 4★, Free) or the full same-weapon-type pool, then choose **Refinement R1–R5**.
 4. Choose **4-Piece Set** or **2pc + 2pc Mix** from all 36 artifact sets, then set the **Sands / Goblet / Circlet** main stats (or click **`Match recommended main stats`**).
 5. Use **`★ Auto-fill BiS (5★)`** or **`Auto-fill 4★ / F2P`** to reset the whole loadout to the guide's answer, and **`+ Save build`** to keep up to 20 personal variants side by side.
+
+#### 🎯 Artifact goals: 4★ pieces, 2pc + 2pc, and stat targets (all 123 characters)
+
+Every character guide now has an **`Artifact goals & stat targets`** section (`<character>.html#stattargets`) and the same card appears live in the Solo Builder:
+
+- **Best 4-piece** — the guide's 4pc set(s) with the bonus text, and a `start here` marker on the first pick.
+- **2pc + 2pc fallback** — two concrete sets you can actually assemble while farming, and why they are enough (e.g. *2pc EM + 2pc EM is only ~4 EM short of a full 4pc EM line*).
+- **Main stats** — Sands / Goblet / Circlet that stay the same on 4★ pieces (only the number shrinks), plus a per-character tip.
+- **Goal stat line** — total stat-screen targets in two bands: **5★ full build** (e.g. CRIT Rate 60–75%, CRIT DMG 120–150%, EM 700–1000) and **mostly-4★ pieces** (e.g. CRIT Rate 48–62%, CRIT DMG 96–125%). Each row carries a visual band so you can see where you sit.
+- **What a 4★ piece costs you** — a collapsible table of real main-stat values (4★ CRIT Rate 23.2% vs 5★ 31.1%, 4★ CRIT DMG 46.6% vs 62.2%, 4★ EM 139 vs 187, and so on).
+
+Targets are derived per character from their scaling main stat and priority chain, so HP-scaling units get HP bands, DEF-scaling units get DEF bands, EM carries get EM bands, healers get Healing Bonus, and ER bands come from that character's own Energy Recharge target.
 
 #### What the Solo Builder checks for you
 - **Synergy grade (`S / A / B / C`)** shown on the sticky Showcase Card, scored from weapon tier, set match, main-stat match and refinement.
