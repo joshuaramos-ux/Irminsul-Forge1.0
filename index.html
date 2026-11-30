@@ -101,7 +101,7 @@
 <h2 id="new">New and featured in 7.2</h2>
 
 
-<section class="card" id="welcomeBox" style="margin:14px 0 18px;display:none">
+<section class="card" id="welcomeBox" style="margin:14px 0 18px">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between">
     <div style="max-width:620px">
       <h2 style="margin:0 0 4px;font-size:18px">Welcome to Irminsul Forge</h2>
@@ -354,7 +354,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   const KEY = "gtb72:welcomeDone";
   const box = document.getElementById("welcomeBox");
   if (!box) return;
-  try { if (!localStorage.getItem(KEY)) box.style.display = "block"; } catch (e) { box.style.display = "block"; }
+  try { if (localStorage.getItem(KEY)) box.style.display = "none"; } catch (e) {}
   document.getElementById("welcomeStart")?.addEventListener("click", function () {
     box.style.display = "none";
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
