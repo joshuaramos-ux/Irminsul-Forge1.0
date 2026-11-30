@@ -290,8 +290,10 @@
 (function(){
   var owned = new Set();
   try {
-    var raw = JSON.parse(localStorage.getItem("irminsul:owned") || "[]");
-    if (Array.isArray(raw)) raw.forEach(function(n){ owned.add(n); });
+    ["gtb72:owned", "irminsul:owned"].forEach(function(k){
+      var raw = JSON.parse(localStorage.getItem(k) || "[]");
+      if (Array.isArray(raw)) raw.forEach(function(n){ owned.add(n); });
+    });
   } catch (e) {}
 
   var cards = [].slice.call(document.querySelectorAll(".team-comp-card"));
