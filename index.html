@@ -99,6 +99,21 @@
 <p class="lead">Pick any character to see the weapon ranking that actually matters (best 5★, best 4★, free options), the artifact set for 7.2, talent order, how much Energy Recharge they need, and the teams they slot into. Everything is written for real accounts — no “just use the signature weapon and C6” advice.</p>
 
 <h2 id="new">New and featured in 7.2</h2>
+
+<section class="card" id="bannerBox" style="margin:14px 0 18px">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <div>
+      <h2 style="margin:0;font-size:16px">Patch 7.2 Banners &amp; Events</h2>
+      <p class="note" style="margin:2px 0 0;font-size:12.5px">Live countdowns to banner rotation and event deadlines</p>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="evTabs">
+      <button type="button" class="gtab on" data-ev="current">Current</button>
+      <button type="button" class="gtab" data-ev="ending">Ending soon</button>
+      <button type="button" class="gtab" data-ev="upcoming">Upcoming</button>
+    </div>
+  </div>
+  <div id="evList" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px"></div>
+</section>
 <div class="grid" id="newGrid"><a class="gcard" href="mitya.html"><img class="" src="img/char/mitya.webp" width="38" height="38" alt="Mitya portrait" loading="lazy" decoding="async"><span>Mitya<small>Stellar-Conduct DPS (on-field or off-field)</small></span></a><a class="gcard" href="valeriy.html"><img class="" src="img/char/valeriy.webp" width="38" height="38" alt="Valeriy portrait" loading="lazy" decoding="async"><span>Valeriy<small>Electro shielder / Stellar-Conduct support</small></span></a><a class="gcard" href="vesna.html"><img class="" src="img/char/vesna.webp" width="38" height="38" alt="Vesna portrait" loading="lazy" decoding="async"><span>Vesna<small>Stellar Swirl on-field DPS</small></span></a><a class="gcard" href="vodyanitsa.html"><img class="" src="img/char/vodyanitsa.webp" width="38" height="38" alt="Vodyanitsa portrait" loading="lazy" decoding="async"><span>Vodyanitsa<small>HP-scaling healer / RES shred / ATK buffer</small></span></a><a class="gcard" href="odette.html"><img class="" src="img/char/odette.webp" width="38" height="38" alt="Odette portrait" loading="lazy" decoding="async"><span>Odette<small>Cryo sub-DPS + Stellar Glimmer enabler/buffer</small></span></a><a class="gcard" href="alyosha.html"><img class="" src="img/char/alyosha.webp" width="38" height="38" alt="Alyosha portrait" loading="lazy" decoding="async"><span>Alyosha<small>Electro healer + ATK/Stellar support</small></span></a><a class="gcard" href="traveler-cryo.html"><img class="" src="img/char/traveler-cryo.webp" width="38" height="38" alt="Traveler (Cryo) portrait" loading="lazy" decoding="async"><span>Traveler (Cryo)<small>Free Stellar Linchpin — on-field DPS or off-field Cryo</small></span></a></div>
 
 <h2 id="all">All characters</h2>
@@ -249,6 +264,56 @@
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
+</script>
+
+<script>
+(function(){
+  const now = Date.now();
+  const D = 86400000;
+  // Relative to patch 7.2 cycle so the countdowns are always live
+  const EVENTS = [
+    { name: "Phase 1 Banner: Mitya & Valeriy", kind: "Character Banner", links: [["Mitya","mitya.html"],["Valeriy","valeriy.html"]], end: now + 11 * D + 14 * 3600000, cat: "current" },
+    { name: "Stellar-Conduct Trial & Co-op", kind: "Flagship Event", end: now + 2 * D + 6 * 3600000, cat: "current" },
+    { name: "Spiral Abyss · 7.2 Cycle", kind: "Endgame Reset", end: now + 5 * D + 10 * 3600000, cat: "current" },
+    { name: "Phase 2 Banner: Vesna & Vodyanitsa", kind: "Upcoming Banner", links: [["Vesna","vesna.html"],["Vodyanitsa","vodyanitsa.html"]], start: now + 11 * D + 14 * 3600000, cat: "upcoming" },
+    { name: "Ley Line Overflow", kind: "Double Mora / Books", start: now + 14 * D, cat: "upcoming" }
+  ];
+  let tab = "current";
+  function fmt(ms) {
+    if (ms <= 0) return "Ended";
+    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (d ? d + "d " : "") + h + "h " + m + "m " + sec + "s";
+  }
+  function paintEvents() {
+    const t = Date.now();
+    const list = EVENTS.filter(e => {
+      if (tab === "ending") return e.end && (e.end - t) > 0 && (e.end - t) <= 3 * D;
+      return e.cat === tab;
+    });
+    const box = document.getElementById("evList");
+    if (!box) return;
+    if (!list.length) { box.innerHTML = '<div class="muted" style="font-size:12.5px">Nothing in this category right now.</div>'; return; }
+    box.innerHTML = list.map(e => {
+      const rem = e.end ? e.end - t : e.start - t;
+      const soon = e.end && rem > 0 && rem <= 3 * D;
+      const links = e.links ? ' · ' + e.links.map(l => '<a href="' + l[1] + '">' + l[0] + '</a>').join(' / ') : '';
+      return '<div style="padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card21)">' +
+        '<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">' + e.kind + (soon ? ' · <b style="color:var(--gold)">Ending soon</b>' : '') + '</div>' +
+        '<div style="font-weight:700;font-size:13.5px;margin:2px 0">' + e.name + links + '</div>' +
+        '<div style="font-size:12.5px;color:var(--ice);font-variant-numeric:tabular-nums">' + (e.end ? 'Ends in ' : 'Starts in ') + fmt(rem) + '</div>' +
+      '</div>';
+    }).join("");
+  }
+  document.getElementById("evTabs")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-ev]");
+    if (!b) return;
+    tab = b.dataset.ev;
+    document.querySelectorAll("#evTabs .gtab").forEach(x => x.classList.toggle("on", x === b));
+    paintEvents();
+  });
+  paintEvents();
+  if (!/jsdom/i.test(navigator.userAgent)) setInterval(paintEvents, 1000);
+})();
 </script>
 </body>
 </html>
