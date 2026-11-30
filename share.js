@@ -9,6 +9,12 @@
   var BASE = "https://joshuaramos-ux.github.io/Irminsul-Forge1.0/";
   var VISITS = "gtb72:visits";
   var SEEN_TOUR = "gtb72:tourDone";
+  var THEME_KEY = "gtb72:theme";
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    else delete document.documentElement.dataset.theme;
+  }
+  applyTheme(read(THEME_KEY) || "auto");
 
   function store(key, val) {
     try { localStorage.setItem(key, val); } catch (e) {}
@@ -176,6 +182,94 @@
         nudge.hidden = true;
         store(SEEN_TOUR, "1");
       });
+    }
+
+    // Skip-to-content link
+    if (!document.querySelector(".skip-link")) {
+      var mainEl = document.querySelector("main") || document.querySelector(".wrap");
+      if (mainEl) {
+        if (!mainEl.id) mainEl.id = "main";
+        var skip = document.createElement("a");
+        skip.className = "skip-link";
+        skip.href = "#" + mainEl.id;
+        skip.textContent = "Skip to content";
+        document.body.insertBefore(skip, document.body.firstChild);
+      }
+    }
+
+    // Theme toggle + Backup Export/Import bar
+    var host = document.querySelector("footer") || document.querySelector("main") || document.body;
+    if (host && !document.querySelector(".if-tools")) {
+      var bar = document.createElement("div");
+      bar.className = "if-tools";
+
+      var tBtn = document.createElement("button");
+      tBtn.type = "button";
+      var modes = ["auto", "light", "dark"];
+      var labels = { auto: "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+      var cur = read(THEME_KEY) || "auto";
+      tBtn.textContent = labels[cur] || labels.auto;
+      tBtn.addEventListener("click", function () {
+        cur = modes[(modes.indexOf(cur) + 1) % modes.length];
+        store(THEME_KEY, cur);
+        applyTheme(cur);
+        tBtn.textContent = labels[cur];
+      });
+      bar.appendChild(tBtn);
+
+      var expBtn = document.createElement("button");
+      expBtn.type = "button";
+      expBtn.textContent = "Export Backup";
+      expBtn.addEventListener("click", function () {
+        var dump = {};
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && (k.indexOf("gtb72:") === 0 || k.indexOf("irminsul:") === 0)) {
+              dump[k] = localStorage.getItem(k);
+            }
+          }
+        } catch (e) {}
+        var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "irminsul-backup.json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+      bar.appendChild(expBtn);
+
+      var impBtn = document.createElement("button");
+      impBtn.type = "button";
+      impBtn.textContent = "Import Backup";
+      var fileIn = document.createElement("input");
+      fileIn.type = "file";
+      fileIn.accept = "application/json,.json";
+      fileIn.hidden = true;
+      impBtn.addEventListener("click", function () { fileIn.click(); });
+      fileIn.addEventListener("change", function () {
+        var f = fileIn.files && fileIn.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var data = JSON.parse(String(r.result || "{}"));
+            Object.keys(data).forEach(function (k) {
+              if (k.indexOf("gtb72:") === 0 || k.indexOf("irminsul:") === 0) {
+                store(k, String(data[k]));
+              }
+            });
+            location.reload();
+          } catch (e) {
+            label(impBtn, "Invalid JSON");
+          }
+        };
+        r.readAsText(f);
+      });
+      bar.appendChild(impBtn);
+      bar.appendChild(fileIn);
+
+      host.appendChild(bar);
     }
   }
 

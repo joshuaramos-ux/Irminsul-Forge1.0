@@ -2054,6 +2054,9 @@ const EL_GLYPH = {
 };
 
 const prefersDark = () => {
+  const t = document.documentElement.dataset.theme;
+  if (t === "dark") return true;
+  if (t === "light") return false;
   try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
   catch (e) { return false; }
 };
@@ -2610,6 +2613,16 @@ function renderAnalysis() {
       if (!BY_NAME[n] || state.team.includes(n)) return;
       score[n] = (score[n] || 0) + 1;
     });
+  });
+  const NON_STACK_4PC = new Set(["Noblesse Oblige","Deepwood Memories","Viridescent Venerer","Tenacity of the Millelith","Scroll of the Hero of Cinder City","Archaic Petra","Instructor","Song of Days Past"]);
+  const setOwners = {};
+  team.forEach(c => {
+    const sg = c.STATGOALS || (typeof SOLO_CACHE !== "undefined" && SOLO_CACHE[c.n] && SOLO_CACHE[c.n].STATGOALS);
+    const first = sg && sg.four && sg.four[0] && sg.four[0].name;
+    if (first && NON_STACK_4PC.has(first)) (setOwners[first] = setOwners[first] || []).push(c.n);
+  });
+  Object.entries(setOwners).forEach(([setName, who]) => {
+    if (who.length > 1) engines.push(["warn", `<b>Artifact overlap:</b> ${who.join(" & ")} both want 4pc <em>${setName}</em> (doesn't stack — give one a flex set).`]);
   });
   const sugg = Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 8);
 

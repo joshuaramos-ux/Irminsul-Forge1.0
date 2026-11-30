@@ -251,11 +251,30 @@ async function buildPlan() {
     shop[n].miss += r.miss;
     shop[n].who.push(e.name);
   }));
-  const items = Object.values(shop).sort((a, b) => {
+  const bag = loadBag();
+  const items = Object.values(shop).map(it => {
+    const have = Math.max(0, parseInt(bag[it.name] || "0", 10) || 0);
+    return { ...it, have, need: it.miss, miss: Math.max(0, it.miss - have) };
+  }).sort((a, b) => {
     const order = { boss: 0, book: 1, weekly: 2, specialty: 3, gem: 4, mob: 5, other: 6, crown: 7 };
     return (order[a.cat] ?? 9) - (order[b.cat] ?? 9) || b.miss - a.miss;
   });
-  const totalResin = entries.reduce((a, e) => a + e.resin, 0);
+  let totalResin = entries.reduce((a, e) => a + e.resin, 0);
+  const hasBag = items.some(it => it.have > 0);
+  if (hasBag) {
+    let saved = 0;
+    items.forEach(it => {
+      const used = Math.min(it.need, it.have);
+      if (!used) return;
+      if (it.cat === "boss") saved += Math.floor(used / 2.75) * 40;
+      else if (it.cat === "weekly") saved += Math.floor(used / 2.4) * 30;
+      else if (it.cat === "book") {
+        const mult = /^Philosophies/.test(it.name) ? 9 : /^Guide/.test(it.name) ? 3 : 1;
+        saved += Math.floor((used * mult) / 10) * 20;
+      }
+    });
+    totalResin = Math.max(0, totalResin - saved);
+  }
   const totalDays = Math.ceil(totalResin / 180);
   return { empty: false, names, entries, items, totalResin, totalDays };
 }
@@ -291,15 +310,41 @@ function renderPlan(p) {
     p.items.map(it =>
       '<div class="frow"><span class="nm">' + esc(it.name) + '<span class="tag">' + (CAT_LABEL[it.cat] || it.cat) + '</span>' +
       (it.who.length ? '<span class="muted" style="font-size:11.5px;display:block">for ' + it.who.map(esc).join(", ") + '</span>' : '') + '</span>' +
+      '<label style="font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px">bag <input type="number" min="0" class="bag-in" data-item="' + esc(it.name) + '" value="' + (it.have || 0) + '" style="width:54px;padding:2px 5px;border-radius:6px;border:1px solid var(--line2);background:var(--card21);color:var(--txt);font-size:12px"></label>' +
       '<span class="qty">' + it.miss + '</span></div>'
     ).join("");
+  box.querySelectorAll(".bag-in").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const b = loadBag();
+      const v = Math.max(0, parseInt(inp.value || "0", 10) || 0);
+      if (v > 0) b[inp.dataset.item] = v;
+      else delete b[inp.dataset.item];
+      saveBag(b);
+      render();
+    });
+  });
 }
 
 /* ------------------------------------------------------------------ calendar */
+const BAG_KEY = "irminsul:bag";
+const SRV_KEY = "irminsul:server";
+const SRV_OFF = { Asia: 8, EU: 1, NA: -5 };
+function loadBag() { try { return JSON.parse(localStorage.getItem(BAG_KEY) || "{}"); } catch { return {}; } }
+function saveBag(b) { try { localStorage.setItem(BAG_KEY, JSON.stringify(b)); } catch {} }
+function loadServer() { try { return localStorage.getItem(SRV_KEY) || "Asia"; } catch { return "Asia"; } }
+function saveServer(v) { try { localStorage.setItem(SRV_KEY, v); } catch {} }
+function serverDay(srv) {
+  const off = SRV_OFF[srv] ?? 8;
+  return new Date(Date.now() + (off - 4) * 3600000).getUTCDay();
+}
+
 function renderCalendar() {
-  const now = new Date();
-  const today = now.getDay();
-  document.getElementById("cal").innerHTML = WEEK.map(w =>
+  const srv = loadServer();
+  const today = serverDay(srv);
+  const sel = '<div style="margin-bottom:8px;font-size:12.5px;color:var(--muted)">Server: <select id="srvSel" style="background:var(--card21);color:var(--txt);border:1px solid var(--line2);border-radius:6px;padding:3px 6px">' +
+    ["Asia", "EU", "NA"].map(x => '<option value="' + x + '"' + (x === srv ? " selected" : "") + '>' + x + '</option>').join("") +
+    '</select> (4:00 AM reset)</div>';
+  document.getElementById("cal").innerHTML = sel + '<div class="cal">' + WEEK.map(w =>
     '<div class="day' + (w.d === today ? " today" : "") + '"><b>' + w.label + (w.d === today ? " · today" : "") + '</b>' +
     '<span>' + esc(w.books) + '</span></div>'
   ).join("");
