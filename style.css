@@ -443,9 +443,9 @@ body{
 .rar4, .badge.rar4{background:#f3e8ff;border-color:#d8b4fe;color:#7e22ce}
 .f2p, .badge.f2p{background:#d1fae5;border-color:#6ee7b7;color:#065f46}
 
-/* Mobile Bottom Tab Bar (< 768px) */
+/* Mobile Bottom Tab Bar (< 900px or touch devices) */
 .mobile-bottom-nav{display:none}
-@media (max-width:767px){
+@media (max-width:900px), (hover:none) and (pointer:coarse){
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   header.top nav, header nav{display:none!important}
   header.top .wrap, header .bar{justify-content:space-between;overflow:hidden}
