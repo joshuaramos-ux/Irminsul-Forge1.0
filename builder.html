@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og/builder.png">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.json">
 <script src="share.js" defer></script>
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <script>
@@ -3502,8 +3502,8 @@ document.addEventListener("DOMContentLoaded", init);
 
 </script>
 <script>
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });
+if ("serviceWorker" in navigator) {
+  addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function(){}); });
 }
 </script>
 </body>

@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.json">
 <script src="share.js" defer></script>
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -121,7 +121,12 @@
           <span style="font-size:11.5px;color:var(--muted)">Track domains &amp; weekly mats</span>
         </a>
       </div>
-      <button type="button" class="cta sm" id="welcomeStart" style="cursor:pointer;font-family:inherit;margin:0">Let's get started</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button type="button" class="cta sm" id="welcomeStart" style="cursor:pointer;font-family:inherit;margin:0">Let's get started</button>
+        <button type="button" class="cta sm" id="installPwaBtn" style="cursor:pointer;font-family:inherit;margin:0;display:none;background:transparent;color:var(--accent,#0d9488);border:1px solid var(--accent,#0d9488)">Install App (Offline)</button>
+        <span id="offlineReadyBadge" style="display:none;font-size:11.5px;font-weight:600;color:#0d9488;background:rgba(13,148,136,0.1);border:1px solid rgba(13,148,136,0.28);padding:4px 9px;border-radius:999px">✓ Offline Ready</span>
+      </div>
+      <p id="iosInstallTip" class="note" style="display:none;margin:8px 0 0;font-size:11.5px">iOS Safari: Tap <b>Share</b> &rarr; <b>Add to Home Screen</b> to install offline.</p>
     </div>
   </div>
 </section>
@@ -340,9 +345,51 @@
 })();
 </script>
 <script>
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });
+if ("serviceWorker" in navigator) {
+  addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      var badge = document.getElementById("offlineReadyBadge");
+      if (badge) badge.style.display = "inline-flex";
+    }).catch(function () {});
+  });
 }
+(function () {
+  var deferredPrompt = null;
+  var installBtn = document.getElementById("installPwaBtn");
+  var iosTip = document.getElementById("iosInstallTip");
+  var isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (isStandalone) return;
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = "inline-flex";
+  });
+
+  installBtn?.addEventListener("click", function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function (choice) {
+      if (choice.outcome === "accepted" && installBtn) {
+        installBtn.style.display = "none";
+      }
+      deferredPrompt = null;
+    });
+  });
+
+  window.addEventListener("appinstalled", function () {
+    if (installBtn) installBtn.style.display = "none";
+    deferredPrompt = null;
+  });
+
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  if (isIos && isSafari && iosTip) {
+    iosTip.style.display = "block";
+  }
+})();
 </script>
 
 <script>

@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://joshuaramos-ux.github.io/Irminsul-Forge1.0/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#090d16">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0d9488">
 </head>
 <body>
 <header>
@@ -92,5 +92,12 @@
 })();
 </script>
 <script src="share.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

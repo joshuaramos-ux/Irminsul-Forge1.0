@@ -1,0 +1,94 @@
+name: Build Android APK & Offline Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      release_notes:
+        description: "Release notes"
+        required: false
+        default: "Initial Android APK & Offline Web Release for Genshin Impact 7.2"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Prepare Offline www/ Bundle
+        run: |
+          mkdir -p www
+          for ext in html js json css png svg ico; do
+            for f in *."$ext"; do
+              [ -e "$f" ] || continue
+              case "$f" in
+                package.json|package-lock.json|capacitor.config.json) continue ;;
+              esac
+              cp "$f" www/
+            done
+          done
+          for dir in img data assets icons; do
+            if [ -d "$dir" ]; then
+              cp -r "$dir" www/
+            fi
+          done
+
+      - name: Create Offline Web ZIP
+        run: |
+          cd www
+          zip -r "../Irminsul-Forge-Offline-${VERSION}.zip" .
+
+      - name: Build Android APK
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "Irminsul-Forge-${VERSION}.apk"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.VERSION }}
+          name: Irminsul Forge ${{ env.VERSION }}
+          body: ${{ github.event.inputs.release_notes || '' }}
+          generate_release_notes: true
+          files: |
+            Irminsul-Forge-${{ env.VERSION }}.apk
+            Irminsul-Forge-Offline-${{ env.VERSION }}.zip
+
+      - name: Upload Artifact Backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: Irminsul-Forge-${{ env.VERSION }}
+          path: |
+            Irminsul-Forge-${{ env.VERSION }}.apk
+            Irminsul-Forge-Offline-${{ env.VERSION }}.zip
