@@ -1,5 +1,5 @@
 /* Offline-First Service Worker for Irminsul Forge */
-const CACHE_VERSION = "irminsul-forge-v3";
+const CACHE_VERSION = "irminsul-forge-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
