@@ -377,12 +377,54 @@ body{
   border-radius:16px;
   box-shadow:0 4px 20px rgba(15, 35, 30, 0.05);
 }
+/* Paimon.moe-style Portrait-First Character Tiles (Irminsul Light) */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+  gap:12px;
+}
+@media (max-width:767px){
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(88px,1fr));
+    gap:10px;
+  }
+}
 .gcard{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:10px 8px;
+  border-radius:16px;
+  gap:6px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 4px 14px rgba(15,35,30,0.05);
+}
+.gcard img{
+  width:68px!important;
+  height:68px!important;
   border-radius:14px;
+  object-fit:cover;
+  margin:0;
 }
-.gcard:active, .card:active{
-  transform:translateY(-1px);
+.gcard span{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.2;
+  color:#0f172a;
 }
+.gcard span small{
+  display:block;
+  font-size:10.5px;
+  font-weight:500;
+  color:#64748b;
+  margin-top:2px;
+}
+
+.gcard[data-rar="5"]{background:linear-gradient(180deg,#fef3c7 0%,#ffffff 58%)}
+.gcard[data-rar="4"]{background:linear-gradient(180deg,#f3e8ff 0%,#ffffff 58%)}
 
 /* Elemental portrait rings & subtle accents */
 .gcard[data-el="Pyro"] img{box-shadow:0 0 0 2px rgba(239,68,68,.45)}
