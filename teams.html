@@ -655,6 +655,11 @@
       }
     });
   });
+  var allBtn = document.querySelector('[data-tf-arch="all"]');
+  if (allBtn) {
+    var totalTeams = document.querySelectorAll('.tcard').length;
+    if (totalTeams > 0) allBtn.textContent = 'All (' + totalTeams + ')';
+  }
 })();
 </script>
 <script>
@@ -662,5 +667,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
